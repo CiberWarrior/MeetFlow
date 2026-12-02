@@ -16,7 +16,10 @@ export async function GET(
 ) {
   try {
     // ✅ Use centralized auth helper
-    const { supabase } = await requireSuperAdmin()
+    await requireSuperAdmin()
+    // Profile reads use the service role after the super admin check, because the
+    // signed-in session only returns the caller's own profile in production.
+    const supabase = createAdminClient()
     const { id } = params
 
     // Get user profile with permissions
@@ -56,7 +59,8 @@ export async function PATCH(
 ) {
   try {
     // ✅ Use centralized auth helper
-    const { user, profile, supabase } = await requireSuperAdmin()
+    const { user, profile } = await requireSuperAdmin()
+    const supabase = createAdminClient()
     const { id } = params
 
     const body = await request.json()
@@ -104,19 +108,9 @@ export async function PATCH(
       profileUpdates.bank_account_currency = bank_account_currency || 'EUR'
     }
 
-    // Bank fields and profile updates go through the service-role client so
-    // organizer IBAN changes are visible to proforma/register (admin client).
-    const writer =
-      bank_account_number !== undefined ||
-      bank_account_holder !== undefined ||
-      bank_name !== undefined ||
-      swift_bic !== undefined ||
-      bank_address !== undefined ||
-      bank_account_currency !== undefined
-        ? createAdminClient()
-        : supabase
-
-    const { error: updateProfileError } = await writer
+    // Profile updates use the service-role client after the super admin check, so
+    // organizer IBAN changes are visible to proforma/register.
+    const { error: updateProfileError } = await supabase
       .from('user_profiles')
       .update(profileUpdates)
       .eq('id', id)
@@ -230,7 +224,8 @@ export async function DELETE(
 ) {
   try {
     // ✅ Use centralized auth helper
-    const { user, profile, supabase } = await requireSuperAdmin()
+    const { user, profile } = await requireSuperAdmin()
+    const supabase = createAdminClient()
     const { id } = params
 
     // Prevent deleting yourself
