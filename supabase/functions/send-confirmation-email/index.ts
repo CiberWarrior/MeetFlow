@@ -152,6 +152,19 @@ serve(async (req) => {
             ? 'Daljnje informacije o konferenciji primit ćete e-mailom.'
             : 'You will receive further information about the conference via email.'
           const regQuestions = isHr ? 'Ako imate pitanja, obratite nam se.' : 'If you have any questions, please contact us.'
+          const fallbackHtml = `
+              <div style="max-width:560px;margin:32px auto;padding:28px;background:#ffffff;border:1px solid #e7e5e4;border-radius:16px;font-family:Georgia,'Times New Roman',serif;">
+                <h1 style="font-weight:normal;color:#1c1917;margin:0 0 12px;">${regTitle}</h1>
+                <p style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#44403c;">${regDear} ${firstName} ${lastName},</p>
+                <p style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#44403c;">${regThanks}</p>
+                <p style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#44403c;"><strong>${regIdLabel}:</strong> ${registrationId}</p>
+                ${
+                  paymentUrl
+                    ? `<p style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;"><strong>${regPaymentRequired}</strong> ${regPaymentText}</p><a href="${paymentUrl}" style="${buttonStyles}">${regCompletePayment}</a>`
+                    : `<p style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#44403c;">${regFurtherInfo}</p>`
+                }
+                <p style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px;color:#a8a29e;">${regQuestions}</p>
+              </div>`
           return {
             subject: regSubject,
             html: `
@@ -162,36 +175,8 @@ serve(async (req) => {
                   <meta name="viewport" content="width=device-width, initial-scale=1.0">
                   <title>${regSubject}</title>
                 </head>
-                <body style="${baseStyles}">
-                  <div style="${containerStyles}">
-                    <h1 style="color: #2563eb; margin-top: 0;">${regTitle}</h1>
-                    <p>${regDear} ${firstName} ${lastName},</p>
-                    <p>${regThanks}</p>
-                    <p><strong>${regIdLabel}:</strong> ${registrationId}</p>
-                    ${registrationSummary ? `
-                    <div style="margin: 20px 0; padding: 15px; background-color: #fff; border: 1px solid #e5e7eb; border-radius: 6px;">
-                      <p style="margin: 0 0 10px 0; font-weight: bold;">${regSummaryLabel}</p>
-                      <div style="font-size: 14px; line-height: 1.6;">${registrationSummary}</div>
-                    </div>
-                    ` : ''}
-                    ${
-                      paymentUrl
-                        ? `
-                      <div style="margin: 20px 0; padding: 15px; background-color: #fff; border-left: 4px solid #2563eb; border-radius: 4px;">
-                        <p style="margin: 0 0 10px 0;"><strong>${regPaymentRequired}</strong></p>
-                        <p style="margin: 0 0 15px 0;">${regPaymentText}</p>
-                        <a href="${paymentUrl}" style="${buttonStyles}">${regCompletePayment}</a>
-                      </div>
-                    `
-                        : `
-                      <p>${regFurtherInfo}</p>
-                    `
-                    }
-                    <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 30px 0;">
-                    <p style="font-size: 12px; color: #6b7280; margin: 0;">
-                      ${regQuestions}
-                    </p>
-                  </div>
+                <body style="margin:0;padding:0;background:#f6f4ef;">
+                  ${registrationSummary || fallbackHtml}
                 </body>
               </html>
             `,
@@ -235,7 +220,7 @@ ${regQuestions}
                     ${
                       invoiceUrl
                         ? `
-                      <div style="margin: 20px 0; padding: 15px; background-color: #fff; border-left: 4px solid #10b981; border-radius: 4px;">
+                      <div style="margin: 20px 0; padding: 15px; background-color: #fff; border: 1px solid #10b981; border-radius: 4px;">
                         <p style="margin: 0 0 10px 0;"><strong>Invoice Available</strong></p>
                         <p style="margin: 0 0 15px 0;">You can download your invoice:</p>
                         <a href="${invoiceUrl}" style="${buttonStyles}">Download Invoice</a>
@@ -288,7 +273,7 @@ If you have any questions, please contact us.
                     ${
                       paymentUrl
                         ? `
-                      <div style="margin: 20px 0; padding: 15px; background-color: #fff; border-left: 4px solid #f59e0b; border-radius: 4px;">
+                      <div style="margin: 20px 0; padding: 15px; background-color: #fff; border: 1px solid #f59e0b; border-radius: 4px;">
                         <p style="margin: 0 0 10px 0;"><strong>Complete Your Payment</strong></p>
                         <p style="margin: 0 0 15px 0;">Please complete your payment to secure your spot at the conference:</p>
                         <a href="${paymentUrl}" style="${buttonStyles}">Complete Payment Now</a>
@@ -350,7 +335,7 @@ If you have already made your payment, please ignore this email. If you have any
                     ${
                       conferenceProgram
                         ? `
-                      <div style="margin: 20px 0; padding: 15px; background-color: #fff; border-left: 4px solid #2563eb; border-radius: 4px;">
+                      <div style="margin: 20px 0; padding: 15px; background-color: #fff; border: 1px solid #2563eb; border-radius: 4px;">
                         <p style="margin: 0 0 10px 0;"><strong>Conference Program</strong></p>
                         <div style="white-space: pre-wrap;">${conferenceProgram}</div>
                       </div>
@@ -413,7 +398,7 @@ If you have any questions, please contact us. We look forward to seeing you!
                     ${
                       conferenceProgram
                         ? `
-                      <div style="margin: 20px 0; padding: 15px; background-color: #fff; border-left: 4px solid #2563eb; border-radius: 4px;">
+                      <div style="margin: 20px 0; padding: 15px; background-color: #fff; border: 1px solid #2563eb; border-radius: 4px;">
                         <p style="margin: 0 0 10px 0;"><strong>Conference Program</strong></p>
                         <div style="white-space: pre-wrap;">${conferenceProgram}</div>
                       </div>
@@ -466,7 +451,7 @@ If you have any questions, please contact us.
                     ${
                       certificateUrl
                         ? `
-                      <div style="margin: 20px 0; padding: 15px; background-color: #fff; border-left: 4px solid #10b981; border-radius: 4px;">
+                      <div style="margin: 20px 0; padding: 15px; background-color: #fff; border: 1px solid #10b981; border-radius: 4px;">
                         <p style="margin: 0 0 10px 0;"><strong>Download Your Certificate</strong></p>
                         <p style="margin: 0 0 15px 0;">Click the button below to download your certificate:</p>
                         <a href="${certificateUrl}" style="${buttonStyles}">Download Certificate</a>

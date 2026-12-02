@@ -20,17 +20,14 @@ import {
 import { extractParticipantNames } from '@/lib/registration-contact'
 import { resolveConferenceBankDetails } from '@/lib/conference-bank-details'
 import type { EmailDeliveryStatus } from '@/lib/email'
+import {
+  buildReceiptEmail,
+  emailFieldLabel,
+  wrapEmailDocument,
+  type EmailSection,
+} from '@/lib/registration-email-html'
 
 export const dynamic = 'force-dynamic'
-
-function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-}
-
 
 // Payer type and company details (for invoicing / billing)
 const companyDetailsSchema = z
@@ -776,17 +773,20 @@ export async function POST(request: NextRequest) {
           })
         } else {
 
-        // Build registration summary (HTML) for confirmation email – sve što je ispunio na obrascu
-        const summaryParts: string[] = []
+        const isHr = validatedData.locale === 'hr'
+        const sections: EmailSection[] = []
         if (validatedData.participants && validatedData.participants.length > 0) {
           validatedData.participants.forEach((p, i) => {
             const num = validatedData.participants!.length > 1 ? ` ${i + 1}` : ''
-            summaryParts.push(`<p style="margin: 0 0 8px 0;"><strong>Participant${num}</strong></p>`)
-            Object.entries(p.customFields || {}).forEach(([label, value]) => {
-              if (value == null || value === '') return
+            const rows = Object.entries(p.customFields || {}).flatMap(([key, value]) => {
+              if (value == null || value === '') return []
               const raw = String(value)
               const shown = parseRegistrationAttachmentPath(raw) ? ATTACHMENT_REFERENCE_LABEL : raw
-              summaryParts.push(`<p style="margin: 0 0 4px 0; padding-left: 12px;">${escapeHtml(label)}: ${escapeHtml(shown)}</p>`)
+              return [{ label: emailFieldLabel(key, customRegistrationFields), value: shown }]
+            })
+            sections.push({
+              title: `${isHr ? 'Sudionik' : 'Participant'}${num}`,
+              rows,
             })
           })
         }
@@ -797,36 +797,51 @@ export async function POST(request: NextRequest) {
             .eq('id', validatedData.registration_fee_id)
             .eq('conference_id', validatedData.conference_id)
             .single()
-          const feeLabel = feeRow?.name ?? 'Registration fee'
-          summaryParts.push(`<p style="margin: 10px 0 4px 0;"><strong>Registration fee</strong>: ${escapeHtml(feeLabel)}</p>`)
+          sections.push({
+            title: isHr ? 'Kotizacija' : 'Registration fee',
+            rows: [{ label: isHr ? 'Vrsta' : 'Type', value: feeRow?.name ?? (isHr ? 'Kotizacija' : 'Registration fee') }],
+          })
         }
-        if (paymentMethod) {
-          const payLabel = paymentMethod === 'card' ? 'Credit/Debit card' : 'Bank transfer'
-          summaryParts.push(`<p style="margin: 0 0 4px 0;"><strong>Payment</strong>: ${escapeHtml(payLabel)}</p>`)
-        }
-        if (bankInstructions) {
-          const isHr = validatedData.locale === 'hr'
-          summaryParts.push(
-            `<p style="margin: 10px 0 4px 0;"><strong>${isHr ? 'Podaci za plaćanje' : 'Payment instructions'}</strong></p>`,
-            bankInstructions.recipient
-              ? `<p style="margin: 0 0 4px 0; padding-left: 12px;">${isHr ? 'Primatelj' : 'Recipient'}: ${escapeHtml(bankInstructions.recipient)}</p>`
-              : '',
-            `<p style="margin: 0 0 4px 0; padding-left: 12px;">IBAN: ${escapeHtml(bankInstructions.iban)}</p>`,
-            bankInstructions.bank_name
-              ? `<p style="margin: 0 0 4px 0; padding-left: 12px;">${isHr ? 'Banka' : 'Bank'}: ${escapeHtml(bankInstructions.bank_name)}</p>`
-              : '',
-            bankInstructions.swift_bic
-              ? `<p style="margin: 0 0 4px 0; padding-left: 12px;">SWIFT/BIC: ${escapeHtml(bankInstructions.swift_bic)}</p>`
-              : '',
-            `<p style="margin: 0 0 4px 0; padding-left: 12px;">${isHr ? 'Iznos' : 'Amount'}: ${bankInstructions.amount.toFixed(2)} ${escapeHtml(bankInstructions.currency)}</p>`,
-            `<p style="margin: 0 0 4px 0; padding-left: 12px;">${isHr ? 'Model' : 'Model'}: ${escapeHtml(bankInstructions.model)}</p>`,
-            bankInstructions.reference
-              ? `<p style="margin: 0 0 4px 0; padding-left: 12px;">${isHr ? 'Poziv na broj' : 'Payment reference'}: ${escapeHtml(bankInstructions.reference)}</p>`
-              : '',
-            bankInstructions.description
-              ? `<p style="margin: 0 0 4px 0; padding-left: 12px;">${isHr ? 'Opis plaćanja' : 'Payment description'}: ${escapeHtml(bankInstructions.description)}</p>`
-              : ''
-          )
+        if (paymentMethod || bankInstructions) {
+          const payLabel = paymentMethod === 'card'
+            ? (isHr ? 'Kartica' : 'Credit/Debit card')
+            : (isHr ? 'Virman' : 'Bank transfer')
+          const paymentRows: EmailSection['rows'] = []
+          if (paymentMethod) {
+            paymentRows.push({ label: isHr ? 'Način' : 'Method', value: payLabel })
+          }
+          if (bankInstructions) {
+            if (bankInstructions.recipient) {
+              paymentRows.push({ label: isHr ? 'Primatelj' : 'Recipient', value: bankInstructions.recipient })
+            }
+            paymentRows.push({ label: 'IBAN', value: bankInstructions.iban })
+            if (bankInstructions.bank_name) {
+              paymentRows.push({ label: isHr ? 'Banka' : 'Bank', value: bankInstructions.bank_name })
+            }
+            if (bankInstructions.swift_bic) {
+              paymentRows.push({ label: 'SWIFT/BIC', value: bankInstructions.swift_bic })
+            }
+            paymentRows.push({
+              label: isHr ? 'Model' : 'Model',
+              value: bankInstructions.model,
+            })
+            if (bankInstructions.reference) {
+              paymentRows.push({
+                label: isHr ? 'Poziv na broj' : 'Payment reference',
+                value: bankInstructions.reference,
+              })
+            }
+            if (bankInstructions.description) {
+              paymentRows.push({
+                label: isHr ? 'Opis plaćanja' : 'Payment description',
+                value: bankInstructions.description,
+              })
+            }
+          }
+          sections.push({
+            title: isHr ? 'Plaćanje' : 'Payment',
+            rows: paymentRows,
+          })
         }
         if (validatedData.accommodation) {
           const acc = validatedData.accommodation
@@ -835,47 +850,71 @@ export async function POST(request: NextRequest) {
             const opts = (conference.settings.hotel_options as { id: string; name?: string }[]) || []
             hotelName = opts.find((h) => h.id === acc.hotel_id)?.name || acc.hotel_id
           }
-          summaryParts.push(
-            '<p style="margin: 10px 0 4px 0;"><strong>Accommodation</strong></p>',
-            hotelName ? `<p style="margin: 0 0 4px 0; padding-left: 12px;">Hotel: ${escapeHtml(hotelName)}</p>` : '',
-            `<p style="margin: 0 0 4px 0; padding-left: 12px;">Check-in: ${escapeHtml(new Date(acc.arrival_date).toLocaleDateString())}</p>`,
-            `<p style="margin: 0 0 4px 0; padding-left: 12px;">Check-out: ${escapeHtml(new Date(acc.departure_date).toLocaleDateString())}</p>`,
-            `<p style="margin: 0 0 4px 0; padding-left: 12px;">Nights: ${acc.number_of_nights}</p>`
-          )
+          sections.push({
+            title: isHr ? 'Smještaj' : 'Accommodation',
+            rows: [
+              ...(hotelName ? [{ label: 'Hotel', value: hotelName }] : []),
+              { label: isHr ? 'Dolazak' : 'Check-in', value: new Date(acc.arrival_date).toLocaleDateString() },
+              { label: isHr ? 'Odlazak' : 'Check-out', value: new Date(acc.departure_date).toLocaleDateString() },
+              { label: isHr ? 'Noći' : 'Nights', value: String(acc.number_of_nights) },
+            ],
+          })
         }
         if (validatedData.payer_type === 'company' && validatedData.company_details) {
           const c = validatedData.company_details
-          summaryParts.push(
-            '<p style="margin: 10px 0 4px 0;"><strong>Billing (company)</strong></p>',
-            `<p style="margin: 0 0 4px 0; padding-left: 12px;">${escapeHtml(c.company_name)}</p>`,
-            c.vat_number ? `<p style="margin: 0 0 4px 0; padding-left: 12px;">OIB / VAT: ${escapeHtml(c.vat_number)}</p>` : '',
-            `<p style="margin: 0 0 4px 0; padding-left: 12px;">${escapeHtml([c.address, c.postal_code, c.city, c.country].filter(Boolean).join(', '))}</p>`
-          )
+          sections.push({
+            title: isHr ? 'Tvrtka' : 'Billing',
+            rows: [
+              { label: isHr ? 'Naziv' : 'Name', value: c.company_name },
+              ...(c.vat_number ? [{ label: 'OIB / VAT', value: c.vat_number }] : []),
+              {
+                label: isHr ? 'Adresa' : 'Address',
+                value: [c.address, c.postal_code, c.city, c.country].filter(Boolean).join(', '),
+              },
+            ],
+          })
         }
-        const registrationSummary = summaryParts.filter(Boolean).join('')
 
-        let manageLinkHtml = ''
+        const actions: { href: string; label: string }[] = []
         if (registrationManageToken) {
           const { buildManageUrl } = await import('@/lib/registration-manage-token')
-          const manageUrl = buildManageUrl(conference.slug, registrationManageToken)
-          const manageLabel =
-            validatedData.locale === 'hr'
-              ? 'Upravljanje prijavom'
-              : 'Manage your registration'
-          manageLinkHtml = `<p style="margin:16px 0 0 0;"><a href="${manageUrl}">${manageLabel}</a></p>`
-
+          actions.push({
+            href: buildManageUrl(conference.slug, registrationManageToken),
+            label: isHr ? 'Upravljanje prijavom' : 'Manage your registration',
+          })
           if (paymentMethod === 'bank_transfer') {
             const base = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
-            const localeQs = validatedData.locale === 'hr' ? '&locale=hr' : '&locale=en'
-            const proformaUrl = `${base}/api/conferences/${conference.slug}/proforma?token=${registrationManageToken}${localeQs}`
-            const proformaLabel =
-              validatedData.locale === 'hr' ? 'Preuzmi predračun (PDF)' : 'Download proforma invoice (PDF)'
-            manageLinkHtml += `<p style="margin:8px 0 0 0;"><a href="${proformaUrl}">${proformaLabel}</a></p>`
+            const localeQs = isHr ? '&locale=hr' : '&locale=en'
+            actions.unshift({
+              href: `${base}/api/conferences/${conference.slug}/proforma?token=${registrationManageToken}${localeQs}`,
+              label: isHr ? 'Preuzmi predračun (PDF)' : 'Download proforma invoice (PDF)',
+            })
           }
         }
 
-          const emailSummary =
-            ((registrationSummary || '') + manageLinkHtml).trim() || undefined
+        const emailSummary = buildReceiptEmail({
+          eyebrow: conference.name,
+          title: isHr ? 'Prijava je zaprimljena' : 'Registration confirmed',
+          greeting: isHr
+            ? `Poštovani/na ${confirmFirstName} ${confirmLastName},`
+            : `Dear ${confirmFirstName} ${confirmLastName},`,
+          intro: isHr
+            ? 'Hvala vam na prijavi. Podaci s obrasca i upute za plaćanje su u nastavku.'
+            : 'Thank you for registering. Your details and payment instructions are below.',
+          referenceLabel: isHr ? 'Prijava' : 'Registration',
+          reference: registration.registration_number || null,
+          sections,
+          amount: bankInstructions
+            ? {
+                value: `${bankInstructions.amount.toFixed(2)} ${bankInstructions.currency}`,
+                caption: `${isHr ? 'Iznos' : 'Amount'}: ${bankInstructions.amount.toFixed(2)} ${bankInstructions.currency}`,
+              }
+            : null,
+          actions,
+          footer: isHr
+            ? 'Ako imate pitanja, odgovorite na ovaj e-mail.'
+            : 'If you have any questions, reply to this email.',
+        })
 
           const delivery = await sendRegistrationConfirmation(
             registration.id,
@@ -925,82 +964,64 @@ export async function POST(request: NextRequest) {
           hotelName = selectedHotel?.name || null
         }
 
+        const teamSections: EmailSection[] = [
+          {
+            title: 'Registration',
+            rows: [
+              { label: 'Conference', value: conference.name },
+              { label: 'Participant', value: participantInfo },
+              ...(registration.registration_number
+                ? [{ label: 'Registration', value: String(registration.registration_number) }]
+                : []),
+              { label: 'Email', value: primaryEmail || 'N/A' },
+              { label: 'Participants', value: String(validatedData.participants?.length || 1) },
+            ],
+          },
+        ]
+        if (validatedData.accommodation) {
+          teamSections.push({
+            title: 'Accommodation',
+            rows: [
+              ...(hotelName ? [{ label: 'Hotel', value: hotelName }] : []),
+              ...(validatedData.accommodation.arrival_date
+                ? [{ label: 'Check-in', value: new Date(validatedData.accommodation.arrival_date).toLocaleDateString() }]
+                : []),
+              ...(validatedData.accommodation.departure_date
+                ? [{ label: 'Check-out', value: new Date(validatedData.accommodation.departure_date).toLocaleDateString() }]
+                : []),
+              ...(validatedData.accommodation.number_of_nights
+                ? [{ label: 'Nights', value: String(validatedData.accommodation.number_of_nights) }]
+                : []),
+            ],
+          })
+        }
+        const adminUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/admin/registrations`
+        const teamHtml = wrapEmailDocument(
+          buildReceiptEmail({
+            eyebrow: conference.name,
+            title: 'New registration',
+            greeting: 'A participant has registered.',
+            intro: 'The details from the form are below.',
+            referenceLabel: 'Registration',
+            reference: registration.registration_number || null,
+            sections: teamSections,
+            actions: [{ href: adminUrl, label: 'Open in admin' }],
+            footer: 'This notice was sent to the conference reply-to address.',
+          }),
+          `New registration: ${conference.name}`
+        )
         await sendConferenceTeamNotification({
           to: conference.email_settings.reply_to,
-          subject: `🎉 New Registration: ${conference.name}`,
-          html: `
-            <!DOCTYPE html>
-            <html>
-              <head>
-                <meta charset="utf-8">
-                <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <style>
-                  body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-                  .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-                  .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; text-align: center; border-radius: 10px 10px 0 0; }
-                  .content { background: #f9fafb; padding: 30px; border-radius: 0 0 10px 10px; }
-                  .field { margin-bottom: 15px; }
-                  .label { font-weight: bold; color: #4b5563; display: block; margin-bottom: 5px; }
-                  .value { background: white; padding: 12px; border-radius: 6px; border: 1px solid #e5e7eb; }
-                  .button { display: inline-block; padding: 12px 24px; background: #3b82f6; color: white; text-decoration: none; border-radius: 6px; margin-top: 20px; }
-                </style>
-              </head>
-              <body>
-                <div class="container">
-                  <div class="header">
-                    <h1 style="margin: 0;">🎉 New Registration</h1>
-                    <p style="margin: 10px 0 0 0; opacity: 0.9;">Someone has registered for your conference</p>
-                  </div>
-                  <div class="content">
-                    <div class="field">
-                      <span class="label">Conference:</span>
-                      <div class="value">${conference.name}</div>
-                    </div>
-                    <div class="field">
-                      <span class="label">Participant:</span>
-                      <div class="value">${participantInfo}</div>
-                    </div>
-                    <div class="field">
-                      <span class="label">Registration ID:</span>
-                      <div class="value">${registration.id}</div>
-                    </div>
-                    <div class="field">
-                      <span class="label">Email:</span>
-                      <div class="value">${primaryEmail || 'N/A'}</div>
-                    </div>
-                    <div class="field">
-                      <span class="label">Participants Count:</span>
-                      <div class="value">${validatedData.participants?.length || 1}</div>
-                    </div>
-                    ${validatedData.accommodation ? `
-                    <div class="field">
-                      <span class="label">Accommodation:</span>
-                      <div class="value">
-                        ${hotelName ? `<strong>${hotelName}</strong><br/>` : ''}
-                        ${validatedData.accommodation?.arrival_date ? `Check-in: ${new Date(validatedData.accommodation.arrival_date).toLocaleDateString()}` : ''}
-                        ${validatedData.accommodation?.departure_date ? ` | Check-out: ${new Date(validatedData.accommodation.departure_date).toLocaleDateString()}` : ''}
-                        ${validatedData.accommodation?.number_of_nights ? ` | ${validatedData.accommodation.number_of_nights} nights` : ''}
-                      </div>
-                    </div>
-                    ` : ''}
-                    <div style="text-align: center; margin-top: 20px;">
-                      <a href="${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/admin/registrations" class="button">
-                        View Registration →
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </body>
-            </html>
-          `,
+          subject: `New registration: ${conference.name}`,
+          html: teamHtml,
           text: `
-New Registration
+New registration
 
 Conference: ${conference.name}
 Participant: ${participantInfo}
-Registration ID: ${registration.id}
+Registration: ${registration.registration_number || registration.id}
 Email: ${primaryEmail || 'N/A'}
-Participants Count: ${validatedData.participants?.length || 1}
+Participants: ${validatedData.participants?.length || 1}
 ${validatedData.accommodation ? `
 Accommodation:
 ${hotelName ? `Hotel: ${hotelName}` : ''}
@@ -1009,7 +1030,7 @@ ${validatedData.accommodation?.departure_date ? `Check-out: ${new Date(validated
 ${validatedData.accommodation?.number_of_nights ? `Nights: ${validatedData.accommodation.number_of_nights}` : ''}
 ` : ''}
 
-View in admin panel: ${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/admin/registrations
+Open in admin: ${adminUrl}
           `,
           conferenceName: conference.name,
         })
