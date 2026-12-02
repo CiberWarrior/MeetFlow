@@ -1734,6 +1734,8 @@
       "notRequired": "Not Required",
       "viewProof": "View proof",
       "confirmBankPayment": "Mark as paid",
+      "downloadProforma": "Download proforma invoice",
+      "proformaUnavailable": "Proforma invoice is not available for this registration.",
       "undoBankPaymentConfirmation": "Undo confirmation",
       "confirmBankPaymentPrompt": "Confirm that the bank transfer payment for {name} has been received?",
       "undoBankPaymentConfirmationPrompt": "Undo the payment confirmation for {name}? Status will revert to \"pending\".",

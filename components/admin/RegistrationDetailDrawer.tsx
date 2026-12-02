@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations, useLocale } from 'next-intl'
-import { X, Copy, QrCode, ExternalLink, Bed, CreditCard, User, Users, Package } from 'lucide-react'
+import { X, Copy, QrCode, ExternalLink, Bed, CreditCard, User, Users, Package, Download } from 'lucide-react'
 import type { Registration } from '@/types/registration'
 import type { CustomRegistrationField, HotelOption, RegistrationAddon } from '@/types/conference'
 import PaymentMethodBadge from '@/components/admin/PaymentMethodBadge'
@@ -79,6 +79,27 @@ export default function RegistrationDetailDrawer({
   const locale = useLocale()
 
   if (!open || !registration) return null
+
+  const downloadProforma = async () => {
+    try {
+      const response = await fetch(`/api/admin/registrations/${registration.id}/proforma`)
+      if (!response.ok) {
+        showError(t('proformaUnavailable'))
+        return
+      }
+      const blob = await response.blob()
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `proforma-${registration.registration_number || registration.id.substring(0, 8)}.pdf`
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      URL.revokeObjectURL(url)
+    } catch {
+      showError(t('proformaUnavailable'))
+    }
+  }
 
   const acc = getAccommodationDisplay(registration, hotelOptions)
   const addonLabels = resolveAddonLabels(registration.selectedAddons, registrationAddons)
@@ -238,6 +259,16 @@ export default function RegistrationDetailDrawer({
               >
                 <ExternalLink className="w-4 h-4" />
                 {t('viewProof')}
+              </button>
+            )}
+            {registration.paymentMethod === 'bank_transfer' && (
+              <button
+                type="button"
+                onClick={() => void downloadProforma()}
+                className="inline-flex items-center gap-1.5 text-sm text-blue-600 hover:text-blue-800"
+              >
+                <Download className="w-4 h-4" />
+                {t('downloadProforma')}
               </button>
             )}
             {registration.paymentMethod === 'bank_transfer' && registration.paymentStatus === 'pending' && onConfirmBankPayment && (

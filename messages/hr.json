@@ -1734,6 +1734,8 @@
       "notRequired": "Nije potrebno",
       "viewProof": "Pogledaj dokaz",
       "confirmBankPayment": "Označi kao plaćeno",
+      "downloadProforma": "Preuzmi predračun",
+      "proformaUnavailable": "Predračun nije dostupan za ovu prijavu.",
       "undoBankPaymentConfirmation": "Poništi potvrdu",
       "confirmBankPaymentPrompt": "Potvrditi da je uplata za {name} zaprimljena na bankovni račun?",
       "undoBankPaymentConfirmationPrompt": "Poništiti potvrdu uplate za {name}? Status će se vratiti na \"na čekanju\".",
