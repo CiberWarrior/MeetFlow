@@ -1,15 +1,15 @@
 # MeetFlow AI handoff
 
-Snapshot: 2026-11-20 evening (Europe/Zagreb).
+Snapshot: 2026-12-02 (Europe/Zagreb).
 Repository: `/Users/renchi/Documents/Cursor/MeetFlow`.
 See `docs/pilot/TEST_KONFERENCIJA.md` → **Priprema za klijentsko testiranje**.
 
-**Done (production data, code still local):** IST 2027 published (`ist-2027`, code `IST2027`). Migration `067` applied. Two `conference_admin` accounts exist for Mirela Gašpar — `mice@etours.hr` and `mirela.gaspar@bcdme.com.hr` — assigned only to IST 2027 (`8c0a5da3-0420-4286-8b76-6aad5be18724`), with `can_edit_conference` true, `can_manage_abstracts` false, and `can_delete_data` false. Neither has confirmed email or signed in. Activation email was **not** sent: the local `RESEND_API_KEY` returned HTTP 401. Do not create these accounts again. Migration `068` is written and has **not** been run.
+**User-reported, 2026-12-02.** Renata ran `supabase/migrations/068_scope_registration_and_abstract_permissions.sql` in the Supabase SQL Editor and reported `Success. No rows returned`. This session did not query production to list policies. Do not run that SQL again. Rollback remains `docs/sql/ROLLBACK_068_scope_registration_and_abstract_permissions.sql`.
 
-**Done (local code, not deployed):** `requireConferencePermission` now honors `can_edit_conference` on the assigned conference. `can_delete_data` stays super-admin-only. `DELETE /api/admin/conferences/[id]` uses `requireSuperAdmin`. Conference settings and the sidebar split registration from abstracts: registration admin cannot save abstract fields, abstract admin cannot save bank, fees, or registration fields. Jest for the permission tests passed locally. Production still runs the old code until this is deployed.
+**Done:** IST 2027 published (`ist-2027`, code `IST2027`). Migrations `067` and, by Renata's report, `068` are applied. Commits `1cda03c` and `ef6bbee` are on `origin/main`. On 2026-12-02 the production Users list showed only Renata (`screatives.info@gmail.com`). Mirela's profiles were not listed. Add New User for `mice@etours.hr` returned `Failed to create user profile` because `user_profiles` has no INSERT policy and the route inserted with the signed-in client. The insert now uses the service-role client. Do not create a second account if the first create succeeds.
 
-**Recommended next task:** Run `supabase/migrations/068_scope_registration_and_abstract_permissions.sql` manually in the SQL Editor (rollback: `docs/sql/ROLLBACK_068_scope_registration_and_abstract_permissions.sql`). Then commit and deploy the conference-admin split and the earlier `can_edit_conference` unlock. Resend the two activation links from production Admin → Users. Ask Renata for the organizing-committee email before creating that account: `conference_admin` on IST 2027 with `can_manage_abstracts` only.
-Do not run `supabase db push`. Do not weaken RLS 067. Do not give platform super-admin access to the agency or the committee.
+**Recommended next task:** Deploy this profile-insert fix, then Renata retries Add New User for `mice@etours.hr` as conference admin on IST 2027 only, with `can_edit_conference` true, `can_manage_abstracts` false, and `can_delete_data` false. Check-in and certificates stay on, by her choice on 2026-12-02. Ask Renata for the organizing-committee email before creating that account: `conference_admin` on IST 2027 with `can_manage_abstracts` only.
+Do not run `supabase db push`. Do not weaken RLS 067 or 068. Do not give platform super-admin access to the agency or the committee.
 
 Earlier snapshot below (2026-11-07 / 2026-11-19). Where it disagrees with the paragraph above or with `docs/pilot/TEST_KONFERENCIJA.md`, those win.
 

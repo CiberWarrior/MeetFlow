@@ -154,7 +154,9 @@ export async function POST(request: NextRequest) {
       })
     }
 
-    const { error: createProfileError } = await supabase.from('user_profiles').insert({
+    // user_profiles has no INSERT policy. The signed-in super admin can read and
+    // update profiles, but this insert must use the service role.
+    const { error: createProfileError } = await adminClient.from('user_profiles').insert({
       id: account.userId,
       email,
       full_name: fullName,

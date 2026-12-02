@@ -24,9 +24,9 @@ Kartica nije uvjet. Pilot ostaje na virmanu.
 
 | Odgovor | Već postoji | Što nedostaje | Posao |
 | --- | --- | --- | --- |
-| Kategorije: sudionik, student, osoba u pratnji | Kotizacija je slobodan naziv. Osoba u pratnji može biti vezana uz sudionika | Cijene nisu upisane ni u jednu konferenciju u ovom prolazu | Postava triju kotizacija |
+| Kategorije: sudionik, student, osoba u pratnji. Studentska cijena je za studente (Renata, 20. 11. 2026.). Dokaz studentskog statusa nije tražen | Kotizacija je slobodan naziv. Osoba u pratnji može biti vezana uz sudionika | Sustav ne provjerava studentsku iskaznicu | Postava triju kotizacija |
 | Iznosi su s PDV-om. Do 31. 3. 2027.: sudionik 500, student 400, pratnja 300. Od 1. 4. 2027.: 600, 500 i 400 eura | Šest kotizacija s datumom od–do. Obrazac kotizacije šalje upisani iznos kao bruto, s `prices_include_vat`. API iz toga izračuna neto | Postotak PDV-a unutar cijene i dalje nije dan, pa se neto za stvarni račun još ne zna. U testu je stopa 25% samo primjer: neto bi tada bio 400, 320 i 240, a sudionik i dalje plaća 500, 400 i 300 | Šest redaka s datumima: postava. Obrazac je već promijenjen |
-| Što kotizacija uključuje. Sudionik: znanstveni program, otvaranje u ponedjeljak, simpozijsku večeru u srijedu, pauze za kavu, cjelodnevni izlet s ručkom u petak i PDV. Pratnja: otvaranje, večeru i izlet s ručkom. Pratnja nema materijale, pauze ni pristup predavanjima | Tekst može stajati uz kotizaciju na javnoj formi, kao opis kategorije | MeetFlow nema zasebno polje „što je uključeno”. Koktel dobrodošlice ovaj opis ne spominje | Opis uz kotizaciju: postava, čim se odluči gdje stoji. Koktel, ako ostane zasebna stavka: postava kad stigne cijena |
+| Što kotizacija uključuje. Sudionik: znanstveni program, otvaranje u ponedjeljak, simpozijsku večeru u srijedu, pauze za kavu, cjelodnevni izlet s ručkom u petak i PDV. Pratnja: otvaranje, večeru i izlet s ručkom. Pratnja nema materijale, pauze ni pristup predavanjima. Koktel i smještaj su zasebne stavke. Hotel se upisuje po konferenciji u Hotel options: naziv, tip sobe, broj osoba, cijena po noći, opis, datumi i broj soba (Renata, 20. 11. 2026.) | Hotel options to već imaju. Sklopljeni „Hotel #1” je prazan red dok se ne ispuni | Za IST 2027 hoteli još nisu ispunjeni. Cijena koktela za IST nije upisana | Agencija puni Hotel options kad dogovori smještaj |
 | Polja: titula, ime, prezime, e-mail, država, institucija, dolazak na večeru i izlet, napomena o prehrani. Ako firmu snosi trošak, na prijavi trebaju naziv firme i njezin OIB ili VAT (Renata, 20. 11. 2026.) | Ime, prezime i e-mail su jezgra. Ostalo su vlastita polja. Nakon odabira kotizacije forma pita tko plaća. Ako je tvrtka, traži naziv, adresu i OIB ili VAT. Predračun i Excel izvoz nose naziv i OIB/VAT | Nema popisa titula. Koktel dobrodošlice nije u opisu uključenog. Adresa tvrtke je i dalje obavezna, iako je dogovoreno samo ime i OIB/VAT | Polja: postava |
 | Grupne prijave i prijenos dokumentacije: da | Više osoba na jednoj prijavi postoji. Polje za datoteku postoji | „Prijenos dokumentacije” može značiti uvoz iz empl.io. Taj uvoz ne postoji | Grupa i datoteka na formi: postava. Uvoz njihovih lista: srednje |
 | Kartica nije uvjet. Ostaje virman | Virman postoji. Kartica za kotizaciju i dalje se odbija i ne ulazi u pilot | Ništa za karticu | Postava virmana |
@@ -36,7 +36,7 @@ Kartica nije uvjet. Pilot ostaje na virmanu.
 
 | Odgovor | Već postoji | Što nedostaje | Posao |
 | --- | --- | --- | --- |
-| Sažetci: da | Predaja sažetka, tekstom ili datotekom | Njihova pravila nisu priložena | Postava |
+| Sažetci: da. Rok i dodatna polja idu po konferenciji. Online obrazac već ima svoja pravila (Renata, 20. 11. 2026.) | Predaja tekstom ili dokumentom. Online: poster, usmeno ili pozvani; naslov; 1000–2000 znakova; najmanje 5 ključnih riječi; autori. Vidi `docs/01_REFERENCE/ABSTRACT_FORM_FIELDS.md` | Rok na postavkama je polje te konferencije. Javna stranica IST-a kaže 1. 5. 2027. | Osoba iz odbora upisuje rok i tekst upute za tu konferenciju |
 | Rokovi: na stranici su otvaranje prijava 15. 9. 2026., rana prijava 31. 3. 2027., rok sažetka 1. 5. 2027., obavijest o prihvaćanju 20. 5. 2027. | Rok predaje sažetka postoji | PDF [ist2027-terms.pdf](https://trichoptera.biol.pmf.hr/ist2027-terms.pdf) su opći uvjeti putovanja e-Toursa, ne pravila sažetka. Nema simpozijskog roka povrata ni teksta otkazivanja | Rok 1. 5. 2027.: postava. Tekst otkazivanja simpozija i dalje fali |
 | Recenzija: da | Recenzent dobiva token, recenzija se sprema | Koga imenuju recenzentima | Postava |
 | Program, biografije, knjiga sažetaka: da | Javni program i knjiga sažetaka postoje. Biografija nije zaseban modul | Biografije mogu biti CMS stranica. Nema strukturiranog popisa predavača | Program i knjiga: postava. Biografije kao stranice: postava. Zaseban imenik predavača: malo do srednje |
@@ -89,7 +89,7 @@ Workspace: `/Users/renchi/Documents/Cursor/MeetFlow`. Produkcija: https://meetfl
 | Primatelj | e-Tours d.o.o., IBAN `HR6524840081100145534`, Raiffeisenbank Austria d.d., Ulica grada Vukovara 5/1, Zagreb |
 | Virman na PDF-u | Model HR00 · poziv sa znamenkama i crticama (npr. `2027-001`) · oznaka prijave u opisu |
 
-Sintetičke `@example.com` prijave obrisane (20. 11. 2026.). Ostala je stvarna prijava `IST2027-001`. Testni conference_admin računi obrisani. Osim super admina, otvorena su dva računa za Mirelu (`mice@etours.hr`, `mirela.gaspar@bcdme.com.hr`), samo za IST 2027. Aktivacijski e-mail još nije poslan.
+Sintetičke `@example.com` prijave obrisane (20. 11. 2026.). Ostala je stvarna prijava `IST2027-001`. Testni conference_admin računi obrisani. Na produkcijskom popisu Users 2. 12. 2026. vidjela se samo Renata. Dodavanje `mice@etours.hr` vratilo je `Failed to create user profile`. Renata je isti dan javila da je migracija `068` u SQL Editoru vratila `Success. No rows returned`. Politike nisu naknadno iščitane. Ne pokretati `068` ponovo.
 
 ### E-mail
 
@@ -97,20 +97,20 @@ Sintetičke `@example.com` prijave obrisane (20. 11. 2026.). Ostala je stvarna p
 
 ### Otvoreno prije / tijekom klijentskog testa
 
-1. Pokrenuti migraciju `067` (scoped admin RLS) u SQL Editoru, pa commit/push scoped-admin koda.
+1. Objaviti popravak unosa profila, pa na Add New User dodati `mice@etours.hr`. Račun se na popisu još ne vidi.
 2. Jedna klijentska prijava na stvarnu adresu → inbox + predračun.
 3. SWIFT (opcionalno); PDV % od agencije.
 4. Po dogovoru: ostaviti IST objavljen ili vratiti u nacrt.
 
 ### Preporučeni idući korak
 
-1) SQL `067` → 2) commit/push scoped admin → 3) klijentski prolaz na https://meetflow-conference.vercel.app/conferences/ist-2027/register
+Objaviti popravak unosa profila, pa Add New User za `mice@etours.hr`, pa klijentski prolaz na https://meetflow-conference.vercel.app/conferences/ist-2027/register
 
 ## Kasnije, po konferenciji
 
 1. Koji je postotak PDV-a unutar tih iznosa?
-2. Je li koktel dobrodošlice i dalje zasebna stavka, i koja mu je cijena?
-3. Koji hoteli i koje cijene noćenja idu u prijavu?
+2. Koktel je zasebna stavka. Cijena za IST 2027 još nije dana.
+3. Hoteli nisu fiksni popis. Obrazac Hotel options već traži naziv, tip sobe, broj osoba, cijenu po noći, opis, datume i broj soba. Agencija to ispuni kad dogovori smještaj.
 4. Što znači prijenos dokumentacije: datoteka uz prijavu, ili uvoz postojećih prijava?
 5. Koja su pravila otkazivanja simpozija?
 6. Koji je SWIFT/BIC uz IBAN HR6524840081100145534 (Raiffeisenbank Austria d.d. već upisan)?
