@@ -2064,7 +2064,7 @@
       "status": "Status",
       "requested": "Requested",
       "actions": "Actions",
-      "invoicePdf": "Invoice PDF",
+      "invoicePdf": "Payment confirmation PDF",
       "approve": "Approve",
       "reject": "Reject",
       "process": "Process",

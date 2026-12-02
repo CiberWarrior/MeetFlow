@@ -67,14 +67,24 @@ export async function GET(request: NextRequest) {
     // Header
     doc.setFontSize(20)
     doc.setFont('helvetica', 'bold')
-    doc.text('INVOICE', pageWidth - margin, yPos, { align: 'right' })
+    const isPaid = fullRegistration.payment_status === 'paid'
+    doc.text(isPaid ? 'PAYMENT CONFIRMATION' : 'PAYMENT SUMMARY', pageWidth - margin, yPos, {
+      align: 'right',
+    })
     yPos += 10
 
     doc.setFontSize(10)
     doc.setFont('helvetica', 'normal')
-    doc.text(`Invoice #: ${fullRegistration.invoice_id || fullRegistration.id.substring(0, 8)}`, pageWidth - margin, yPos, {
-      align: 'right',
-    })
+    doc.text(
+      `Reference: ${
+        fullRegistration.registration_number ||
+        fullRegistration.invoice_id ||
+        fullRegistration.id.substring(0, 8)
+      }`,
+      pageWidth - margin,
+      yPos,
+      { align: 'right' }
+    )
     yPos += 5
     doc.text(`Date: ${new Date(fullRegistration.created_at).toLocaleDateString()}`, pageWidth - margin, yPos, {
       align: 'right',
@@ -84,7 +94,7 @@ export async function GET(request: NextRequest) {
     // Bill To section
     doc.setFontSize(12)
     doc.setFont('helvetica', 'bold')
-    doc.text('Bill To:', margin, yPos)
+    doc.text('Participant:', margin, yPos)
     yPos += 7
 
     doc.setFontSize(10)
@@ -127,12 +137,16 @@ export async function GET(request: NextRequest) {
     // Item row
     doc.setFont('helvetica', 'normal')
     const itemDescription = 'Conference Registration'
-    const itemAmount = paymentHistory && paymentHistory.length > 0
-      ? paymentHistory[0].amount
-      : 0
+    const itemAmount = Number(
+      paymentHistory && paymentHistory.length > 0
+        ? paymentHistory[0].amount
+        : fullRegistration.payment_amount ?? 0
+    )
+    const currency = String(fullRegistration.payment_currency || 'EUR').toUpperCase()
+    const formattedAmount = `${itemAmount.toFixed(2)} ${currency}`
 
     doc.text(itemDescription, margin, yPos)
-    doc.text(`$${itemAmount.toFixed(2)}`, pageWidth - margin, yPos, { align: 'right' })
+    doc.text(formattedAmount, pageWidth - margin, yPos, { align: 'right' })
     yPos += 10
 
     // Total
@@ -140,8 +154,8 @@ export async function GET(request: NextRequest) {
     yPos += 5
     doc.setFont('helvetica', 'bold')
     doc.setFontSize(12)
-    doc.text('Total:', pageWidth - margin - 50, yPos)
-    doc.text(`$${itemAmount.toFixed(2)}`, pageWidth - margin, yPos, { align: 'right' })
+    doc.text('Total:', pageWidth - margin - 60, yPos)
+    doc.text(formattedAmount, pageWidth - margin, yPos, { align: 'right' })
     yPos += 10
 
     // Payment status
@@ -159,7 +173,7 @@ export async function GET(request: NextRequest) {
     yPos = pageHeight - 30
     doc.setFontSize(8)
     doc.setTextColor(128, 128, 128)
-    doc.text('Thank you for your registration!', pageWidth / 2, yPos, { align: 'center' })
+    doc.text('This document is not a tax invoice.', pageWidth / 2, yPos, { align: 'center' })
 
     // Generate PDF buffer
     const pdfBuffer = Buffer.from(doc.output('arraybuffer'))
@@ -168,7 +182,7 @@ export async function GET(request: NextRequest) {
     return new NextResponse(pdfBuffer, {
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="invoice-${fullRegistration.id.substring(0, 8)}.pdf"`,
+        'Content-Disposition': `attachment; filename="payment-confirmation-${fullRegistration.id.substring(0, 8)}.pdf"`,
       },
     })
   } catch (error) {

@@ -2064,7 +2064,7 @@
       "status": "Status",
       "requested": "Zatraženo",
       "actions": "Radnje",
-      "invoicePdf": "Račun PDF",
+      "invoicePdf": "Potvrda o plaćanju PDF",
       "approve": "Odobri",
       "reject": "Odbij",
       "process": "Obradi",
