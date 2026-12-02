@@ -18,16 +18,20 @@ export const dynamic = 'force-dynamic'
 export async function GET() {
   try {
     // ✅ Use centralized auth helper
-    const { user, profile, supabase } = await requireSuperAdmin()
+    const { user, profile } = await requireSuperAdmin()
 
     log.info('Fetching all users for super admin', {
       userId: user.id,
       email: profile.email,
     })
 
+    // The session client only returns the caller's own profile in production, so
+    // the list is read with the service role after the super admin check above.
+    const adminClient = createAdminClient()
+
     // Get all user profiles with their conference assignments
     // Use explicit relationship to avoid ambiguity (user_id foreign key, not granted_by)
-    const { data: users, error } = await supabase
+    const { data: users, error } = await adminClient
       .from('user_profiles')
       .select(`
         *,
@@ -116,7 +120,7 @@ export async function POST(request: NextRequest) {
     const adminClient = createAdminClient()
     const account = await resolveOrganizerAccount({
       authAdmin: adminClient.auth.admin,
-      profiles: supabase,
+      profiles: adminClient,
       email,
       fullName,
       organization: organization || null,

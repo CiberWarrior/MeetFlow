@@ -168,6 +168,26 @@ describe('POST /api/admin/users activation', () => {
     expect(sendEmailMock).not.toHaveBeenCalled()
   })
 
+  it('finds an existing profile with the service role even if the session cannot see it', async () => {
+    const db = database()
+    db.state.profile = { data: { id: 'user-existing' }, error: null }
+    const blindSession = database()
+    createAdminClientMock.mockReturnValue(db.client)
+    requireSuperAdminMock.mockResolvedValue({
+      user: { id: 'super-1' },
+      profile: { id: 'super-1' },
+      supabase: blindSession.client,
+    })
+
+    const response = await POST(request(validBody))
+    const json = await response.json()
+
+    expect(response.status).toBe(200)
+    expect(json.already_exists).toBe(true)
+    expect(db.writes).toHaveLength(0)
+    expect(blindSession.writes).toHaveLength(0)
+  })
+
   it('keeps the account when activation email delivery fails', async () => {
     const db = database()
     sendEmailMock.mockRejectedValueOnce(new Error('provider down'))
