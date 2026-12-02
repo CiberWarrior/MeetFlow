@@ -27,7 +27,7 @@ const sendEmailMock = sendOrganizerActivationEmail as jest.Mock
 const TOKEN = '0123456789abcdef0123456789abcdef'
 
 function database() {
-  const writes: Array<{ table: string; payload: unknown }> = []
+  const writes: Array<{ table: string; payload: unknown; options?: unknown }> = []
   const state = {
     profile: { data: null as { id: string } | null, error: null as { message: string } | null },
     profileInsert: { error: null as { message: string } | null },
@@ -68,6 +68,11 @@ function database() {
         insert: (payload: unknown) => {
           action = 'insert'
           writes.push({ table, payload })
+          return api
+        },
+        upsert: (payload: unknown, options?: unknown) => {
+          action = 'insert'
+          writes.push({ table, payload, options })
           return api
         },
         ilike: () => api,
@@ -133,6 +138,12 @@ describe('POST /api/admin/users activation', () => {
     ])
     expect(sendEmailMock).toHaveBeenCalledTimes(1)
     expect(JSON.stringify(json)).not.toContain(TOKEN)
+    expect(db.writes[0].options).toEqual({ onConflict: 'id' })
+    expect(db.writes[0].payload).toMatchObject({
+      id: 'user-new',
+      role: 'conference_admin',
+      active: true,
+    })
   })
 
   it('does not duplicate a confirmed account or change its password', async () => {

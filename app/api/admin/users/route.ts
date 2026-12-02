@@ -154,17 +154,21 @@ export async function POST(request: NextRequest) {
       })
     }
 
-    // user_profiles has no INSERT policy. The signed-in super admin can read and
-    // update profiles, but this insert must use the service role.
-    const { error: createProfileError } = await adminClient.from('user_profiles').insert({
-      id: account.userId,
-      email,
-      full_name: fullName,
-      role,
-      phone: phone || null,
-      organization: organization || null,
-      active: true,
-    })
+    // user_profiles has no INSERT policy, so this write must use the service role.
+    // Production already holds a profile row for a freshly created auth user, so
+    // upsert on id sets our values instead of failing with a duplicate key.
+    const { error: createProfileError } = await adminClient.from('user_profiles').upsert(
+      {
+        id: account.userId,
+        email,
+        full_name: fullName,
+        role,
+        phone: phone || null,
+        organization: organization || null,
+        active: true,
+      },
+      { onConflict: 'id' }
+    )
 
     if (createProfileError) {
       log.error('User profile creation failed', createProfileError, {
