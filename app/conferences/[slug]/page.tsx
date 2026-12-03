@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
@@ -14,6 +14,7 @@ import {
   CheckCircle,
   Building2,
 } from 'lucide-react'
+import ConferencePilot from '@/components/conference/ConferencePilot'
 import type { Conference } from '@/types/conference'
 
 export default function ConferencePage() {
@@ -199,6 +200,10 @@ export default function ConferencePage() {
           </div>
         </div>
       </section>
+
+      <Suspense fallback={null}>
+        <ConferencePilot conference={conference} />
+      </Suspense>
 
       {/* Registration and Abstract Forms - Modern Cards */}
       {(registrationEnabled || abstractSubmissionEnabled) && (
