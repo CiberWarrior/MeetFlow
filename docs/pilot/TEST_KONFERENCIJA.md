@@ -25,7 +25,7 @@ Kartica nije uvjet. Pilot ostaje na virmanu.
 | Odgovor | Već postoji | Što nedostaje | Posao |
 | --- | --- | --- | --- |
 | Kategorije: sudionik, student, osoba u pratnji. Studentska cijena je za studente (Renata, 20. 11. 2026.). Dokaz studentskog statusa nije tražen | Kotizacija je slobodan naziv. Osoba u pratnji može biti vezana uz sudionika | Sustav ne provjerava studentsku iskaznicu | Postava triju kotizacija |
-| Iznosi su s PDV-om. Do 31. 3. 2027.: sudionik 500, student 400, pratnja 300. Od 1. 4. 2027.: 600, 500 i 400 eura | Šest kotizacija s datumom od–do. Obrazac kotizacije šalje upisani iznos kao bruto, s `prices_include_vat`. API iz toga izračuna neto | Postotak PDV-a unutar cijene i dalje nije dan, pa se neto za stvarni račun još ne zna. U testu je stopa 25% samo primjer: neto bi tada bio 400, 320 i 240, a sudionik i dalje plaća 500, 400 i 300 | Šest redaka s datumima: postava. Obrazac je već promijenjen |
+| Iznosi su s PDV-om. Do 31. 3. 2027.: sudionik 500, student 400, pratnja 300. Od 1. 4. 2027.: 600, 500 i 400 eura | Šest kotizacija s datumom od–do. Obrazac kotizacije šalje upisani iznos kao bruto, s `prices_include_vat`. API iz toga izračuna neto | Renata (2. 12. 2026.): za kotizaciju vrijedi opća stopa PDV-a od 25 %. Konačni račun izdaje e-Tours i on odgovara za porezno tumačenje. Uz 25 % neto je 400, 320 i 240 (rane cijene) te 480, 400 i 320 (kasne), a sudionik i dalje plaća 500, 400 i 300 odnosno 600, 500 i 400. Stopa na konferenciji IST 2027 nije provjerena u produkciji | Šest redaka s datumima: postava. Obrazac je već promijenjen |
 | Što kotizacija uključuje. Sudionik: znanstveni program, otvaranje u ponedjeljak, simpozijsku večeru u srijedu, pauze za kavu, cjelodnevni izlet s ručkom u petak i PDV. Pratnja: otvaranje, večeru i izlet s ručkom. Pratnja nema materijale, pauze ni pristup predavanjima. Koktel i smještaj su zasebne stavke. Hotel se upisuje po konferenciji u Hotel options: naziv, tip sobe, broj osoba, cijena po noći, opis, datumi i broj soba (Renata, 20. 11. 2026.) | Hotel options to već imaju. Sklopljeni „Hotel #1” je prazan red dok se ne ispuni | Za IST 2027 hoteli još nisu ispunjeni. Cijena koktela za IST nije upisana | Agencija puni Hotel options kad dogovori smještaj |
 | Polja: titula, ime, prezime, e-mail, država, institucija, dolazak na večeru i izlet, napomena o prehrani. Ako firmu snosi trošak, na prijavi trebaju naziv firme i njezin OIB ili VAT (Renata, 20. 11. 2026.) | Ime, prezime i e-mail su jezgra. Ostalo su vlastita polja. Nakon odabira kotizacije forma pita tko plaća. Ako je tvrtka, traži naziv, adresu i OIB ili VAT. Predračun i Excel izvoz nose naziv i OIB/VAT | Nema popisa titula. Koktel dobrodošlice nije u opisu uključenog. Adresa tvrtke je i dalje obavezna, iako je dogovoreno samo ime i OIB/VAT | Polja: postava |
 | Grupne prijave i prijenos dokumentacije: da | Više osoba na jednoj prijavi postoji. Polje za datoteku postoji | „Prijenos dokumentacije” može značiti uvoz iz empl.io. Taj uvoz ne postoji | Grupa i datoteka na formi: postava. Uvoz njihovih lista: srednje |
@@ -89,26 +89,26 @@ Workspace: `/Users/renchi/Documents/Cursor/MeetFlow`. Produkcija: https://meetfl
 | Primatelj | e-Tours d.o.o., IBAN `HR6524840081100145534`, Raiffeisenbank Austria d.d., Ulica grada Vukovara 5/1, Zagreb |
 | Virman na PDF-u | Model HR00 · poziv sa znamenkama i crticama (npr. `2027-001`) · oznaka prijave u opisu |
 
-Sintetičke `@example.com` prijave obrisane (20. 11. 2026.). Ostala je stvarna prijava `IST2027-001`. Testni conference_admin računi obrisani. Na produkcijskom popisu Users 2. 12. 2026. vidjela se samo Renata. Dodavanje `mice@etours.hr` vratilo je `Failed to create user profile`. Renata je isti dan javila da je migracija `068` u SQL Editoru vratila `Success. No rows returned`. Politike nisu naknadno iščitane. Ne pokretati `068` ponovo.
+Sintetičke `@example.com` prijave obrisane (20. 11. 2026.). Ostala je stvarna prijava `IST2027-001`. Renata je 2. 12. 2026. javila da je migracija `068` u SQL Editoru vratila `Success. No rows returned`. Ne pokretati `068` ponovo. Isti dan: Users ima 3 Active — Renata (super-admin), `mirela.gaspar@bcdme.com.hr` i `mice@etours.hr` (oba conference_admin, 1 konferencija, Last Login Never). Primarni račun za Mirelu je osobni mail. Intro/beta mail Mireli poslan 2. 12. navečer; odgovori agencije još nisu stigli. Sažeci nisu dio agencijskog testa dok se drugačije ne dogovori. Produkcija READY na `0d9a37c`.
 
 ### E-mail
 
-`RESEND_API_KEY` upisan u Supabase Edge Function Secrets. Pošiljatelj: `MeetFlow <noreply@renatahorvat.com>` (domena verified). Prvu potvrdu na stvarni inbox još treba ručno potvrditi nakon prijave.
+`RESEND_API_KEY` i `EMAIL_FROM` (`MeetFlow <noreply@renatahorvat.com>`) na Vercel Production; domena verified. Aktivacijski mail za organizatore radi. Prvu potvrdu prijave na stvarni inbox još treba ručno potvrditi nakon svježe prijave.
 
 ### Otvoreno prije / tijekom klijentskog testa
 
-1. Objaviti popravak unosa profila, pa na Add New User dodati `mice@etours.hr`. Račun se na popisu još ne vidi.
-2. Jedna klijentska prijava na stvarnu adresu → inbox + predračun.
-3. SWIFT (opcionalno); PDV % od agencije.
+1. Mirelin prvi login + beta feedback.
+2. Jedna svježa prijava na stvarnu adresu → inbox + predračun (nakon deploya `0d9a37c` još nije odrađeno).
+3. SWIFT (opcionalno); PDV 13%/25% pitanje za e-Tours; hoteli/koktel; pravila otkazivanja.
 4. Po dogovoru: ostaviti IST objavljen ili vratiti u nacrt.
 
 ### Preporučeni idući korak
 
-Objaviti popravak unosa profila, pa Add New User za `mice@etours.hr`, pa klijentski prolaz na https://meetflow-conference.vercel.app/conferences/ist-2027/register
+Čekati Mirelin prolaz kroz admin; po želji jedna testna prijava na https://meetflow-conference.vercel.app/conferences/ist-2027/register
 
 ## Kasnije, po konferenciji
 
-1. Koji je postotak PDV-a unutar tih iznosa?
+1. PDV je 25 % (Renata, 2. 12. 2026.). Pitanje za e-Tours: kotizacija uključuje simpozijsku večeru i ručak na izletu. Primjenjuje li se 25 % na cijeli iznos, ili se dio računa po 13 %? Do odgovora u aplikaciji ostaje 25 %.
 2. Koktel je zasebna stavka. Cijena za IST 2027 još nije dana.
 3. Hoteli nisu fiksni popis. Obrazac Hotel options već traži naziv, tip sobe, broj osoba, cijenu po noći, opis, datume i broj soba. Agencija to ispuni kad dogovori smještaj.
 4. Što znači prijenos dokumentacije: datoteka uz prijavu, ili uvoz postojećih prijava?

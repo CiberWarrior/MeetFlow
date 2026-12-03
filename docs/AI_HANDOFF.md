@@ -1,19 +1,18 @@
 # MeetFlow AI handoff
 
-Snapshot: 2026-12-02 (Europe/Zagreb).
+Snapshot: 2026-12-02 evening (Europe/Zagreb).
 Repository: `/Users/renchi/Documents/Cursor/MeetFlow`.
 See `docs/pilot/TEST_KONFERENCIJA.md` → **Priprema za klijentsko testiranje**.
 
-**User-reported, 2026-12-02.** Renata ran `supabase/migrations/068_scope_registration_and_abstract_permissions.sql` in the Supabase SQL Editor and reported `Success. No rows returned`. This session did not query production to list policies. Do not run that SQL again. Rollback remains `docs/sql/ROLLBACK_068_scope_registration_and_abstract_permissions.sql`.
+**User-reported, 2026-12-02.** Renata ran `supabase/migrations/068_scope_registration_and_abstract_permissions.sql` in the Supabase SQL Editor and reported `Success. No rows returned`. Do not run that SQL again. Rollback: `docs/sql/ROLLBACK_068_scope_registration_and_abstract_permissions.sql`. Same day: Renata set Vercel Production `RESEND_API_KEY` and `EMAIL_FROM` (`MeetFlow <noreply@renatahorvat.com>`), created both Mirela conference-admin accounts, and **sent Mirela the beta intro email**. Mirela has not replied yet. Renata: abstracts are out of agency scope unless renegotiated (`can_manage_abstracts` stays false for agency).
 
-**Done:** IST 2027 published (`ist-2027`, code `IST2027`). Migrations `067` and, by Renata's report, `068` are applied. Commits `1cda03c` and `ef6bbee` are on `origin/main`. On 2026-12-02 the production Users list showed only Renata (`screatives.info@gmail.com`). Mirela's profiles were not listed. Add New User for `mice@etours.hr` returned `Failed to create user profile` because `user_profiles` has no INSERT policy and the route inserted with the signed-in client. The insert now uses the service-role client. Do not create a second account if the first create succeeds.
+**Done (verified):** IST 2027 published (`ist-2027`, `IST2027`). Migrations `067` and (user-reported) `068` applied. Production deploy **READY** at `0d9a37c` on `origin/main`. Users list (screenshot 2026-12-02 ~19:00): Renata super-admin; two Active conference admins, Last Login Never — `mirela.gaspar@bcdme.com.hr` (primary) and `mice@etours.hr`, each 1 conference. Shipped since morning: service-role create/list/get/patch/delete users (`38f8835`…`5c0d0fd`), profile upsert (`f7edc6d`), admin proforma download (`609b3b7`), invoice PDF → payment confirmation + registration currency (`0d9a37c`). Agency flags: `can_edit_conference` true, `can_manage_abstracts` false, `can_delete_data` false; check-in/certificates on by Renata’s choice.
 
-**Recommended next task:** Deploy this profile-insert fix, then Renata retries Add New User for `mice@etours.hr` as conference admin on IST 2027 only, with `can_edit_conference` true, `can_manage_abstracts` false, and `can_delete_data` false. Check-in and certificates stay on, by her choice on 2026-12-02. Ask Renata for the organizing-committee email before creating that account: `conference_admin` on IST 2027 with `can_manage_abstracts` only.
-Do not run `supabase db push`. Do not weaken RLS 067 or 068. Do not give platform super-admin access to the agency or the committee.
+**Not done / do not ship:** No fresh end-to-end public registration after this deploy (older `IST2027-001` remains). Uncommitted local `ConferencePilot` / `?ui-pilot=1` work and related message edits — do not commit without asking. Local edits in `docs/pilot/TEST_KONFERENCIJA.md` may lag this snapshot.
 
-Earlier snapshot below (2026-11-07 / 2026-11-19). Where it disagrees with the paragraph above or with `docs/pilot/TEST_KONFERENCIJA.md`, those win.
+**Recommended next task:** Wait for Mirela’s first login and beta feedback; optionally run one synthetic public registration on https://meetflow-conference.vercel.app/conferences/ist-2027/register to a real inbox and confirm confirmation + proforma email. Do not create a committee admin until Renata asks. Do not run `supabase db push`. Do not weaken RLS 067/068. Do not give platform super-admin to the agency.
 
-Earlier snapshot below (2026-11-07 / 2026-11-19). Where it disagrees with the paragraph above or with `docs/pilot/TEST_KONFERENCIJA.md`, those win.
+Earlier snapshot below (2026-11-07 / 2026-11-19). Where it disagrees with the paragraph above or with `docs/pilot/TEST_KONFERENCIJA.md`, the paragraph above wins for 2026-12-02 evening.
 
 ---
 
