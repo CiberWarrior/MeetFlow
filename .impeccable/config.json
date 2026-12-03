@@ -35,6 +35,24 @@
         ],
         "createdAt": "2026-11-20T10:46:38.668Z",
         "reason": "pre-existing page palette; only fixing hardcoded inquiryId=test that caused Postgres 22P02"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "app/admin/conferences/[id]/settings/page.tsx"
+        ],
+        "createdAt": "2026-11-20T17:33:57.446Z",
+        "reason": "Existing MeetFlow settings palette. This task splits abstract and registration admin; project rules say preserve the visual identity, including the purple abstract cards and blue-purple save button already in the file."
+      },
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "files": [
+          "app/home-typography.css"
+        ],
+        "createdAt": "2026-12-03T10:15:18.983Z",
+        "reason": "User confirmed Space Grotesk Bold for the MeetFlow homepage hero after reviewing meetflowai.co."
       }
     ]
   }

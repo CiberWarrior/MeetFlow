@@ -6,17 +6,16 @@ import { useTranslations } from 'next-intl'
 import Footer from '@/components/Footer'
 import { showSuccess, showError } from '@/utils/toast'
 import { getMobilePhoneIssue, normalizeMobilePhone } from '@/lib/mobile-phone'
+import './home-typography.css'
+import './home-hero.css'
 import './quote-form.css'
 import {
   ArrowRight,
+  ChevronDown,
   Upload,
   Users,
-  Calendar,
-  TrendingUp,
-  Zap,
   FileText,
   BarChart3,
-  Sparkles,
   CheckCircle,
   Info,
   Clock,
@@ -129,13 +128,13 @@ function ContactForm() {
   }
 
   const fieldClassName =
-    'quote-field w-full px-4 py-3 border-2 border-gray-300 rounded-lg bg-white transition-colors'
+    'quote-field w-full px-4 py-3 border border-slate-300 rounded-lg bg-white transition-colors'
 
   return (
-    <div className="bg-gradient-to-br from-white to-gray-50 rounded-2xl p-8 md:p-10 shadow-2xl border-2 border-gray-200">
+    <div className="rounded-xl bg-white p-6 text-slate-900 sm:p-8">
       <div className="mb-6">
-        <h3 className="text-2xl font-bold text-gray-900 mb-2">{t('requestQuote')}</h3>
-        <p className="text-gray-600">{t('fillForm')}</p>
+        <h3 className="mb-2 text-2xl text-slate-900">{t('requestQuote')}</h3>
+        <p className="text-slate-600">{t('fillForm')}</p>
       </div>
       <form onSubmit={handleSubmit} className="quote-form space-y-6">
         <div className="grid md:grid-cols-2 gap-6">
@@ -345,7 +344,7 @@ function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 px-6 rounded-lg font-bold text-lg flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl"
+          className="flex min-h-12 w-full items-center justify-center gap-3 rounded-lg bg-indigo-700 px-6 py-3 text-lg font-semibold text-white hover:bg-indigo-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting ? (
             <>
@@ -410,45 +409,37 @@ function PricingSection() {
     }).format(amount)
 
   return (
-    <section id="pricing" className="py-24 bg-gradient-to-b from-white to-gray-50 scroll-mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            {t('title')}
-          </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">{t('subtitle')}</p>
+    <section id="pricing" aria-labelledby="home-pricing-heading" className="scroll-mt-16 bg-white py-14 md:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 id="home-pricing-heading" className="max-w-2xl text-balance text-3xl tracking-tight text-slate-900 md:text-4xl">
+          {t('title')}
+        </h2>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">{t('subtitle')}</p>
 
-          {/* Billing cycle toggle */}
-          <div className="mt-8 inline-flex items-center gap-1 bg-gray-100 rounded-full p-1">
+        <div role="group" aria-label={`${t('monthly')} / ${t('yearly')}`} className="mt-6 inline-flex rounded-lg bg-slate-100 p-1">
+          {(['monthly', 'yearly'] as const).map((option) => (
             <button
-              onClick={() => setCycle('monthly')}
-              className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${
-                cycle === 'monthly'
-                  ? 'bg-white text-gray-900 shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
+              key={option}
+              type="button"
+              aria-pressed={cycle === option}
+              onClick={() => setCycle(option)}
+              className={`min-h-11 rounded-md px-5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 ${
+                cycle === option
+                  ? 'bg-white text-slate-900 ring-1 ring-slate-300'
+                  : 'text-slate-700 hover:text-slate-900'
               }`}
             >
-              {t('monthly')}
+              {t(option)}
             </button>
-            <button
-              onClick={() => setCycle('yearly')}
-              className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${
-                cycle === 'yearly'
-                  ? 'bg-white text-gray-900 shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              {t('yearly')}
-            </button>
-          </div>
+          ))}
         </div>
 
         {loading ? (
-          <p className="text-center text-gray-400">{t('loading')}</p>
+          <p className="mt-10 text-slate-600">{t('loading')}</p>
         ) : plans.length === 0 ? (
-          <p className="text-center text-gray-400">{t('noPlans')}</p>
+          <p className="mt-10 text-slate-600">{t('noPlans')}</p>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch">
+          <div className="mt-10 grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
             {plans.map((plan, index) => {
               const highlighted = index === 1
               const price =
@@ -460,44 +451,42 @@ function PricingSection() {
               return (
                 <div
                   key={plan.id}
-                  className={`relative flex flex-col rounded-2xl border bg-white p-8 shadow-sm ${
-                    highlighted
-                      ? 'border-indigo-500 ring-2 ring-indigo-200 shadow-lg'
-                      : 'border-gray-200'
+                  className={`relative flex flex-col rounded-xl border bg-white p-6 sm:p-8 ${
+                    highlighted ? 'border-indigo-700 ring-1 ring-indigo-700' : 'border-slate-200'
                   }`}
                 >
                   {highlighted && (
-                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold">
+                    <span className="absolute -top-3 left-6 rounded-full bg-indigo-700 px-3 py-1 text-xs font-semibold text-white">
                       {t('mostPopular')}
                     </span>
                   )}
-                  <h3 className="text-xl font-bold text-gray-900">{plan.name}</h3>
+                  <h3 className="text-xl text-slate-900">{plan.name}</h3>
                   {plan.description && (
-                    <p className="mt-2 text-sm text-gray-500">{plan.description}</p>
+                    <p className="mt-2 text-sm text-slate-600">{plan.description}</p>
                   )}
                   <div className="mt-6">
-                    <span className="text-4xl font-black text-gray-900">
+                    <span className="text-4xl font-bold tabular-nums tracking-tight text-slate-900">
                       {formatPrice(price, plan.currency)}
                     </span>
-                    <span className="text-gray-500 text-sm">
+                    <span className="text-sm text-slate-600">
                       {cycle === 'monthly' ? t('perMonth') : t('perYear')}
                     </span>
                   </div>
                   {cycle === 'yearly' && (
-                    <p className="mt-1 text-xs text-gray-400">{t('billedYearly')}</p>
+                    <p className="mt-1 text-xs text-slate-600">{t('billedYearly')}</p>
                   )}
 
-                  <ul className="mt-6 space-y-3 flex-1">
-                    <li className="flex items-start gap-2 text-sm text-gray-700">
-                      <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                  <ul className="mt-6 flex-1 space-y-3">
+                    <li className="flex items-start gap-2 text-sm text-slate-700">
+                      <CheckCircle className="h-5 w-5 flex-shrink-0 text-indigo-700" aria-hidden="true" />
                       <span>
                         {unlimitedConf
                           ? t('conferencesUnlimited')
                           : `${plan.max_conferences} ${t('conferences')}`}
                       </span>
                     </li>
-                    <li className="flex items-start gap-2 text-sm text-gray-700">
-                      <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                    <li className="flex items-start gap-2 text-sm text-slate-700">
+                      <CheckCircle className="h-5 w-5 flex-shrink-0 text-indigo-700" aria-hidden="true" />
                       <span>
                         {unlimitedReg
                           ? t('registrationsUnlimited')
@@ -505,17 +494,14 @@ function PricingSection() {
                       </span>
                     </li>
                     {plan.max_storage_gb != null && (
-                      <li className="flex items-start gap-2 text-sm text-gray-700">
-                        <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                      <li className="flex items-start gap-2 text-sm text-slate-700">
+                        <CheckCircle className="h-5 w-5 flex-shrink-0 text-indigo-700" aria-hidden="true" />
                         <span>{t('storage', { gb: plan.max_storage_gb })}</span>
                       </li>
                     )}
                     {plan.features.map((feature, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start gap-2 text-sm text-gray-700"
-                      >
-                        <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                      <li key={i} className="flex items-start gap-2 text-sm text-slate-700">
+                        <CheckCircle className="h-5 w-5 flex-shrink-0 text-indigo-700" aria-hidden="true" />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -523,14 +509,14 @@ function PricingSection() {
 
                   <Link
                     href={`/subscribe?plan=${plan.slug}&cycle=${cycle}`}
-                    className={`mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-colors ${
+                    className={`mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 ${
                       highlighted
-                        ? 'bg-indigo-600 text-white hover:bg-indigo-700'
-                        : 'bg-gray-900 text-white hover:bg-gray-800'
+                        ? 'bg-indigo-700 text-white hover:bg-indigo-800'
+                        : 'bg-slate-900 text-white hover:bg-slate-800'
                     }`}
                   >
                     {t('choosePlan')}
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
               )
@@ -542,6 +528,144 @@ function PricingSection() {
   )
 }
 
+const ICON_TILE_CLASS =
+  'flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-indigo-400 text-[#080d1c] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-110'
+
+const HERO_WAVE_LINE_COUNT = 46
+const HERO_WAVE_POINT_COUNT = 61
+
+function getHeroWavePoints(lineIndex: number, phase: number) {
+  const s = lineIndex / (HERO_WAVE_LINE_COUNT - 1)
+  const spread = 2.8 + 0.4 * Math.sin(phase * 0.45)
+  let points = ''
+  for (let j = 0; j < HERO_WAVE_POINT_COUNT; j++) {
+    const x = 20 + j * 9
+    const y =
+      215 +
+      95 * Math.sin(x * 0.0165 + s * spread + phase) +
+      (s - 0.5) * 170 * Math.cos(x * 0.0085 + 0.6 + phase * 0.6)
+    points += `${j ? ' ' : ''}${x.toFixed(1)},${y.toFixed(1)}`
+  }
+  return points
+}
+
+const HERO_WAVE_LINES = Array.from({ length: HERO_WAVE_LINE_COUNT }, (_, i) => ({
+  points: getHeroWavePoints(i, 0),
+  opacity: Number((0.22 + 0.5 * Math.sin((i / (HERO_WAVE_LINE_COUNT - 1)) * Math.PI)).toFixed(2)),
+}))
+
+function HeroWave() {
+  const svgRef = useRef<SVGSVGElement>(null)
+  const lineRefs = useRef<(SVGPolylineElement | null)[]>([])
+  const gradientRef = useRef<SVGLinearGradientElement>(null)
+
+  useEffect(() => {
+    const svg = svgRef.current
+    if (!svg) return
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    let inView = true
+    let phase = 0
+    let lastTick = 0
+    let elapsed = 0
+
+    const draw = (now: number) => {
+      frame = requestAnimationFrame(draw)
+      const dt = Math.min(now - lastTick, 64)
+      lastTick = now
+      elapsed += dt
+      const ramp = Math.min(elapsed / 2500, 1)
+      phase += dt * 0.00026 * ramp * ramp * (3 - 2 * ramp)
+      lineRefs.current.forEach((line, i) => line?.setAttribute('points', getHeroWavePoints(i, phase)))
+      gradientRef.current?.setAttribute('gradientTransform', `translate(${(0.14 * Math.sin(phase * 0.7)).toFixed(4)} 0)`)
+    }
+
+    const stop = () => {
+      cancelAnimationFrame(frame)
+      frame = 0
+    }
+
+    const sync = () => {
+      if (reducedMotion.matches || !inView || document.hidden) {
+        stop()
+        return
+      }
+      if (!frame) {
+        lastTick = performance.now()
+        frame = requestAnimationFrame(draw)
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting
+      sync()
+    })
+    observer.observe(svg)
+    reducedMotion.addEventListener('change', sync)
+    document.addEventListener('visibilitychange', sync)
+    sync()
+
+    return () => {
+      stop()
+      observer.disconnect()
+      reducedMotion.removeEventListener('change', sync)
+      document.removeEventListener('visibilitychange', sync)
+    }
+  }, [])
+
+  return (
+    <svg
+      ref={svgRef}
+      viewBox="0 0 580 430"
+      aria-hidden="true"
+      focusable="false"
+      className="home-hero-wave order-2 h-auto max-h-60 w-full overflow-visible md:max-h-[440px]"
+    >
+      <defs>
+        <linearGradient id="hero-wave-edge-fade" gradientUnits="userSpaceOnUse" x1="20" x2="560" y1="0" y2="0">
+          <stop offset="0" stopColor="#fff" stopOpacity="0" />
+          <stop offset="0.07" stopColor="#fff" stopOpacity="0.14" />
+          <stop offset="0.16" stopColor="#fff" stopOpacity="0.5" />
+          <stop offset="0.27" stopColor="#fff" stopOpacity="0.92" />
+          <stop offset="0.34" stopColor="#fff" stopOpacity="1" />
+          <stop offset="0.66" stopColor="#fff" stopOpacity="1" />
+          <stop offset="0.73" stopColor="#fff" stopOpacity="0.92" />
+          <stop offset="0.84" stopColor="#fff" stopOpacity="0.5" />
+          <stop offset="0.93" stopColor="#fff" stopOpacity="0.14" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <mask id="hero-wave-edge-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="580" height="430">
+          <rect x="0" y="0" width="580" height="430" fill="url(#hero-wave-edge-fade)" />
+        </mask>
+        <linearGradient ref={gradientRef} id="hero-wave-flow" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#38bdf8" />
+          <stop offset="0.55" stopColor="#818cf8" />
+          <stop offset="1" stopColor="#c084fc" />
+        </linearGradient>
+      </defs>
+      <g
+        mask="url(#hero-wave-edge-mask)"
+        fill="none"
+        stroke="url(#hero-wave-flow)"
+        strokeWidth="1.1"
+        strokeLinejoin="round"
+      >
+        {HERO_WAVE_LINES.map((line, i) => (
+          <polyline
+            key={i}
+            ref={(el) => {
+              lineRefs.current[i] = el
+            }}
+            points={line.points}
+            opacity={line.opacity}
+          />
+        ))}
+      </g>
+    </svg>
+  )
+}
+
 export default function Home() {
   const tHero = useTranslations('home.hero')
   const tFeatures = useTranslations('home.features')
@@ -549,201 +673,82 @@ export default function Home() {
   const tContact = useTranslations('home.contact')
   const tFaq = useTranslations('home.faq')
   const tCta = useTranslations('home.cta')
+  const features = [
+    { title: tFeatures('smartRegistration'), description: tFeatures('smartRegistrationDesc'), href: '/features#smart-registration', icon: Users },
+    { title: tFeatures('abstractHub'), description: tFeatures('abstractHubDesc'), href: '/features#abstract-hub', icon: FileText },
+    { title: tFeatures('organizerDashboard'), description: tFeatures('organizerDashboardDesc'), href: '/features#organizer-dashboard', icon: BarChart3 },
+    { title: tFeatures('conferenceWebsites'), description: tFeatures('conferenceWebsitesDesc'), href: '/features#conference-websites', icon: Monitor },
+  ]
 
   return (
-    <main className="min-h-screen bg-white overflow-x-hidden">
+    <main className="home-page min-h-screen bg-white overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center bg-gradient-to-br from-slate-800 via-blue-900 to-purple-900 text-white overflow-hidden">
-        {/* Geometric pattern background */}
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 opacity-10">
-            <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#grid)" />
-            </svg>
+      <section aria-labelledby="home-hero-heading" className="relative flex min-h-[min(640px,100svh)] items-center overflow-hidden bg-[#080d1c] text-white">
+        <div aria-hidden="true" className="home-hero-glow absolute inset-0" style={{ background: 'radial-gradient(60% 80% at 78% 50%, rgba(99, 102, 241, 0.22), transparent 70%)' }} />
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-10 md:py-14 lg:px-8">
+          <div>
+            <h1 id="home-hero-heading" className="home-hero-reveal text-balance text-[2.5rem] leading-[1.04] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+              {tHero('titleLine1')} {tHero('titleLine2')}
+            </h1>
+            <p
+              className="home-hero-reveal mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
+              style={{ '--reveal-delay': '120ms' } as React.CSSProperties}
+            >
+              {tHero('subtitle')}
+            </p>
+            <a
+              href="#contact"
+              style={{ '--reveal-delay': '240ms' } as React.CSSProperties}
+              className="home-hero-reveal mt-7 inline-flex min-h-12 items-center rounded-[10px] bg-indigo-100 px-6 font-semibold text-indigo-950 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              {tHero('cta')}
+            </a>
+            <ul
+              className="home-hero-reveal mt-10 flex flex-wrap gap-x-7 gap-y-2.5 text-[15px] text-slate-200"
+              style={{ '--reveal-delay': '360ms' } as React.CSSProperties}
+            >
+              {[
+                tHero('easyRegistration'),
+                tHero('securePayments'),
+                tHero('abstractHub'),
+                tHero('realTimeAnalytics'),
+                tHero('customWebsites'),
+              ].map((label) => (
+                <li key={label} className="flex items-center gap-2.5">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+                  {label}
+                </li>
+              ))}
+            </ul>
           </div>
-          
-          {/* Decorative icons/shapes */}
-          <div className="absolute top-20 left-[10%] w-16 h-16 text-blue-400/20">
-            <Calendar className="w-full h-full" />
-          </div>
-          <div className="absolute top-40 right-[15%] w-20 h-20 text-purple-400/20">
-            <Users className="w-full h-full" />
-          </div>
-          <div className="absolute bottom-32 left-[20%] w-14 h-14 text-cyan-400/20">
-            <FileText className="w-full h-full" />
-          </div>
-          <div className="absolute bottom-40 right-[25%] w-12 h-12 text-violet-400/20">
-            <TrendingUp className="w-full h-full" />
-          </div>
-          
-          {/* Gradient orbs */}
-          <div className="absolute top-1/4 left-[5%] w-64 h-64 bg-blue-500/10 rounded-full filter blur-3xl"></div>
-          <div className="absolute bottom-1/4 right-[5%] w-80 h-80 bg-purple-500/10 rounded-full filter blur-3xl"></div>
-        </div>
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full">
-          <div className="max-w-4xl mx-auto">
-            {/* Content - Centered */}
-            <div className="text-center">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 bg-blue-500/10 backdrop-blur-sm rounded-full border border-blue-400/20">
-                <Sparkles className="w-4 h-4 text-blue-400" />
-                <span className="text-sm font-semibold text-blue-200">{tHero('badge')}</span>
-              </div>
-
-              {/* Main Heading */}
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 leading-[1.1]">
-                <span className="block bg-gradient-to-r from-blue-400 via-purple-400 to-violet-400 bg-clip-text text-transparent">
-                  {tHero('titleLine1')}
-                </span>
-                <span className="block text-white">
-                  {tHero('titleLine2')}
-                </span>
-              </h1>
-
-              {/* Subheading */}
-              <p className="text-lg md:text-xl mb-12 text-slate-300 leading-relaxed max-w-2xl mx-auto">
-                {tHero('subtitle')}
-              </p>
-
-              {/* Features list - 5 columns on larger screens */}
-              <div className="grid grid-cols-2 lg:grid-cols-5 gap-6 max-w-5xl mx-auto">
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl bg-slate-800/40 border-2 border-white/20 shadow-lg">
-                  <div className="w-12 h-12 rounded-full bg-green-500/30 flex items-center justify-center border-2 border-green-400/50">
-                    <CheckCircle className="w-6 h-6 text-green-400" />
-                  </div>
-                  <span className="text-white font-semibold text-base text-center">{tHero('easyRegistration')}</span>
-                </div>
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl bg-slate-800/40 border-2 border-white/20 shadow-lg">
-                  <div className="w-12 h-12 rounded-full bg-blue-500/30 flex items-center justify-center border-2 border-blue-400/50">
-                    <Zap className="w-6 h-6 text-blue-400" />
-                  </div>
-                  <span className="text-white font-semibold text-base text-center">{tHero('securePayments')}</span>
-                </div>
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl bg-slate-800/40 border-2 border-white/20 shadow-lg">
-                  <div className="w-12 h-12 rounded-full bg-violet-500/30 flex items-center justify-center border-2 border-violet-400/50">
-                    <FileText className="w-6 h-6 text-violet-400" />
-                  </div>
-                  <span className="text-white font-semibold text-base text-center">{tHero('abstractHub')}</span>
-                </div>
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl bg-slate-800/40 border-2 border-white/20 shadow-lg">
-                  <div className="w-12 h-12 rounded-full bg-purple-500/30 flex items-center justify-center border-2 border-purple-400/50">
-                    <BarChart3 className="w-6 h-6 text-purple-400" />
-                  </div>
-                  <span className="text-white font-semibold text-base text-center">{tHero('realTimeAnalytics')}</span>
-                </div>
-                <div className="flex flex-col items-center gap-3 p-6 rounded-xl bg-slate-800/40 border-2 border-white/20 shadow-lg">
-                  <div className="w-12 h-12 rounded-full bg-indigo-500/30 flex items-center justify-center border-2 border-indigo-400/50">
-                    <Monitor className="w-6 h-6 text-indigo-400" />
-                  </div>
-                  <span className="text-white font-semibold text-base text-center">{tHero('customWebsites')}</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          <HeroWave />
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="py-24 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-20">
-            <div className="inline-block mb-4 px-6 py-2 bg-gradient-to-r from-blue-100 to-purple-100 rounded-full">
-              <span className="text-sm font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                {tFeatures('powerfulFeatures')}
-              </span>
-            </div>
-            <h2 className="text-4xl md:text-6xl font-black text-gray-900 mb-6">
-              {tFeatures('everythingYouNeed')}
-              <br />
-              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                {tFeatures('allInOnePlace')}
-              </span>
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              {tFeatures('streamlineDesc')}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Registration + Payment */}
-            <div className="group relative p-10 rounded-3xl bg-white border-2 border-gray-100 hover:border-blue-300 hover:shadow-2xl transition-all duration-500 overflow-hidden">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full -mr-20 -mt-20 opacity-10 blur-2xl"></div>
-              <div className="relative">
-                <div className="w-20 h-20 bg-gradient-to-br from-blue-500 via-blue-600 to-purple-600 rounded-3xl flex items-center justify-center mb-6 shadow-xl">
-                  <Users className="w-10 h-10 text-white" />
-                </div>
-                <h3 className="text-2xl font-black text-gray-900 mb-4">{tFeatures('smartRegistration')}</h3>
-                <p className="text-gray-600 leading-relaxed mb-6 text-base">
-                  {tFeatures('smartRegistrationDesc')}
-                </p>
-                <Link href="/features#smart-registration" className="inline-flex items-center gap-2 text-blue-600 font-bold hover:text-blue-700 transition-all text-sm">
+      <section aria-labelledby="home-features-heading" className="bg-slate-50 py-14 md:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="home-features-heading" className="max-w-2xl text-balance text-3xl tracking-tight text-slate-900 md:text-4xl">
+            {tFeatures('everythingYouNeed')} {tFeatures('allInOnePlace')}
+          </h2>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            {tFeatures('streamlineDesc')}
+          </p>
+          <ul className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 xl:grid-cols-4">
+            {features.map(({ title, description, href, icon: Icon }) => (
+              <li key={href} className="group flex flex-col items-start border-t border-slate-300 pt-5">
+                <span className={ICON_TILE_CLASS}>
+                  <Icon className="h-6 w-6" strokeWidth={2} aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-xl text-slate-900">{title}</h3>
+                <p className="mb-3 mt-2 max-w-prose text-base leading-relaxed text-slate-600">{description}</p>
+                <Link href={href} aria-label={`${tFeatures('learnMore')}: ${title}`} className="mt-auto inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-blue-800 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
                   {tFeatures('learnMore')}
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-              </div>
-            </div>
-
-            {/* Abstract Management */}
-            <div className="group relative p-10 rounded-3xl bg-white border-2 border-gray-100 hover:border-purple-300 hover:shadow-2xl transition-all duration-500 overflow-hidden">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full -mr-20 -mt-20 opacity-10 blur-2xl"></div>
-              <div className="relative">
-                <div className="w-20 h-20 bg-gradient-to-br from-purple-500 via-purple-600 to-pink-600 rounded-3xl flex items-center justify-center mb-6 shadow-xl">
-                  <FileText className="w-10 h-10 text-white" />
-                </div>
-                <h3 className="text-2xl font-black text-gray-900 mb-4">{tFeatures('abstractHub')}</h3>
-                <p className="text-gray-600 leading-relaxed mb-6 text-base">
-                  {tFeatures('abstractHubDesc')}
-                </p>
-                <Link href="/features#abstract-hub" className="inline-flex items-center gap-2 text-purple-600 font-bold hover:text-purple-700 transition-all text-sm">
-                  {tFeatures('learnMore')}
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Event Management */}
-            <div className="group relative p-10 rounded-3xl bg-white border-2 border-gray-100 hover:border-green-300 hover:shadow-2xl transition-all duration-500 overflow-hidden">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-green-500 to-green-600 rounded-full -mr-20 -mt-20 opacity-10 blur-2xl"></div>
-              <div className="relative">
-                <div className="w-20 h-20 bg-gradient-to-br from-green-500 via-green-600 to-teal-600 rounded-3xl flex items-center justify-center mb-6 shadow-xl">
-                  <BarChart3 className="w-10 h-10 text-white" />
-                </div>
-                <h3 className="text-2xl font-black text-gray-900 mb-4">{tFeatures('organizerDashboard')}</h3>
-                <p className="text-gray-600 leading-relaxed mb-6 text-base">
-                  {tFeatures('organizerDashboardDesc')}
-                </p>
-                <Link href="/features#organizer-dashboard" className="inline-flex items-center gap-2 text-green-600 font-bold hover:text-green-700 transition-all text-sm">
-                  {tFeatures('learnMore')}
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Conference Websites */}
-            <div className="group relative p-10 rounded-3xl bg-white border-2 border-gray-100 hover:border-indigo-300 hover:shadow-2xl transition-all duration-500 overflow-hidden">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-full -mr-20 -mt-20 opacity-10 blur-2xl"></div>
-              <div className="relative">
-                <div className="w-20 h-20 bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 rounded-3xl flex items-center justify-center mb-6 shadow-xl">
-                  <Monitor className="w-10 h-10 text-white" />
-                </div>
-                <h3 className="text-2xl font-black text-gray-900 mb-4">{tFeatures('conferenceWebsites')}</h3>
-                <p className="text-gray-600 leading-relaxed mb-6 text-base">
-                  {tFeatures('conferenceWebsitesDesc')}
-                </p>
-                <Link href="/features#conference-websites" className="inline-flex items-center gap-2 text-indigo-600 font-bold hover:text-indigo-700 transition-all text-sm">
-                  {tFeatures('learnMore')}
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -751,141 +756,64 @@ export default function Home() {
       <PricingSection />
 
       {/* Contact Us Section */}
-      <section id="contact" className="py-24 bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 scroll-mt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Project Discussion Section */}
-          <div className="relative rounded-2xl p-8 md:p-12 mb-12 shadow-2xl overflow-hidden">
-            {/* Gradient Background like Hero Section */}
-            <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-purple-900"></div>
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(59,130,246,0.3),transparent_50%)]"></div>
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(147,51,234,0.3),transparent_50%)]"></div>
-            
-            <div className="relative text-center mb-8">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                {tContact('talkAboutProject')}
-              </h2>
-              <p className="text-lg text-slate-300 max-w-2xl mx-auto">
+      <section id="contact" aria-labelledby="home-contact-heading" className="relative scroll-mt-16 overflow-hidden bg-[#080d1c] py-14 text-white md:py-20">
+        <div aria-hidden="true" className="absolute inset-0" style={{ background: 'radial-gradient(50% 70% at 12% 20%, rgba(99, 102, 241, 0.2), transparent 70%)' }} />
+        <div className="relative mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16 lg:px-8">
+          <div>
+            <h2 id="home-contact-heading" className="text-balance text-3xl tracking-tight md:text-4xl">
+              {tContact('contactUs')}
+            </h2>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-slate-300 sm:text-lg">
+              {tContact('contactIntro')}
+            </p>
+            <div className="mt-8 max-w-md border-t border-slate-700 pt-6">
+              <h3 className="text-xl">{tContact('talkAboutProject')}</h3>
+              <p className="mt-2 text-base leading-relaxed text-slate-300">
                 {tContact('talkAboutProjectIntro')}
               </p>
             </div>
           </div>
 
-          {/* Contact Us Box with Title and Form */}
-          <div className="bg-white rounded-2xl p-8 md:p-12 shadow-2xl border-2 border-blue-200/50">
-            <div className="grid lg:grid-cols-2 gap-12 items-start">
-              {/* Left Side - Contact Us Title and Description */}
-              <div>
-                <h1 className="text-4xl md:text-5xl font-black mb-6">
-                  <span className="block bg-gradient-to-r from-blue-600 via-purple-600 to-violet-600 bg-clip-text text-transparent">
-                    {tContact('contactUs')}
-                  </span>
-                </h1>
-                <p className="text-lg text-gray-700 leading-relaxed mb-6">
-                  {tContact('contactIntro')}
-                </p>
-                <div className="mt-8 p-6 bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl border border-blue-100">
-                  <h2 className="text-2xl font-bold text-gray-900 mb-4">{tContact('getQuote')}</h2>
-                  <p className="text-gray-700">
-                    {tContact('getQuoteIntro')}
-                  </p>
-                </div>
-              </div>
-
-              {/* Right Side - Contact Form */}
-              <div>
-                <ContactForm />
-              </div>
-            </div>
-          </div>
+          <ContactForm />
         </div>
       </section>
 
       {/* Conference Types Section */}
-      <section className="py-24 bg-gradient-to-b from-white to-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-block mb-4 px-6 py-2 bg-gradient-to-r from-purple-100 to-blue-100 rounded-full">
-              <span className="text-sm font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-                {tFormats('flexibleFormats')}
-              </span>
-            </div>
-            <h2 className="text-4xl md:text-6xl font-black text-gray-900 mb-6">
-              {tFormats('supportAnyPrefix')}
-              <br />
-              <span className="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-                {tFormats('supportAnyFormat')}
-              </span>
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              {tFormats('fromVirtualToInPerson')}
-            </p>
-          </div>
+      <section aria-labelledby="home-formats-heading" className="bg-white py-14 md:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="home-formats-heading" className="max-w-2xl text-balance text-3xl tracking-tight text-slate-900 md:text-4xl">
+            {tFormats('supportAnyPrefix')} {tFormats('supportAnyFormat')}
+          </h2>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            {tFormats('fromVirtualToInPerson')}
+          </p>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Virtual Conference */}
-            <div className="group relative p-8 rounded-3xl bg-white border-2 border-gray-100 hover:border-indigo-300 hover:shadow-2xl transition-all duration-500 overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-full -mr-16 -mt-16 opacity-10 blur-2xl"></div>
-              <div className="relative">
-                <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
-                  <Globe className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="text-2xl font-black text-gray-900 mb-4">{tFormats('virtualConference')}</h3>
-                <p className="text-gray-600 leading-relaxed">
-                  {tFormats('virtualDesc')}
-                </p>
-              </div>
-            </div>
-
-            {/* Hybrid Conference */}
-            <div className="group relative p-8 rounded-3xl bg-white border-2 border-gray-100 hover:border-blue-300 hover:shadow-2xl transition-all duration-500 overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full -mr-16 -mt-16 opacity-10 blur-2xl"></div>
-              <div className="relative">
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
-                  <GitMerge className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="text-2xl font-black text-gray-900 mb-4">{tFormats('hybridConference')}</h3>
-                <p className="text-gray-600 leading-relaxed">
-                  {tFormats('hybridDesc')}
-                </p>
-              </div>
-            </div>
-
-            {/* On-site Conference */}
-            <div className="group relative p-8 rounded-3xl bg-white border-2 border-gray-100 hover:border-green-300 hover:shadow-2xl transition-all duration-500 overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-green-500 to-green-600 rounded-full -mr-16 -mt-16 opacity-10 blur-2xl"></div>
-              <div className="relative">
-                <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
-                  <MapPin className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="text-2xl font-black text-gray-900 mb-4">{tFormats('onsiteConference')}</h3>
-                <p className="text-gray-600 leading-relaxed">
-                  {tFormats('onsiteDesc')}
-                </p>
-              </div>
-            </div>
-          </div>
+          <ul className="mt-8 grid gap-x-8 gap-y-7 md:grid-cols-3">
+            {[
+              { title: tFormats('virtualConference'), description: tFormats('virtualDesc'), icon: Globe },
+              { title: tFormats('hybridConference'), description: tFormats('hybridDesc'), icon: GitMerge },
+              { title: tFormats('onsiteConference'), description: tFormats('onsiteDesc'), icon: MapPin },
+            ].map(({ title, description, icon: Icon }) => (
+              <li key={title} className="group border-t border-slate-300 pt-5">
+                <span className={ICON_TILE_CLASS}>
+                  <Icon className="h-6 w-6" strokeWidth={2} aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-xl text-slate-900">{title}</h3>
+                <p className="mt-2 max-w-prose text-base leading-relaxed text-slate-600">{description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* FAQ Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-block mb-4 px-6 py-2 bg-gradient-to-r from-blue-100 to-purple-100 rounded-full">
-              <span className="text-sm font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                {tFaq('faqTitle')}
-              </span>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-6">
-              {tFaq('gotQuestions')}
-              <br />
-              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                {tFaq('weGotAnswers')}
-              </span>
-            </h2>
-          </div>
+      <section aria-labelledby="home-faq-heading" className="bg-slate-50 py-14 md:py-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <h2 id="home-faq-heading" className="text-balance text-3xl tracking-tight text-slate-900 md:text-4xl">
+            {tFaq('gotQuestions')} {tFaq('weGotAnswers')}
+          </h2>
 
-          <div className="space-y-4">
+          <div className="mt-8 border-t border-slate-300">
             {[
               { q: 'q1', a: 'a1' },
               { q: 'q2', a: 'a2' },
@@ -893,16 +821,13 @@ export default function Home() {
               { q: 'q4', a: 'a4' },
               { q: 'q5', a: 'a5' },
               { q: 'q6', a: 'a6' },
-            ].map((faq, index) => (
-              <details
-                key={index}
-                className="group bg-white border-2 border-gray-100 rounded-xl p-6 hover:border-blue-300 transition-all duration-300"
-              >
-                <summary className="cursor-pointer font-bold text-gray-900 text-lg flex items-center justify-between">
+            ].map((faq) => (
+              <details key={faq.q} className="group border-b border-slate-300">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 [&::-webkit-details-marker]:hidden">
                   <span>{tFaq(faq.q)}</span>
-                  <span className="text-blue-600 group-open:rotate-180 transition-transform">▼</span>
+                  <ChevronDown className="h-5 w-5 flex-shrink-0 text-slate-600 transition-transform group-open:rotate-180" aria-hidden="true" />
                 </summary>
-                <p className="mt-4 text-gray-600 leading-relaxed">{tFaq(faq.a)}</p>
+                <p className="max-w-prose pb-5 text-base leading-relaxed text-slate-600">{tFaq(faq.a)}</p>
               </details>
             ))}
           </div>
@@ -910,37 +835,23 @@ export default function Home() {
       </section>
 
       {/* Footer CTA */}
-      <section className="relative py-24 bg-gradient-to-br from-slate-900 via-blue-900 to-purple-900 text-white overflow-hidden">
-        {/* Background elements */}
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-20"></div>
-          <div className="absolute top-1/2 left-0 w-96 h-96 bg-blue-500/20 rounded-full filter blur-3xl"></div>
-          <div className="absolute top-1/2 right-0 w-96 h-96 bg-purple-500/20 rounded-full filter blur-3xl"></div>
-        </div>
-
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-block mb-6 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20">
-            <span className="text-sm font-semibold text-blue-200">{tCta('readyToGetStarted')}</span>
+      <section aria-labelledby="home-cta-heading" className="relative overflow-hidden bg-[#080d1c] py-14 text-white md:py-20">
+        <div aria-hidden="true" className="absolute inset-0" style={{ background: 'radial-gradient(50% 90% at 85% 50%, rgba(99, 102, 241, 0.2), transparent 70%)' }} />
+        <div className="relative mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+          <div className="max-w-2xl">
+            <h2 id="home-cta-heading" className="text-balance text-3xl tracking-tight md:text-5xl">
+              {tCta('startManaging')} {tCta('conferenceToday')}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+              {tCta('joinOrganizers')}
+            </p>
           </div>
-          
-          <h2 className="text-4xl md:text-6xl font-black mb-6 leading-tight">
-            {tCta('startManaging')}
-            <br />
-            <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-              {tCta('conferenceToday')}
-            </span>
-          </h2>
-          
-          <p className="text-xl text-slate-300 mb-12 max-w-2xl mx-auto leading-relaxed">
-            {tCta('joinOrganizers')}
-          </p>
-
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-white text-blue-600 rounded-lg font-bold text-lg shadow-xl hover:shadow-2xl transition-all"
+            className="inline-flex min-h-12 flex-shrink-0 items-center gap-2 self-start rounded-[10px] bg-indigo-100 px-6 font-semibold text-indigo-950 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:self-auto"
           >
             {tCta('welcome')}
-            <ArrowRight className="w-5 h-5" />
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </a>
         </div>
       </section>

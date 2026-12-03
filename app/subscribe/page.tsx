@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import Footer from '@/components/Footer'
+import '../home-typography.css'
 import {
   ArrowLeft,
   ArrowRight,
@@ -151,7 +152,7 @@ function SubscribeContent() {
   if (bankInstructions) {
     return (
       <div className="max-w-xl mx-auto">
-        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-8">
+        <div className="rounded-xl border border-slate-200 bg-white p-8">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
               <CheckCircle className="w-6 h-6 text-green-600" />
@@ -239,7 +240,7 @@ function SubscribeContent() {
         <p className="text-gray-600 mb-6">{t('noPlanSubtitle')}</p>
         <Link
           href="/#pricing"
-          className="inline-flex items-center gap-2 px-5 py-3 bg-indigo-600 text-white rounded-xl font-semibold text-sm hover:bg-indigo-700"
+          className="inline-flex min-h-12 items-center gap-2 px-5 py-3 bg-indigo-700 text-white rounded-[10px] font-semibold text-sm hover:bg-indigo-800 transition-colors"
         >
           {t('viewPlans')}
           <ArrowRight className="w-4 h-4" />
@@ -252,7 +253,7 @@ function SubscribeContent() {
     <div className="max-w-4xl mx-auto grid lg:grid-cols-5 gap-8">
       {/* Selected plan summary */}
       <aside className="lg:col-span-2">
-        <div className="bg-white rounded-2xl border border-indigo-200 shadow-sm p-6 sticky top-24">
+        <div className="rounded-xl border border-indigo-200 bg-white p-6 sticky top-24">
           <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-2">
             {t('selectedPlan')}
           </p>
@@ -261,7 +262,7 @@ function SubscribeContent() {
             <p className="mt-2 text-sm text-gray-500">{plan.description}</p>
           )}
           <div className="mt-6">
-            <span className="text-3xl font-black text-gray-900">
+            <span className="text-3xl font-bold text-gray-900">
               {formatPrice(price, plan.currency)}
             </span>
             <span className="text-gray-500 text-sm">
@@ -272,7 +273,7 @@ function SubscribeContent() {
             <ul className="mt-6 space-y-2">
               {plan.features.slice(0, 6).map((f, i) => (
                 <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
-                  <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                  <CheckCircle className="w-4 h-4 text-indigo-700 mt-0.5 flex-shrink-0" />
                   <span>{f}</span>
                 </li>
               ))}
@@ -280,7 +281,7 @@ function SubscribeContent() {
           )}
           <Link
             href="/#pricing"
-            className="mt-6 inline-flex items-center gap-1 text-sm text-indigo-600 hover:text-indigo-700 font-medium"
+            className="mt-4 inline-flex min-h-11 items-center gap-1 text-sm text-indigo-700 hover:text-indigo-800 font-medium"
           >
             <ArrowLeft className="w-4 h-4" />
             {t('changePlan')}
@@ -290,7 +291,7 @@ function SubscribeContent() {
 
       {/* Checkout form */}
       <div className="lg:col-span-3">
-        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8">
+        <div className="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
           <h1 className="text-2xl font-bold text-gray-900 mb-1">{t('title')}</h1>
           <p className="text-sm text-gray-500 mb-6">{t('subtitle')}</p>
 
@@ -357,7 +358,7 @@ function SubscribeContent() {
                 <button
                   type="button"
                   onClick={() => setBillingCycle('monthly')}
-                  className={`px-4 py-2 rounded-full text-sm font-semibold ${
+                  className={`min-h-11 px-4 py-2 rounded-full text-sm font-semibold ${
                     billingCycle === 'monthly'
                       ? 'bg-white text-gray-900 shadow-sm'
                       : 'text-gray-600'
@@ -368,7 +369,7 @@ function SubscribeContent() {
                 <button
                   type="button"
                   onClick={() => setBillingCycle('yearly')}
-                  className={`px-4 py-2 rounded-full text-sm font-semibold ${
+                  className={`min-h-11 px-4 py-2 rounded-full text-sm font-semibold ${
                     billingCycle === 'yearly'
                       ? 'bg-white text-gray-900 shadow-sm'
                       : 'text-gray-600'
@@ -426,7 +427,7 @@ function SubscribeContent() {
             <button
               type="submit"
               disabled={submitting || !paymentMethod}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 disabled:opacity-60 transition-colors"
+              className="w-full inline-flex min-h-12 items-center justify-center gap-2 px-6 py-4 bg-indigo-700 text-white rounded-[10px] font-semibold hover:bg-indigo-800 disabled:opacity-60 transition-colors"
             >
               {submitting ? (
                 <Loader2 className="w-5 h-5 animate-spin" />
@@ -446,7 +447,7 @@ function SubscribeContent() {
 
 export default function SubscribePage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+    <main className="home-page min-h-screen bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <Suspense
           fallback={

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { CheckCircle, Mail, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import '../../home-typography.css'
 
 export default function SubscriptionSuccessPage() {
   const [email, setEmail] = useState<string>('')
@@ -17,12 +18,12 @@ export default function SubscriptionSuccessPage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 flex items-center justify-center p-4">
+    <div className="home-page min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <div className="max-w-2xl w-full">
-        <div className="bg-white rounded-2xl shadow-2xl p-8 md:p-12 text-center">
+        <div className="rounded-xl border border-slate-200 bg-white p-8 md:p-12 text-center">
           {/* Success Icon */}
-          <div className="w-20 h-20 bg-gradient-to-br from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce">
-            <CheckCircle className="w-12 h-12 text-white" />
+          <div className="w-16 h-16 bg-gradient-to-br from-sky-400 to-indigo-400 text-[#080d1c] rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <CheckCircle className="w-9 h-9" aria-hidden="true" />
           </div>
 
           {/* Success Message */}
@@ -36,12 +37,12 @@ export default function SubscriptionSuccessPage() {
           {/* What's Next */}
           <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 mb-8 text-left">
             <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-              <Mail className="w-6 h-6 text-green-600" />
+              <Mail className="w-6 h-6 text-indigo-700" aria-hidden="true" />
               What happens next?
             </h2>
             <ol className="space-y-3 text-gray-700">
               <li className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-6 h-6 bg-green-600 text-white rounded-full flex items-center justify-center text-sm font-bold">
+                <span className="flex-shrink-0 w-6 h-6 bg-indigo-700 text-white rounded-full flex items-center justify-center text-sm font-bold">
                   1
                 </span>
                 <span>
@@ -49,7 +50,7 @@ export default function SubscriptionSuccessPage() {
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-6 h-6 bg-green-600 text-white rounded-full flex items-center justify-center text-sm font-bold">
+                <span className="flex-shrink-0 w-6 h-6 bg-indigo-700 text-white rounded-full flex items-center justify-center text-sm font-bold">
                   2
                 </span>
                 <span>
@@ -57,7 +58,7 @@ export default function SubscriptionSuccessPage() {
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-6 h-6 bg-green-600 text-white rounded-full flex items-center justify-center text-sm font-bold">
+                <span className="flex-shrink-0 w-6 h-6 bg-indigo-700 text-white rounded-full flex items-center justify-center text-sm font-bold">
                   3
                 </span>
                 <span>
@@ -68,8 +69,8 @@ export default function SubscriptionSuccessPage() {
           </div>
 
           {/* Important Notice */}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-8 text-left">
-            <p className="text-sm text-blue-800">
+          <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-4 mb-8 text-left">
+            <p className="text-sm text-indigo-900">
               <strong>Important:</strong> Please check your spam folder if you don't see the email within 5 minutes.
               If you need assistance, contact us at{' '}
               <a href="mailto:screatives.info@gmail.com" className="underline">
@@ -82,14 +83,14 @@ export default function SubscriptionSuccessPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/auth/admin-login"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-lg hover:from-green-700 hover:to-emerald-700 transition-all shadow-lg font-semibold"
+              className="inline-flex min-h-12 items-center justify-center gap-2 px-8 py-3 bg-indigo-700 text-white rounded-[10px] hover:bg-indigo-800 transition-colors font-semibold"
             >
               Go to Login
               <ArrowRight className="w-5 h-5" />
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3 border-2 border-gray-300 text-gray-700 rounded-lg hover:border-gray-400 hover:bg-gray-50 transition-all font-semibold"
+              className="inline-flex min-h-12 items-center justify-center gap-2 px-8 py-3 border border-slate-300 text-gray-700 rounded-[10px] hover:border-slate-400 hover:bg-slate-50 transition-colors font-semibold"
             >
               Back to Homepage
             </Link>

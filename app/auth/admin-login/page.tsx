@@ -3,9 +3,10 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { Building2, LogIn, AlertCircle, Eye, EyeOff } from 'lucide-react'
+import { LogIn, AlertCircle, Eye, EyeOff } from 'lucide-react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
+import '../../home-typography.css'
 
 export default function AdminLoginPage() {
   const t = useTranslations('auth.adminLogin')
@@ -80,30 +81,27 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-purple-900 flex items-center justify-center p-4">
+    <div className="relative min-h-screen overflow-hidden home-page bg-[#080d1c] flex items-center justify-center p-4">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-20" />
-        <div className="absolute top-1/4 left-[10%] h-96 w-96 rounded-full bg-blue-500/20 blur-3xl" />
-        <div className="absolute bottom-1/4 right-[10%] h-96 w-96 rounded-full bg-purple-500/20 blur-3xl" />
+        <div className="absolute top-1/4 left-[10%] h-96 w-96 rounded-full bg-sky-400/10 blur-3xl" />
+        <div className="absolute bottom-1/4 right-[10%] h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl" />
       </div>
 
       <div className="relative w-full max-w-md">
         <div className="mb-8 text-center">
-          <Link href="/" className="mb-4 inline-flex items-center justify-center gap-3 group">
-            <div className="relative">
-              <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 opacity-75 blur transition-opacity group-hover:opacity-100" />
-              <div className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 shadow-lg">
-                <Building2 className="h-7 w-7 text-white" />
-              </div>
-            </div>
-            <span className="text-2xl font-black text-white">MeetFlow</span>
+          <Link
+            href="/"
+            className="mb-4 inline-flex min-h-11 items-center justify-center rounded-sm text-3xl font-bold tracking-tight text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-300"
+          >
+            <span className="text-sky-300">Meet</span>Flow
           </Link>
           <p className="text-sm text-slate-400">{t('title')}</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-700/50 bg-slate-800/50 p-8 shadow-2xl backdrop-blur-xl">
+        <div className="rounded-xl border border-white/10 bg-white/5 p-8">
           <div className="mb-6">
-            <h1 className="mb-2 text-3xl font-black text-white">{t('welcomeBack')}</h1>
+            <h1 className="mb-2 text-3xl text-white">{t('welcomeBack')}</h1>
             <p className="text-sm text-slate-400">{t('signInToDashboard')}</p>
           </div>
 
@@ -146,7 +144,7 @@ export default function AdminLoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 autoComplete="email"
-                className="w-full rounded-lg border border-slate-600 bg-slate-900/50 px-4 py-3 text-white placeholder-slate-500 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-lg border border-slate-600 bg-slate-900/50 px-4 py-3 text-white placeholder-slate-500 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-400"
                 placeholder={t('placeholderEmail')}
                 disabled={loading}
               />
@@ -164,7 +162,7 @@ export default function AdminLoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   autoComplete="current-password"
-                  className="w-full rounded-lg border border-slate-600 bg-slate-900/50 px-4 py-3 pr-12 text-white placeholder-slate-500 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full rounded-lg border border-slate-600 bg-slate-900/50 px-4 py-3 pr-12 text-white placeholder-slate-500 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-400"
                   placeholder={t('placeholderPassword')}
                   disabled={loading}
                 />
@@ -182,11 +180,11 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-3 font-bold text-white shadow-lg shadow-blue-600/30 transition-all duration-300 hover:from-blue-700 hover:to-purple-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 min-h-12 rounded-[10px] bg-indigo-100 px-4 py-3 font-semibold text-indigo-950 transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? (
                 <>
-                  <div className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                  <div className="h-5 w-5 animate-spin rounded-full border-2 border-indigo-950/30 border-t-indigo-950" />
                   <span>{t('signingIn')}</span>
                 </>
               ) : (
@@ -219,7 +217,7 @@ export default function AdminLoginPage() {
                   setResetEmailSent(false)
                 }
               }}
-              className="w-full text-sm text-slate-400 transition-colors hover:text-white"
+              className="min-h-11 w-full text-sm text-slate-400 transition-colors hover:text-white"
             >
               {t('forgotPassword')}
             </button>
@@ -230,7 +228,7 @@ export default function AdminLoginPage() {
             )}
             <Link
               href="/"
-              className="block text-center text-sm text-slate-400 transition-colors hover:text-white"
+              className="flex min-h-11 items-center justify-center text-sm text-slate-400 transition-colors hover:text-white"
             >
               {t('backToHomepage')}
             </Link>
