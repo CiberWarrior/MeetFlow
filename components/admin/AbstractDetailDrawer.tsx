@@ -132,10 +132,10 @@ function Section({
   action?: React.ReactNode
 }) {
   return (
-    <section className="border border-gray-200 rounded-xl overflow-hidden">
-      <div className="flex items-center gap-2 px-4 py-3 bg-gray-50 border-b border-gray-200">
-        <span className="text-gray-500">{icon}</span>
-        <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
+    <section className="border border-slate-200 rounded-xl overflow-hidden">
+      <div className="flex items-center gap-2 px-4 py-3 bg-slate-50 border-b border-slate-200">
+        <span className="text-slate-500">{icon}</span>
+        <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
         {action && <div className="ml-auto">{action}</div>}
       </div>
       <div className="px-4 py-3 space-y-3">{children}</div>
@@ -202,7 +202,7 @@ export default function AbstractDetailDrawer({
         aria-modal="true"
         aria-labelledby="abstract-detail-title"
       >
-        <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-gray-200 shrink-0">
+        <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-slate-200 shrink-0">
           <div className="min-w-0">
             <div className="flex items-center gap-2 mb-1">
               <StatusBadge tone={ABSTRACT_STATUS_TONE[status]}>
@@ -211,20 +211,20 @@ export default function AbstractDetailDrawer({
               <StatusBadge tone={isDocument ? 'violet' : 'neutral'}>
                 {isDocument ? t('methodDocument') : t('methodOnlineForm')}
               </StatusBadge>
-              {type && <span className="text-xs text-gray-500 capitalize">{type}</span>}
+              {type && <span className="text-xs text-slate-500 capitalize">{type}</span>}
             </div>
             <h2
               id="abstract-detail-title"
-              className="text-lg font-bold text-gray-900 break-words"
+              className="text-lg font-bold text-slate-900 break-words"
             >
               {getAbstractTitle(abstract, t('untitled'))}
             </h2>
-            <p className="text-sm text-gray-500 truncate">{abstract.email || '—'}</p>
+            <p className="text-sm text-slate-500 truncate">{abstract.email || '—'}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+            className="p-2 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
             aria-label={t('close')}
           >
             <X className="w-5 h-5" />
@@ -240,7 +240,7 @@ export default function AbstractDetailDrawer({
                 <button
                   type="button"
                   onClick={() => onDownload(abstract)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-blue-700 bg-white border border-blue-200 rounded-lg hover:bg-blue-50"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-indigo-700 bg-white border border-indigo-200 rounded-lg hover:bg-indigo-50"
                 >
                   <Download className="w-3.5 h-3.5" />
                   {t('download')}
@@ -249,13 +249,13 @@ export default function AbstractDetailDrawer({
             }
           >
             {isDocument ? (
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 bg-violet-50 border border-violet-200 rounded-lg">
-                <FileText className="w-5 h-5 text-violet-600 shrink-0" />
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 bg-indigo-50 border border-violet-200 rounded-lg">
+                <FileText className="w-5 h-5 text-indigo-700 shrink-0" />
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-gray-900 truncate">
+                  <p className="text-sm font-medium text-slate-900 truncate">
                     {abstract.file_name || t('documentSubmission')}
                   </p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-slate-500">
                     {abstract.file_size ? formatFileSize(abstract.file_size) : t('documentSubmission')}
                   </p>
                 </div>
@@ -273,28 +273,28 @@ export default function AbstractDetailDrawer({
                 )}
               </div>
             ) : content ? (
-              <p className="text-sm text-gray-800 whitespace-pre-wrap leading-relaxed">
+              <p className="text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
                 {content}
               </p>
             ) : (
-              <p className="text-sm text-gray-500">{t('noAbstractText')}</p>
+              <p className="text-sm text-slate-500">{t('noAbstractText')}</p>
             )}
             {keywords && (
-              <p className="text-sm text-gray-600">
-                <span className="text-gray-500">{t('keywords')}: </span>
+              <p className="text-sm text-slate-600">
+                <span className="text-slate-500">{t('keywords')}: </span>
                 {keywords}
               </p>
             )}
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-slate-500">
               {abstract.file_name ? `${abstract.file_name} · ` : ''}
               {new Date(abstract.uploaded_at).toLocaleString(dateLocale)}
             </p>
             {extraFields.length > 0 && (
-              <dl className="grid sm:grid-cols-2 gap-x-4 gap-y-2 text-sm border-t border-gray-100 pt-3">
+              <dl className="grid sm:grid-cols-2 gap-x-4 gap-y-2 text-sm border-t border-slate-100 pt-3">
                 {extraFields.map(([key, value]) => (
                   <div key={key}>
-                    <dt className="text-xs text-gray-500">{key}</dt>
-                    <dd className="text-gray-900 break-words">
+                    <dt className="text-xs text-slate-500">{key}</dt>
+                    <dd className="text-slate-900 break-words">
                       {typeof value === 'object' ? JSON.stringify(value) : String(value)}
                     </dd>
                   </div>
@@ -308,26 +308,26 @@ export default function AbstractDetailDrawer({
               <ol className="space-y-2">
                 {abstract.authors.map((author, idx) => (
                   <li key={idx} className="text-sm">
-                    <span className="font-medium text-gray-900">
+                    <span className="font-medium text-slate-900">
                       {[author.firstName, author.lastName].filter(Boolean).join(' ')}
                     </span>
                     {author.isCorresponding && (
-                      <span className="ml-1.5 text-xs text-blue-600">
+                      <span className="ml-1.5 text-xs text-indigo-700">
                         {t('corresponding')}
                       </span>
                     )}
                     {getAuthorAffiliations(author).map((affiliation) => (
-                      <div key={affiliation} className="text-xs text-gray-500">
+                      <div key={affiliation} className="text-xs text-slate-500">
                         {affiliation}
                       </div>
                     ))}
                     {(author.city || author.country) && (
-                      <div className="text-xs text-gray-500">
+                      <div className="text-xs text-slate-500">
                         {[author.city, author.country].filter(Boolean).join(', ')}
                       </div>
                     )}
                     {author.email && (
-                      <div className="text-xs text-gray-500">{author.email}</div>
+                      <div className="text-xs text-slate-500">{author.email}</div>
                     )}
                   </li>
                 ))}
@@ -341,7 +341,7 @@ export default function AbstractDetailDrawer({
             action={
               availableReviewers.length > 0 ? (
                 <select
-                  className="text-xs border border-gray-300 rounded-lg px-2 py-1 bg-white max-w-[170px]"
+                  className="text-xs border border-slate-300 rounded-lg px-2 py-1 bg-white max-w-[170px]"
                   defaultValue=""
                   onChange={(e) => {
                     if (e.target.value) {
@@ -361,10 +361,10 @@ export default function AbstractDetailDrawer({
             }
           >
             {reviews.length === 0 ? (
-              <p className="text-sm text-gray-500">{t('noReviewsYet')}</p>
+              <p className="text-sm text-slate-500">{t('noReviewsYet')}</p>
             ) : (
               <>
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-600">
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
                   <span>
                     {t('reviewsSubmittedCount', {
                       submitted: summary.submitted,
@@ -372,7 +372,7 @@ export default function AbstractDetailDrawer({
                     })}
                   </span>
                   {summary.averageScore != null && (
-                    <span className="font-medium text-gray-900">
+                    <span className="font-medium text-slate-900">
                       {t('averageScore')}: {summary.averageScore}
                     </span>
                   )}
@@ -385,15 +385,15 @@ export default function AbstractDetailDrawer({
                   {reviews.map((review) => (
                     <li
                       key={review.id}
-                      className="border border-gray-200 rounded-lg px-3 py-2.5 text-sm"
+                      className="border border-slate-200 rounded-lg px-3 py-2.5 text-sm"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="font-medium text-gray-900 truncate">
+                          <p className="font-medium text-slate-900 truncate">
                             {review.reviewer?.name || review.reviewer?.email || '—'}
                           </p>
                           {review.submitted_at ? (
-                            <p className="text-xs text-gray-500">
+                            <p className="text-xs text-slate-500">
                               {new Date(review.submitted_at).toLocaleString(dateLocale)}
                             </p>
                           ) : (
@@ -424,7 +424,7 @@ export default function AbstractDetailDrawer({
                             <button
                               type="button"
                               onClick={() => onRemindReviewer(review.reviewer!.id)}
-                              className="p-1 rounded text-gray-400 hover:text-blue-600 hover:bg-blue-50"
+                              className="p-1 rounded text-slate-400 hover:text-indigo-700 hover:bg-indigo-50"
                               title={t('remindReviewer')}
                             >
                               <Mail className="w-3.5 h-3.5" />
@@ -433,7 +433,7 @@ export default function AbstractDetailDrawer({
                           <button
                             type="button"
                             onClick={() => onUnassignReviewer(abstract, review.id)}
-                            className="p-1 rounded text-gray-400 hover:text-red-600 hover:bg-red-50"
+                            className="p-1 rounded text-slate-400 hover:text-red-600 hover:bg-red-50"
                             title={t('unassignReviewer')}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -441,7 +441,7 @@ export default function AbstractDetailDrawer({
                         </div>
                       </div>
                       {review.comments && (
-                        <p className="text-sm text-gray-700 whitespace-pre-wrap mt-2 pt-2 border-t border-gray-100">
+                        <p className="text-sm text-slate-700 whitespace-pre-wrap mt-2 pt-2 border-t border-slate-100">
                           {review.comments}
                         </p>
                       )}
@@ -454,23 +454,23 @@ export default function AbstractDetailDrawer({
 
           <Section title={t('detailsDecision')} icon={<MessageSquare className="w-4 h-4" />}>
             <label className="block text-sm">
-              <span className="text-gray-600">{t('decisionNotes')}</span>
+              <span className="text-slate-600">{t('decisionNotes')}</span>
               <textarea
                 rows={4}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder={t('decisionNotesPlaceholder')}
-                className="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                className="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
               />
             </label>
-            <p className="text-xs text-gray-500">{t('decisionNotesHint')}</p>
+            <p className="text-xs text-slate-500">{t('decisionNotesHint')}</p>
 
-            <label className="flex items-center gap-2 text-sm text-gray-700">
+            <label className="flex items-center gap-2 text-sm text-slate-700">
               <input
                 type="checkbox"
                 checked={notify}
                 onChange={(e) => setNotify(e.target.checked)}
-                className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 size-4"
+                className="rounded border-slate-300 text-indigo-700 focus:ring-indigo-500 size-4"
               />
               {t('notifyAuthor')}
             </label>
@@ -480,7 +480,7 @@ export default function AbstractDetailDrawer({
                 type="button"
                 disabled={savingStatus}
                 onClick={() => onSaveNotes(abstract, notes)}
-                className="px-3 py-1.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
+                className="px-3 py-1.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 disabled:opacity-50"
               >
                 {t('saveNotes')}
               </button>
@@ -507,11 +507,11 @@ export default function AbstractDetailDrawer({
           </Section>
         </div>
 
-        <div className="shrink-0 px-5 py-3 border-t border-gray-200 bg-gray-50 flex justify-end">
+        <div className="shrink-0 px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50"
+            className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
           >
             {t('close')}
           </button>

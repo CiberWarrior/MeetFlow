@@ -65,9 +65,9 @@ interface RevenueData {
 
 const statusStyles: Record<string, string> = {
   active: 'bg-green-100 text-green-800',
-  trialing: 'bg-blue-100 text-blue-800',
+  trialing: 'bg-indigo-100 text-indigo-800',
   past_due: 'bg-amber-100 text-amber-800',
-  canceled: 'bg-gray-100 text-gray-700',
+  canceled: 'bg-slate-100 text-slate-700',
   expired: 'bg-red-100 text-red-800',
 }
 
@@ -223,7 +223,7 @@ export default function SubscriptionsPage() {
   if (authLoading || (loading && !data)) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-8 h-8 border-2 border-gray-300 border-t-gray-600 rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-slate-300 border-t-gray-600 rounded-full animate-spin" />
       </div>
     )
   }
@@ -264,19 +264,19 @@ export default function SubscriptionsPage() {
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">{t('title')}</h1>
-        <p className="mt-1 text-sm text-gray-500">{t('subtitle')}</p>
+        <h1 className="text-2xl font-bold text-slate-900">{t('title')}</h1>
+        <p className="mt-1 text-sm text-slate-500">{t('subtitle')}</p>
       </div>
 
       {/* Platform payment details */}
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm">
-        <div className="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
-          <Landmark className="w-5 h-5 text-gray-400" />
+      <div className="bg-white rounded-xl border border-slate-100 shadow-none">
+        <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
+          <Landmark className="w-5 h-5 text-slate-400" />
           <div>
-            <h2 className="text-base font-semibold text-gray-900">
+            <h2 className="text-base font-semibold text-slate-900">
               {t('platformPaymentTitle')}
             </h2>
-            <p className="text-xs text-gray-500">{t('platformPaymentSubtitle')}</p>
+            <p className="text-xs text-slate-500">{t('platformPaymentSubtitle')}</p>
           </div>
         </div>
         <div className="p-5 space-y-4">
@@ -287,16 +287,16 @@ export default function SubscriptionsPage() {
               onChange={(e) =>
                 setSettings({ ...settings, bank_transfer_enabled: e.target.checked })
               }
-              className="w-4 h-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+              className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
             />
-            <span className="font-medium text-gray-700">
+            <span className="font-medium text-slate-700">
               {t('platformPaymentBankTransferEnabled')}
             </span>
           </label>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-sm font-medium text-gray-600 mb-1">
+              <label className="block text-sm font-medium text-slate-600 mb-1">
                 {t('platformPaymentIban')}
               </label>
               <input
@@ -306,12 +306,12 @@ export default function SubscriptionsPage() {
                   setSettings({ ...settings, bank_account_number: e.target.value })
                 }
                 maxLength={34}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg font-mono text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
                 placeholder="HR12 3456 7890 1234 5678 9"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-600 mb-1">
+              <label className="block text-sm font-medium text-slate-600 mb-1">
                 {t('platformPaymentHolder')}
               </label>
               <input
@@ -320,11 +320,11 @@ export default function SubscriptionsPage() {
                 onChange={(e) =>
                   setSettings({ ...settings, bank_account_holder: e.target.value })
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-600 mb-1">
+              <label className="block text-sm font-medium text-slate-600 mb-1">
                 {t('platformPaymentBankName')}
               </label>
               <input
@@ -333,11 +333,11 @@ export default function SubscriptionsPage() {
                 onChange={(e) =>
                   setSettings({ ...settings, bank_name: e.target.value })
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-600 mb-1">
+              <label className="block text-sm font-medium text-slate-600 mb-1">
                 {t('platformPaymentSwift')}
               </label>
               <input
@@ -347,11 +347,11 @@ export default function SubscriptionsPage() {
                   setSettings({ ...settings, swift_bic: e.target.value })
                 }
                 maxLength={20}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg font-mono text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-600 mb-1">
+              <label className="block text-sm font-medium text-slate-600 mb-1">
                 {t('platformPaymentCurrency')}
               </label>
               <input
@@ -364,11 +364,11 @@ export default function SubscriptionsPage() {
                   })
                 }
                 maxLength={3}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 uppercase placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 uppercase placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-sm font-medium text-gray-600 mb-1">
+              <label className="block text-sm font-medium text-slate-600 mb-1">
                 {t('platformPaymentAddress')}
               </label>
               <input
@@ -377,11 +377,11 @@ export default function SubscriptionsPage() {
                 onChange={(e) =>
                   setSettings({ ...settings, bank_address: e.target.value })
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-sm font-medium text-gray-600 mb-1">
+              <label className="block text-sm font-medium text-slate-600 mb-1">
                 {t('platformPaymentNote')}
               </label>
               <textarea
@@ -391,7 +391,7 @@ export default function SubscriptionsPage() {
                 }
                 rows={2}
                 maxLength={1000}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
                 placeholder={t('platformPaymentNotePlaceholder')}
               />
             </div>
@@ -427,7 +427,7 @@ export default function SubscriptionsPage() {
 
       {/* Pending bank-transfer subscription orders */}
       {data?.pendingOrders && data.pendingOrders.length > 0 && (
-        <div className="bg-white rounded-xl border border-amber-200 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-xl border border-amber-200 shadow-none overflow-hidden">
           <div className="px-5 py-4 border-b border-amber-100 bg-amber-50">
             <h2 className="text-base font-semibold text-amber-900">
               {t('pendingBankOrdersTitle')}
@@ -437,49 +437,49 @@ export default function SubscriptionsPage() {
             </p>
           </div>
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-100 text-sm">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-slate-100 text-sm">
+              <thead className="bg-slate-50">
                 <tr>
-                  <th className="px-5 py-3 text-left font-medium text-gray-500">
+                  <th className="px-5 py-3 text-left font-medium text-slate-500">
                     {t('colOrganizer')}
                   </th>
-                  <th className="px-5 py-3 text-left font-medium text-gray-500">
+                  <th className="px-5 py-3 text-left font-medium text-slate-500">
                     {t('colPlan')}
                   </th>
-                  <th className="px-5 py-3 text-right font-medium text-gray-500">
+                  <th className="px-5 py-3 text-right font-medium text-slate-500">
                     {t('colPrice')}
                   </th>
-                  <th className="px-5 py-3 text-left font-medium text-gray-500">
+                  <th className="px-5 py-3 text-left font-medium text-slate-500">
                     {t('colReference')}
                   </th>
-                  <th className="px-5 py-3 text-left font-medium text-gray-500">
+                  <th className="px-5 py-3 text-left font-medium text-slate-500">
                     {t('colStart')}
                   </th>
-                  <th className="px-5 py-3 text-right font-medium text-gray-500">
+                  <th className="px-5 py-3 text-right font-medium text-slate-500">
                     {t('colActions')}
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-slate-100">
                 {data.pendingOrders.map((o) => (
-                  <tr key={o.id} className="hover:bg-gray-50">
+                  <tr key={o.id} className="hover:bg-slate-50">
                     <td className="px-5 py-3">
-                      <div className="font-medium text-gray-900">
+                      <div className="font-medium text-slate-900">
                         {o.organization || o.fullName}
                       </div>
-                      <div className="text-xs text-gray-400">{o.email}</div>
+                      <div className="text-xs text-slate-400">{o.email}</div>
                     </td>
-                    <td className="px-5 py-3 text-gray-700">
+                    <td className="px-5 py-3 text-slate-700">
                       {o.planName || '—'} (
                       {o.billingCycle === 'yearly' ? t('yearly') : t('monthly')})
                     </td>
-                    <td className="px-5 py-3 text-right font-medium text-gray-900">
+                    <td className="px-5 py-3 text-right font-medium text-slate-900">
                       {formatCurrency(o.price, o.currency)}
                     </td>
                     <td className="px-5 py-3 font-mono text-indigo-700">
                       {o.paymentReference || '—'}
                     </td>
-                    <td className="px-5 py-3 text-gray-500">
+                    <td className="px-5 py-3 text-slate-500">
                       {formatDate(o.createdAt)}
                     </td>
                     <td className="px-5 py-3 text-right">
@@ -507,47 +507,47 @@ export default function SubscriptionsPage() {
         {kpis.map((kpi) => (
           <div
             key={kpi.label}
-            className="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
+            className="bg-white rounded-xl border border-slate-100 shadow-none p-5"
           >
             <div className="flex items-center justify-between">
-              <p className="text-sm font-medium text-gray-500">{kpi.label}</p>
+              <p className="text-sm font-medium text-slate-500">{kpi.label}</p>
               <span
                 className={`inline-flex items-center justify-center w-9 h-9 rounded-lg text-white bg-gradient-to-br ${kpi.accent}`}
               >
                 {kpi.icon}
               </span>
             </div>
-            <p className="mt-3 text-2xl font-bold text-gray-900">{kpi.value}</p>
-            <p className="mt-1 text-xs text-gray-400">{kpi.hint}</p>
+            <p className="mt-3 text-2xl font-bold text-slate-900">{kpi.value}</p>
+            <p className="mt-1 text-xs text-slate-400">{kpi.hint}</p>
           </div>
         ))}
       </div>
 
       {/* Breakdown by plan */}
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm">
-        <div className="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
-          <BarChart3 className="w-5 h-5 text-gray-400" />
-          <h2 className="text-base font-semibold text-gray-900">
+      <div className="bg-white rounded-xl border border-slate-100 shadow-none">
+        <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
+          <BarChart3 className="w-5 h-5 text-slate-400" />
+          <h2 className="text-base font-semibold text-slate-900">
             {t('byPlanTitle')}
           </h2>
         </div>
         {data && data.byPlan.length > 0 ? (
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-slate-100">
             {data.byPlan.map((p) => {
               const share = data.mrr > 0 ? (p.mrr / data.mrr) * 100 : 0
               return (
                 <div key={p.plan} className="px-5 py-4">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="font-medium text-gray-900">{p.plan}</span>
-                    <span className="text-gray-500">
+                    <span className="font-medium text-slate-900">{p.plan}</span>
+                    <span className="text-slate-500">
                       {t('subscriptionsCount', { count: p.count })} ·{' '}
-                      <span className="font-semibold text-gray-900">
+                      <span className="font-semibold text-slate-900">
                         {formatCurrency(p.mrr, currency)}
                       </span>{' '}
                       {t('perMonthShort')}
                     </span>
                   </div>
-                  <div className="mt-2 h-2 bg-gray-100 rounded-full overflow-hidden">
+                  <div className="mt-2 h-2 bg-slate-100 rounded-full overflow-hidden">
                     <div
                       className="h-full bg-indigo-500 rounded-full"
                       style={{ width: `${Math.max(share, 2)}%` }}
@@ -558,76 +558,76 @@ export default function SubscriptionsPage() {
             })}
           </div>
         ) : (
-          <p className="px-5 py-8 text-sm text-gray-400 text-center">
+          <p className="px-5 py-8 text-sm text-slate-400 text-center">
             {t('noData')}
           </p>
         )}
       </div>
 
       {/* Subscriptions table */}
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-        <div className="px-5 py-4 border-b border-gray-100">
-          <h2 className="text-base font-semibold text-gray-900">
+      <div className="bg-white rounded-xl border border-slate-100 shadow-none overflow-hidden">
+        <div className="px-5 py-4 border-b border-slate-100">
+          <h2 className="text-base font-semibold text-slate-900">
             {t('subscribersTitle')}
           </h2>
         </div>
         {data && data.subscriptions.length > 0 ? (
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-100 text-sm">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-slate-100 text-sm">
+              <thead className="bg-slate-50">
                 <tr>
-                  <th className="px-5 py-3 text-left font-medium text-gray-500">
+                  <th className="px-5 py-3 text-left font-medium text-slate-500">
                     {t('colOrganizer')}
                   </th>
-                  <th className="px-5 py-3 text-left font-medium text-gray-500">
+                  <th className="px-5 py-3 text-left font-medium text-slate-500">
                     {t('colPlan')}
                   </th>
-                  <th className="px-5 py-3 text-left font-medium text-gray-500">
+                  <th className="px-5 py-3 text-left font-medium text-slate-500">
                     {t('colCycle')}
                   </th>
-                  <th className="px-5 py-3 text-right font-medium text-gray-500">
+                  <th className="px-5 py-3 text-right font-medium text-slate-500">
                     {t('colPrice')}
                   </th>
-                  <th className="px-5 py-3 text-left font-medium text-gray-500">
+                  <th className="px-5 py-3 text-left font-medium text-slate-500">
                     {t('colStatus')}
                   </th>
-                  <th className="px-5 py-3 text-left font-medium text-gray-500">
+                  <th className="px-5 py-3 text-left font-medium text-slate-500">
                     {t('colStart')}
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-slate-100">
                 {data.subscriptions.map((s) => (
-                  <tr key={s.id} className="hover:bg-gray-50">
+                  <tr key={s.id} className="hover:bg-slate-50">
                     <td className="px-5 py-3">
-                      <div className="font-medium text-gray-900">
+                      <div className="font-medium text-slate-900">
                         {s.organization || s.fullName || '—'}
                       </div>
                       {s.email && (
-                        <div className="text-xs text-gray-400">{s.email}</div>
+                        <div className="text-xs text-slate-400">{s.email}</div>
                       )}
                     </td>
-                    <td className="px-5 py-3 text-gray-700">
+                    <td className="px-5 py-3 text-slate-700">
                       {s.planName || '—'}
                     </td>
-                    <td className="px-5 py-3 text-gray-700">
+                    <td className="px-5 py-3 text-slate-700">
                       {s.billingCycle === 'yearly'
                         ? t('yearly')
                         : t('monthly')}
                     </td>
-                    <td className="px-5 py-3 text-right font-medium text-gray-900">
+                    <td className="px-5 py-3 text-right font-medium text-slate-900">
                       {formatCurrency(s.price, s.currency)}
                     </td>
                     <td className="px-5 py-3">
                       <span
                         className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${
-                          statusStyles[s.status] || 'bg-gray-100 text-gray-700'
+                          statusStyles[s.status] || 'bg-slate-100 text-slate-700'
                         }`}
                       >
                         {t(`status.${s.status}`)}
                       </span>
                     </td>
-                    <td className="px-5 py-3 text-gray-500">
+                    <td className="px-5 py-3 text-slate-500">
                       {formatDate(s.startsAt)}
                     </td>
                   </tr>
@@ -636,7 +636,7 @@ export default function SubscriptionsPage() {
             </table>
           </div>
         ) : (
-          <p className="px-5 py-8 text-sm text-gray-400 text-center">
+          <p className="px-5 py-8 text-sm text-slate-400 text-center">
             {t('noSubscribers')}
           </p>
         )}

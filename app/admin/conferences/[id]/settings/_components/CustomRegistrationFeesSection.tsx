@@ -51,10 +51,10 @@ function getStatusBadge(
   today: string
 ): { label: string; className: string } {
   // NOTE: Return stable keys; UI localizes.
-  if (!fee.is_active) return { label: 'inactive', className: 'bg-gray-100 text-gray-700' }
+  if (!fee.is_active) return { label: 'inactive', className: 'bg-slate-100 text-slate-700' }
   if (fee.is_sold_out) return { label: 'sold_out', className: 'bg-red-100 text-red-800' }
   if (today > fee.valid_to) return { label: 'expired', className: 'bg-amber-100 text-amber-800' }
-  if (today < fee.valid_from) return { label: 'not_yet', className: 'bg-blue-100 text-blue-800' }
+  if (today < fee.valid_from) return { label: 'not_yet', className: 'bg-indigo-100 text-indigo-800' }
   return { label: 'active', className: 'bg-green-100 text-green-800' }
 }
 
@@ -332,9 +332,9 @@ export default function CustomRegistrationFeesSection({
       : formData.priceInput
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-bold text-gray-900">
+        <h2 className="text-xl font-bold text-slate-900">
           {t('customRegistrationFees') || 'Custom Registration Fees'}
         </h2>
         <button
@@ -346,19 +346,19 @@ export default function CustomRegistrationFeesSection({
           {t('addRegistrationFee') || '+ Add registration fee'}
         </button>
       </div>
-      <p className="text-sm text-gray-600 mb-4">
+      <p className="text-sm text-slate-600 mb-4">
         {t('customRegistrationFeesIntro') ||
           'Each fee has one price, one validity period, and optional capacity. Participants see only the gross price on the registration form.'}
       </p>
 
       {loading ? (
-        <div className="py-8 text-center text-gray-500">{tCommon('loading') || 'Loading...'}</div>
+        <div className="py-8 text-center text-slate-500">{tCommon('loading') || 'Loading...'}</div>
       ) : fees.length === 0 && expandedId !== 'new' ? (
-        <div className="text-center py-8 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
-          <p className="text-gray-500 text-sm">
+        <div className="text-center py-8 bg-slate-50 rounded-lg border-2 border-dashed border-slate-300">
+          <p className="text-slate-500 text-sm">
             {t('feeNoFeesYet') || t('noCustomFeeTypes') || 'No registration fees yet'}
           </p>
-          <p className="text-gray-400 text-xs mt-1">
+          <p className="text-slate-400 text-xs mt-1">
             {t('feeAddFeeHint') || 'Click "+ Add registration fee" to create one'}
           </p>
         </div>
@@ -388,17 +388,17 @@ export default function CustomRegistrationFeesSection({
               className={`rounded-lg border-2 transition-all cursor-grab active:cursor-grabbing ${
                 draggedIndex === index
                   ? 'opacity-50 border-indigo-400 scale-[0.98]'
-                  : 'border-gray-200 hover:border-indigo-200 bg-white'
+                  : 'border-slate-200 hover:border-indigo-200 bg-white'
               }`}
             >
               <div className="p-4 flex items-center gap-3">
                 <span className="flex-shrink-0" title={t('dragToReorder')}>
-                  <GripVertical className="w-5 h-5 text-gray-400" aria-hidden />
+                  <GripVertical className="w-5 h-5 text-slate-400" aria-hidden />
                 </span>
                 <button
                   type="button"
                   onClick={() => setExpandedId(expandedId === fee.id ? null : fee.id)}
-                  className="flex-shrink-0 p-1 rounded text-gray-600 hover:bg-gray-100"
+                  className="flex-shrink-0 p-1 rounded text-slate-600 hover:bg-slate-100"
                 >
                   {expandedId === fee.id ? (
                     <ChevronDown className="w-5 h-5" />
@@ -407,7 +407,7 @@ export default function CustomRegistrationFeesSection({
                   )}
                 </button>
                 <div className="flex-1 min-w-0">
-                  <div className="font-semibold text-gray-900 flex items-center gap-2">
+                  <div className="font-semibold text-slate-900 flex items-center gap-2">
                     {fee.name}
                     {fee.price_gross === 0 && (
                       <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
@@ -415,9 +415,9 @@ export default function CustomRegistrationFeesSection({
                       </span>
                     )}
                   </div>
-                  <div className="text-sm text-gray-500 mt-0.5">
+                  <div className="text-sm text-slate-500 mt-0.5">
                     {formatPriceWithoutZeros(fee.price_gross)} {fee.currency}{' '}
-                    <span className="text-gray-400">({t('feeGrossShort') || 'gross'})</span>
+                    <span className="text-slate-400">({t('feeGrossShort') || 'gross'})</span>
                     {' · '}
                     {fee.valid_from} → {fee.valid_to}
                     {fee.capacity != null && (
@@ -443,7 +443,7 @@ export default function CustomRegistrationFeesSection({
                 <button
                   type="button"
                   onClick={() => openEdit(fee)}
-                  className="p-2 text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded"
+                  className="p-2 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded"
                   title={tCommon('edit') || 'Edit'}
                 >
                   <Pencil className="w-4 h-4" />
@@ -452,14 +452,14 @@ export default function CustomRegistrationFeesSection({
                   type="button"
                   onClick={() => handleDelete(fee.id)}
                   disabled={deletingId === fee.id}
-                  className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded disabled:opacity-50"
+                  className="p-2 text-slate-500 hover:text-red-600 hover:bg-red-50 rounded disabled:opacity-50"
                   title={tCommon('delete') || 'Delete'}
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
               {expandedId === fee.id && (
-                <div className="border-t border-gray-200 p-4 bg-gray-50">
+                <div className="border-t border-slate-200 p-4 bg-slate-50">
                   {editingId === fee.id ? (
                     <FeeForm
                       formData={formData}
@@ -474,15 +474,15 @@ export default function CustomRegistrationFeesSection({
                   ) : (
                     <div className="grid grid-cols-2 gap-4 text-sm">
                       <div>
-                          <span className="text-gray-500">{t('feeNetLabel') || 'Net'}:</span>{' '}
+                          <span className="text-slate-500">{t('feeNetLabel') || 'Net'}:</span>{' '}
                         {formatPriceWithoutZeros(fee.price_net)} {fee.currency}
                       </div>
                       <div>
-                          <span className="text-gray-500">{t('feeGrossLabel') || 'Gross'}:</span>{' '}
+                          <span className="text-slate-500">{t('feeGrossLabel') || 'Gross'}:</span>{' '}
                         {formatPriceWithoutZeros(fee.price_gross)} {fee.currency}
                       </div>
                       <div>
-                          <span className="text-gray-500">{t('feeSoldLabel') || 'Sold'}:</span>{' '}
+                          <span className="text-slate-500">{t('feeSoldLabel') || 'Sold'}:</span>{' '}
                           {fee.sold_count}
                         {fee.capacity != null && ` / ${fee.capacity}`}
                       </div>
@@ -546,7 +546,7 @@ function FeeForm({
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1">
+          <label className="block text-xs font-semibold text-slate-700 mb-1">
             {t('feeNameLabel') || 'Name'} *
           </label>
           <input
@@ -554,7 +554,7 @@ function FeeForm({
             value={formData.name}
             onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
             placeholder={t('feeNamePlaceholder') || 'e.g. Participant, Student'}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm"
+            className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm"
             required
           />
         </div>
@@ -564,36 +564,36 @@ function FeeForm({
             id="fee-active"
             checked={formData.is_active}
             onChange={(e) => setFormData((p) => ({ ...p, is_active: e.target.checked }))}
-            className="w-4 h-4 rounded border-gray-300 text-indigo-600"
+            className="w-4 h-4 rounded border-slate-300 text-indigo-600"
           />
-          <label htmlFor="fee-active" className="text-sm font-medium text-gray-700">
+          <label htmlFor="fee-active" className="text-sm font-medium text-slate-700">
             {t('feeActiveLabel') || 'Active'}
           </label>
         </div>
       </div>
 
       <div>
-        <p className="text-xs font-semibold text-gray-700 mb-2">
+        <p className="text-xs font-semibold text-slate-700 mb-2">
           {t('feeAvailabilityLabel') || 'Availability'}
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs text-gray-600 mb-1">{t('validFrom')}</label>
+            <label className="block text-xs text-slate-600 mb-1">{t('validFrom')}</label>
             <input
               type="date"
               value={formData.valid_from}
               onChange={(e) => setFormData((p) => ({ ...p, valid_from: e.target.value }))}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
               required
             />
           </div>
           <div>
-            <label className="block text-xs text-gray-600 mb-1">{t('validTo')}</label>
+            <label className="block text-xs text-slate-600 mb-1">{t('validTo')}</label>
             <input
               type="date"
               value={formData.valid_to}
               onChange={(e) => setFormData((p) => ({ ...p, valid_to: e.target.value }))}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
               required
             />
           </div>
@@ -601,12 +601,12 @@ function FeeForm({
       </div>
 
       <div>
-        <p className="text-xs font-semibold text-gray-700 mb-2">
+        <p className="text-xs font-semibold text-slate-700 mb-2">
           {t('feePricingLabel') || 'Pricing'}
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label htmlFor="fee-price-input" className="block text-xs text-gray-600 mb-1">
+            <label htmlFor="fee-price-input" className="block text-xs text-slate-600 mb-1">
               {t('feeGrossAmountLabel', { currency }) || `Gross amount (${currency})`}
             </label>
             <input
@@ -621,12 +621,12 @@ function FeeForm({
                   priceInput: parseFloat(e.target.value) || 0,
                 }))
               }
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
               placeholder="0"
             />
           </div>
           <div>
-            <label className="block text-xs text-gray-600 mb-1">
+            <label className="block text-xs text-slate-600 mb-1">
               {t('feeVatLabel') || 'VAT'} (%)
             </label>
             <input
@@ -641,23 +641,23 @@ function FeeForm({
                   vatPercentage: parseFloat(e.target.value) || 0,
                 }))
               }
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
               placeholder="25"
             />
           </div>
           <div>
-            <label className="block text-xs text-gray-600 mb-1">
+            <label className="block text-xs text-slate-600 mb-1">
               {t('feeNetAmountLabel', { currency }) || `Net amount (${currency})`}
             </label>
-            <div className="px-3 h-10 flex items-center bg-gray-100 rounded-lg text-sm font-medium text-gray-800">
+            <div className="px-3 h-10 flex items-center bg-slate-100 rounded-lg text-sm font-medium text-slate-800">
               {formatPriceWithoutZeros(previewNet)} {currency}
             </div>
-            <p className="text-xs text-gray-500 mt-0.5">
+            <p className="text-xs text-slate-500 mt-0.5">
               {t('feeGrossComputedHint') || 'Calculated automatically'}
             </p>
           </div>
         </div>
-        <p className="text-xs text-gray-500 mt-1">
+        <p className="text-xs text-slate-500 mt-1">
           {t('pricesGross') || 'Prices are entered with VAT included.'}{' '}
           {t('feeVatHint') || 'e.g. 25 (HR), 19 (DE)'}
         </p>
@@ -665,7 +665,7 @@ function FeeForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1">
+          <label className="block text-xs font-semibold text-slate-700 mb-1">
             {t('capacity')} ({tCommon('optional') || 'optional'})
           </label>
           <input
@@ -680,22 +680,22 @@ function FeeForm({
               }))
             }
             placeholder={t('feeUnlimitedPlaceholder') || 'Unlimited'}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
           />
         </div>
         {soldCount != null && (
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
               {t('feeSoldLabel') || 'Sold'}
             </label>
-            <div className="px-3 py-2 bg-gray-100 rounded-lg text-sm text-gray-700">
+            <div className="px-3 py-2 bg-slate-100 rounded-lg text-sm text-slate-700">
               {soldCount}
               {formData.capacity != null && ` / ${formData.capacity}`}
             </div>
           </div>
         )}
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1">
+          <label className="block text-xs font-semibold text-slate-700 mb-1">
             {t('feeDisplayOrderLabel') || 'Display order'}
           </label>
           <input
@@ -708,7 +708,7 @@ function FeeForm({
                 display_order: parseInt(e.target.value, 10) || 0,
               }))
             }
-            className="w-24 px-3 py-2 border border-gray-300 rounded-lg text-sm"
+            className="w-24 px-3 py-2 border border-slate-300 rounded-lg text-sm"
           />
         </div>
       </div>
@@ -725,7 +725,7 @@ function FeeForm({
         <button
           type="button"
           onClick={onCancel}
-          className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm"
+          className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 text-sm"
         >
           {tCommon('cancel') || 'Cancel'}
         </button>

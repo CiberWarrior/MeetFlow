@@ -146,16 +146,16 @@ export default function CheckInPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center max-w-md">
-          <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <AlertCircle className="w-10 h-10 text-blue-600" />
+          <div className="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <AlertCircle className="w-10 h-10 text-indigo-700" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-3">{tDashboard('noConferenceSelected')}</h2>
-          <p className="text-gray-600 mb-6">
+          <h2 className="text-2xl font-bold text-slate-900 mb-3">{tDashboard('noConferenceSelected')}</h2>
+          <p className="text-slate-600 mb-6">
             {t('noConference')}
           </p>
           <Link
             href="/admin/conferences"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-700 text-white rounded-lg font-semibold hover:bg-indigo-800 transition-all shadow-none"
           >
             {tConferences('title')}
           </Link>
@@ -165,21 +165,21 @@ export default function CheckInPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4">
+    <div className="min-h-screen bg-slate-50 p-4">
       <div className="max-w-2xl mx-auto">
         {/* Header */}
         <div className="mb-6">
           <button
             onClick={() => router.back()}
-            className="mb-4 text-blue-600 hover:text-blue-700 flex items-center gap-2"
+            className="mb-4 text-indigo-700 hover:text-indigo-700 flex items-center gap-2"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             {c('back')}
           </button>
-          <h1 className="text-3xl font-bold text-gray-900">{t('title')}</h1>
-          <p className="mt-2 text-gray-600">{t('subtitle')}</p>
+          <h1 className="text-3xl font-bold text-slate-900">{t('title')}</h1>
+          <p className="mt-2 text-slate-600">{t('subtitle')}</p>
         </div>
 
         {/* Success/Error Message */}
@@ -256,7 +256,7 @@ export default function CheckInPage() {
 
         {/* Camera View */}
         {scanning ? (
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 mb-6">
+          <div className="bg-white rounded-lg shadow-none border border-slate-200 p-4 mb-6">
             <div id="qr-reader" className="mb-4"></div>
             <div className="flex gap-3">
               <button
@@ -266,15 +266,15 @@ export default function CheckInPage() {
                 {t('stopScanning')}
               </button>
             </div>
-            <p className="text-center text-sm text-gray-500 mt-4">
+            <p className="text-center text-sm text-slate-500 mt-4">
               {t('pointCameraHint')}
             </p>
           </div>
         ) : (
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+          <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6 mb-6">
             <button
               onClick={startScanning}
-              className="w-full px-6 py-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-3 text-lg"
+              className="w-full px-6 py-4 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors flex items-center justify-center gap-3 text-lg"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
@@ -285,11 +285,11 @@ export default function CheckInPage() {
         )}
 
         {/* Manual Entry */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">{t('manualCheckIn')}</h2>
+        <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
+          <h2 className="text-lg font-semibold text-slate-900 mb-4">{t('manualCheckIn')}</h2>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-slate-700 mb-2">
                 {t('registrationId')}
               </label>
               <input
@@ -297,7 +297,7 @@ export default function CheckInPage() {
                 value={manualId}
                 onChange={(e) => setManualId(e.target.value)}
                 placeholder={t('placeholderManualId')}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                 onKeyPress={(e) => {
                   if (e.key === 'Enter') {
                     handleManualCheckIn()
@@ -308,7 +308,7 @@ export default function CheckInPage() {
             <button
               onClick={handleManualCheckIn}
               disabled={processing || !manualId.trim()}
-              className="w-full px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full px-6 py-3 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors disabled:bg-slate-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {processing ? (
                 <>
@@ -328,9 +328,9 @@ export default function CheckInPage() {
         </div>
 
         {/* Instructions */}
-        <div className="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
-          <h3 className="font-semibold text-blue-900 mb-2">{t('howToUse')}</h3>
-          <ol className="list-decimal list-inside text-sm text-blue-800 space-y-1">
+        <div className="mt-6 bg-indigo-50 border border-indigo-200 rounded-lg p-4">
+          <h3 className="font-semibold text-indigo-900 mb-2">{t('howToUse')}</h3>
+          <ol className="list-decimal list-inside text-sm text-indigo-800 space-y-1">
             <li>{t('howToUse1')}</li>
             <li>{t('howToUse2')}</li>
             <li>{t('howToUse3')}</li>

@@ -131,8 +131,8 @@ export default function UsersPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600">{t('loading')}</p>
+          <div className="w-16 h-16 border-4 border-indigo-700 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-slate-600">{t('loading')}</p>
         </div>
       </div>
     )
@@ -147,15 +147,15 @@ export default function UsersPage() {
       {/* Header */}
       <div className="mb-8 flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-            <Users className="w-8 h-8 text-blue-600" />
+          <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-3">
+            <Users className="w-8 h-8 text-indigo-700" />
             {t('title')}
           </h1>
-          <p className="text-gray-600 mt-2">{t('subtitle')}</p>
+          <p className="text-slate-600 mt-2">{t('subtitle')}</p>
         </div>
         <Link
           href="/admin/users/new"
-          className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl"
+          className="flex items-center gap-2 px-6 py-3 bg-indigo-700 text-white rounded-lg font-semibold hover:bg-indigo-800 transition-all shadow-none"
         >
           <Plus className="w-5 h-5" />
           {t('addNewUser')}
@@ -164,37 +164,37 @@ export default function UsersPage() {
 
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium text-gray-600">{t('totalUsers')}</span>
-            <Users className="w-5 h-5 text-gray-400" />
+            <span className="text-sm font-medium text-slate-600">{t('totalUsers')}</span>
+            <Users className="w-5 h-5 text-slate-400" />
           </div>
-          <p className="text-3xl font-bold text-gray-900">{users.length}</p>
+          <p className="text-3xl font-bold text-slate-900">{users.length}</p>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium text-gray-600">{t('superAdmins')}</span>
-            <ShieldCheck className="w-5 h-5 text-blue-500" />
+            <span className="text-sm font-medium text-slate-600">{t('superAdmins')}</span>
+            <ShieldCheck className="w-5 h-5 text-indigo-600" />
           </div>
-          <p className="text-3xl font-bold text-blue-600">
+          <p className="text-3xl font-bold text-indigo-700">
             {users.filter(u => u.role === 'super_admin').length}
           </p>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium text-gray-600">{t('conferenceAdmins')}</span>
-            <Shield className="w-5 h-5 text-purple-500" />
+            <span className="text-sm font-medium text-slate-600">{t('conferenceAdmins')}</span>
+            <Shield className="w-5 h-5 text-indigo-600" />
           </div>
-          <p className="text-3xl font-bold text-purple-600">
+          <p className="text-3xl font-bold text-indigo-700">
             {users.filter(u => u.role === 'conference_admin').length}
           </p>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium text-gray-600">{t('activeUsers')}</span>
+            <span className="text-sm font-medium text-slate-600">{t('activeUsers')}</span>
             <CheckCircle className="w-5 h-5 text-green-500" />
           </div>
           <p className="text-3xl font-bold text-green-600">
@@ -204,34 +204,34 @@ export default function UsersPage() {
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+      <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6 mb-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Search */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-slate-700 mb-2">
               {t('search')}
             </label>
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400" />
               <input
                 type="text"
                 placeholder={t('searchPlaceholder')}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               />
             </div>
           </div>
 
           {/* Role Filter */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-slate-700 mb-2">
               {t('role')}
             </label>
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value as any)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
             >
               <option value="all">{t('allRoles')}</option>
               <option value="super_admin">{t('superAdmin')}</option>
@@ -241,13 +241,13 @@ export default function UsersPage() {
 
           {/* Status Filter */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-slate-700 mb-2">
               {t('status')}
             </label>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
             >
               <option value="all">{t('allStatus')}</option>
               <option value="active">{t('active')}</option>
@@ -256,7 +256,7 @@ export default function UsersPage() {
           </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-between text-sm text-gray-600">
+        <div className="mt-4 flex items-center justify-between text-sm text-slate-600">
           <span>
             {t('showingUsers', { filtered: filteredUsers.length, total: users.length })}
           </span>
@@ -267,7 +267,7 @@ export default function UsersPage() {
                 setRoleFilter('all')
                 setStatusFilter('all')
               }}
-              className="text-blue-600 hover:text-blue-700 font-medium"
+              className="text-indigo-700 hover:text-indigo-700 font-medium"
             >
               {t('clearFilters')}
             </button>
@@ -276,54 +276,54 @@ export default function UsersPage() {
       </div>
 
       {/* Users Table */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+      <div className="bg-white rounded-lg shadow-none border border-slate-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
+            <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   {t('userHeader')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   {t('role')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   {t('organization')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   {t('conferences')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   {t('status')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   {t('lastLogin')}
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-3 text-right text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   {t('actions')}
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200">
+            <tbody className="divide-y divide-slate-200">
               {filteredUsers.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="px-6 py-12 text-center">
-                    <Users className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                    <p className="text-gray-500">{t('noUsers')}</p>
+                    <Users className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+                    <p className="text-slate-500">{t('noUsers')}</p>
                     {(searchTerm || roleFilter !== 'all' || statusFilter !== 'all') && (
-                      <p className="text-sm text-gray-400 mt-1">{t('tryAdjustingFilters')}</p>
+                      <p className="text-sm text-slate-400 mt-1">{t('tryAdjustingFilters')}</p>
                     )}
                   </td>
                 </tr>
               ) : (
                 filteredUsers.map((user) => (
-                  <tr key={user.id} className="hover:bg-gray-50 transition-colors">
+                  <tr key={user.id} className="hover:bg-slate-50 transition-colors">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
                         <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
                           user.role === 'super_admin' 
-                            ? 'bg-blue-100 text-blue-600' 
-                            : 'bg-purple-100 text-purple-600'
+                            ? 'bg-indigo-100 text-indigo-700' 
+                            : 'bg-indigo-100 text-indigo-700'
                         }`}>
                           {user.role === 'super_admin' ? (
                             <ShieldCheck className="w-5 h-5" />
@@ -332,8 +332,8 @@ export default function UsersPage() {
                           )}
                         </div>
                         <div>
-                          <p className="font-medium text-gray-900">{user.full_name}</p>
-                          <div className="flex items-center gap-1 text-sm text-gray-500">
+                          <p className="font-medium text-slate-900">{user.full_name}</p>
+                          <div className="flex items-center gap-1 text-sm text-slate-500">
                             <Mail className="w-3 h-3" />
                             {user.email}
                           </div>
@@ -343,31 +343,31 @@ export default function UsersPage() {
                     <td className="px-6 py-4">
                       <span className={`px-2 py-1 text-xs font-semibold rounded-full ${
                         user.role === 'super_admin'
-                          ? 'bg-blue-100 text-blue-800'
-                          : 'bg-purple-100 text-purple-800'
+                          ? 'bg-indigo-100 text-indigo-800'
+                          : 'bg-indigo-100 text-indigo-800'
                       }`}>
                         {user.role === 'super_admin' ? t('superAdmin') : t('conferenceAdmin')}
                       </span>
                     </td>
                     <td className="px-6 py-4">
                       {user.organization ? (
-                        <div className="flex items-center gap-1 text-sm text-gray-700">
-                          <Building2 className="w-4 h-4 text-gray-400" />
+                        <div className="flex items-center gap-1 text-sm text-slate-700">
+                          <Building2 className="w-4 h-4 text-slate-400" />
                           {user.organization}
                         </div>
                       ) : (
-                        <span className="text-sm text-gray-400">—</span>
+                        <span className="text-sm text-slate-400">—</span>
                       )}
                     </td>
                     <td className="px-6 py-4">
                       {user.role === 'super_admin' ? (
-                        <span className="text-sm font-medium text-blue-600">{c('all')}</span>
+                        <span className="text-sm font-medium text-indigo-700">{c('all')}</span>
                       ) : user.assigned_conferences_count > 0 ? (
-                        <span className="text-sm text-gray-700">
+                        <span className="text-sm text-slate-700">
                           {t('assignedCount', { count: user.assigned_conferences_count })}
                         </span>
                       ) : (
-                        <span className="text-sm text-gray-400">{t('none')}</span>
+                        <span className="text-sm text-slate-400">{t('none')}</span>
                       )}
                     </td>
                     <td className="px-6 py-4">
@@ -377,7 +377,7 @@ export default function UsersPage() {
                           {t('active')}
                         </span>
                       ) : (
-                        <span className="flex items-center gap-1 text-xs font-semibold text-gray-500">
+                        <span className="flex items-center gap-1 text-xs font-semibold text-slate-500">
                           <XCircle className="w-4 h-4" />
                           {t('inactive')}
                         </span>
@@ -385,18 +385,18 @@ export default function UsersPage() {
                     </td>
                     <td className="px-6 py-4">
                       {user.last_login ? (
-                        <span className="text-sm text-gray-600">
+                        <span className="text-sm text-slate-600">
                           {new Date(user.last_login).toLocaleDateString()}
                         </span>
                       ) : (
-                        <span className="text-sm text-gray-400">{t('never')}</span>
+                        <span className="text-sm text-slate-400">{t('never')}</span>
                       )}
                     </td>
                     <td className="px-6 py-4 text-right">
                       <div className="flex items-center justify-end gap-2">
                         <Link
                           href={`/admin/users/${user.id}/edit`}
-                          className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                          className="p-2 text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors"
                           title={t('editUserTitle')}
                         >
                           <Edit className="w-4 h-4" />

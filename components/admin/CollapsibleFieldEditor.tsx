@@ -31,31 +31,31 @@ export default function CollapsibleFieldEditor({
   const displayLabel = labelKey ? t(labelKey) : (field.label || t('untitledField'))
   return (
     <div
-      className={`bg-gray-50 rounded-lg border transition-all ${
-        isExpanded ? 'border-blue-500 shadow-md' : 'border-gray-200'
+      className={`bg-slate-50 rounded-lg border transition-all ${
+        isExpanded ? 'border-indigo-500 shadow-none' : 'border-slate-200'
       }`}
     >
       {/* Collapsed Header */}
       <div
-        className="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-100 transition-colors"
+        className="flex items-center justify-between p-4 cursor-pointer hover:bg-slate-100 transition-colors"
         onClick={onToggleExpand}
       >
         <div className="flex items-center gap-3">
           {/* Drag Handle */}
           <div 
-            className="cursor-grab active:cursor-grabbing text-gray-400 hover:text-gray-600 transition-colors"
+            className="cursor-grab active:cursor-grabbing text-slate-400 hover:text-slate-600 transition-colors"
             onClick={(e) => e.stopPropagation()}
           >
             <GripVertical className="w-5 h-5" />
           </div>
           
           <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-gray-500">#{index + 1}</span>
-            <span className="text-sm font-bold text-gray-900">
+            <span className="text-sm font-semibold text-slate-500">#{index + 1}</span>
+            <span className="text-sm font-bold text-slate-900">
               {displayLabel}
             </span>
           </div>
-          <span className="text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded">
+          <span className="text-xs px-2 py-1 bg-indigo-100 text-indigo-700 rounded">
             {field.type === 'text' && t('fieldTypeText')}
             {field.type === 'textarea' && t('fieldTypeTextarea')}
             {field.type === 'longtext' && t('fieldTypeLongtext')}
@@ -86,7 +86,7 @@ export default function CollapsibleFieldEditor({
             <X className="w-5 h-5" />
           </button>
           <svg
-            className={`w-5 h-5 text-gray-400 transition-transform ${
+            className={`w-5 h-5 text-slate-400 transition-transform ${
               isExpanded ? 'rotate-180' : ''
             }`}
             fill="none"
@@ -100,23 +100,23 @@ export default function CollapsibleFieldEditor({
 
       {/* Expanded Content */}
       {isExpanded && (
-        <div className="border-t border-gray-200 p-5 space-y-4">
+        <div className="border-t border-slate-200 p-5 space-y-4">
           {(field.type as string) === 'separator' ? (
             // Separator-specific fields (simplified)
             <>
-              <div className="bg-purple-50 border-2 border-purple-200 rounded-lg p-4 mb-4">
+              <div className="bg-indigo-50 border-2 border-indigo-200 rounded-lg p-4 mb-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="w-2 h-2 bg-purple-600 rounded-full"></div>
-                  <span className="text-sm font-semibold text-purple-900">{t('sectionSeparator')}</span>
+                  <div className="w-2 h-2 bg-indigo-700 rounded-full"></div>
+                  <span className="text-sm font-semibold text-indigo-900">{t('sectionSeparator')}</span>
                 </div>
-                <p className="text-xs text-purple-700">
+                <p className="text-xs text-indigo-800">
                   {t('sectionSeparatorDesc')}
                 </p>
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">
                     {t('fieldNameInternalStar')}
                   </label>
                   <input
@@ -124,14 +124,14 @@ export default function CollapsibleFieldEditor({
                     value={field.name}
                     onChange={(e) => onUpdate(field.id, { name: e.target.value })}
                     placeholder={t('placeholderAuthorSeparator')}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     required
                   />
-                  <p className="text-xs text-gray-500 mt-1">{t('usedInternally')}</p>
+                  <p className="text-xs text-slate-500 mt-1">{t('usedInternally')}</p>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">
                     {t('sectionTitleDisplayStar')}
                   </label>
                   <input
@@ -139,15 +139,15 @@ export default function CollapsibleFieldEditor({
                     value={field.label}
                     onChange={(e) => onUpdate(field.id, { label: e.target.value })}
                     placeholder={t('placeholderAuthor2Title')}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     required
                   />
-                  <p className="text-xs text-gray-500 mt-1">{t('titleShownAsSectionHeader')}</p>
+                  <p className="text-xs text-slate-500 mt-1">{t('titleShownAsSectionHeader')}</p>
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   {t('descriptionHelpTextOptional')}
                 </label>
                 <textarea
@@ -155,7 +155,7 @@ export default function CollapsibleFieldEditor({
                   onChange={(e) => onUpdate(field.id, { description: e.target.value || undefined })}
                   placeholder={t('placeholderOptionalDescription')}
                   rows={2}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
             </>
@@ -164,7 +164,7 @@ export default function CollapsibleFieldEditor({
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">
                     {t('fieldNameInternalStar')}
                   </label>
                   <input
@@ -172,14 +172,14 @@ export default function CollapsibleFieldEditor({
                     value={field.name}
                     onChange={(e) => onUpdate(field.id, { name: e.target.value })}
                     placeholder={t('placeholderFieldName')}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     required
                   />
-                  <p className="text-xs text-gray-500 mt-1">{t('usedInternally')}</p>
+                  <p className="text-xs text-slate-500 mt-1">{t('usedInternally')}</p>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">
                     {t('fieldLabelDisplayStar')}
                   </label>
                   <input
@@ -187,16 +187,16 @@ export default function CollapsibleFieldEditor({
                     value={field.label}
                     onChange={(e) => onUpdate(field.id, { label: e.target.value })}
                     placeholder={t('placeholderFieldName')}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     required
                   />
-                  <p className="text-xs text-gray-500 mt-1">{t('shownToUsersInForm')}</p>
+                  <p className="text-xs text-slate-500 mt-1">{t('shownToUsersInForm')}</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">
                     {t('fieldTypeLabel')}
                   </label>
                   <select
@@ -211,7 +211,7 @@ export default function CollapsibleFieldEditor({
                         validation: e.target.value === 'longtext' ? { maxLength: 5000 } : field.validation,
                       })
                     }
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   >
                     <option value="text">{t('optionTextShort')}</option>
                     <option value="textarea">{t('optionTextareaLong')}</option>
@@ -235,12 +235,12 @@ export default function CollapsibleFieldEditor({
                       checked={field.required}
                       onChange={(e) => onUpdate(field.id, { required: e.target.checked })}
                       disabled={(field.type as string) === 'separator'}
-                      className="w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-5 h-5 text-indigo-700 rounded focus:ring-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed"
                     />
-                    <span className="text-sm font-semibold text-gray-700">{t('requiredField')}</span>
+                    <span className="text-sm font-semibold text-slate-700">{t('requiredField')}</span>
                   </label>
                   {(field.type as string) === 'separator' && (
-                    <p className="text-xs text-gray-500 mt-1">{t('separatorsNeverRequired')}</p>
+                    <p className="text-xs text-slate-500 mt-1">{t('separatorsNeverRequired')}</p>
                   )}
                 </div>
               </div>
@@ -248,14 +248,14 @@ export default function CollapsibleFieldEditor({
               {(field.type === 'select' || field.type === 'radio') && (
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="block text-sm font-semibold text-gray-700">
+                <label className="block text-sm font-semibold text-slate-700">
                   {t('optionsOnePerLine')}
                 </label>
                 {field.type === 'select' && (
                   <button
                     type="button"
                     onClick={() => onUpdate(field.id, { options: [...WORLD_COUNTRIES] })}
-                    className="flex items-center gap-1 px-3 py-1 text-xs bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors font-medium"
+                    className="flex items-center gap-1 px-3 py-1 text-xs bg-indigo-100 text-indigo-700 rounded-lg hover:bg-indigo-200 transition-colors font-medium"
                   >
                     <Globe className="w-3 h-3" />
                     {t('loadAllCountries')}
@@ -275,10 +275,10 @@ export default function CollapsibleFieldEditor({
                     : t('placeholderOptionsSelect')
                 }
                 rows={4}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 required
               />
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 {t('enterEachOptionOnNewLine')}
                 {field.type === 'select' && <span className="font-semibold"> • {t('orClickLoadAllCountries')}</span>}
               </p>
@@ -286,7 +286,7 @@ export default function CollapsibleFieldEditor({
               )}
 
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   {field.type === 'checkbox' ? t('checkboxText') : t('placeholderText')}
                 </label>
                 <input
@@ -298,12 +298,12 @@ export default function CollapsibleFieldEditor({
                       ? "I accept [Terms of Service](https://example.com/terms)"
                       : t('placeholderEnterPlaceholder')
                   }
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
                 {field.type === 'checkbox' && (
-                  <p className="mt-2 text-xs text-gray-600 bg-blue-50 border border-blue-200 rounded-lg p-3">
-                    <span className="font-semibold text-blue-900">💡 {t('tipAddClickableLinks')}</span><br />
-                    <code className="text-blue-800 bg-white px-2 py-1 rounded mt-1 inline-block text-xs">
+                  <p className="mt-2 text-xs text-slate-600 bg-indigo-50 border border-indigo-200 rounded-lg p-3">
+                    <span className="font-semibold text-indigo-900">💡 {t('tipAddClickableLinks')}</span><br />
+                    <code className="text-indigo-800 bg-white px-2 py-1 rounded mt-1 inline-block text-xs">
                       I accept [Terms](https://example.com/terms) and [Privacy Policy](https://example.com/privacy)
                     </code>
                   </p>
@@ -311,7 +311,7 @@ export default function CollapsibleFieldEditor({
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   {t('descriptionHelpText')}
                 </label>
                 <textarea
@@ -319,7 +319,7 @@ export default function CollapsibleFieldEditor({
                   onChange={(e) => onUpdate(field.id, { description: e.target.value || undefined })}
                   placeholder={t('helpTextShownBelow')}
                   rows={2}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
 
@@ -332,7 +332,7 @@ export default function CollapsibleFieldEditor({
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label className="block text-sm font-semibold text-slate-700 mb-2">
                       {t('allowedFileTypes')}
                     </label>
                     <div className="flex flex-wrap gap-2">
@@ -350,14 +350,14 @@ export default function CollapsibleFieldEditor({
                             }}
                             className="w-4 h-4 text-green-600 rounded"
                           />
-                          <span className="text-sm text-gray-700">{type}</span>
+                          <span className="text-sm text-slate-700">{type}</span>
                         </label>
                       ))}
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label className="block text-sm font-semibold text-slate-700 mb-2">
                       {t('maxFileSizeMb')}
                     </label>
                     <input
@@ -366,23 +366,23 @@ export default function CollapsibleFieldEditor({
                       max="50"
                       value={field.maxFileSize || 10}
                       onChange={(e) => onUpdate(field.id, { maxFileSize: parseInt(e.target.value) || 10 })}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                      className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                     />
-                    <p className="text-xs text-gray-500 mt-1">{t('maximum50Mb')}</p>
+                    <p className="text-xs text-slate-500 mt-1">{t('maximum50Mb')}</p>
                   </div>
                 </div>
               )}
 
               {/* Long Text Options */}
               {field.type === 'longtext' && (
-                <div className="bg-purple-50 border-2 border-purple-200 rounded-lg p-4 space-y-4">
+                <div className="bg-indigo-50 border-2 border-indigo-200 rounded-lg p-4 space-y-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <div className="w-2 h-2 bg-purple-600 rounded-full"></div>
-                    <span className="text-sm font-semibold text-purple-900">{t('longTextSettings')}</span>
+                    <div className="w-2 h-2 bg-indigo-700 rounded-full"></div>
+                    <span className="text-sm font-semibold text-indigo-900">{t('longTextSettings')}</span>
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label className="block text-sm font-semibold text-slate-700 mb-2">
                       {t('maximumCharacters')}
                     </label>
                     <input
@@ -433,9 +433,9 @@ export default function CollapsibleFieldEditor({
                         }
                       }}
                       placeholder={t('placeholderMaxCharacters')}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                     />
-                    <p className="text-xs text-gray-500 mt-1">
+                    <p className="text-xs text-slate-500 mt-1">
                       {t('usersCanPasteUpTo', {
                         max: field.validation?.maxLength || 5000,
                       })}
@@ -443,7 +443,7 @@ export default function CollapsibleFieldEditor({
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label className="block text-sm font-semibold text-slate-700 mb-2">
                       {t('minimumCharactersOptional')}
                     </label>
                     <input
@@ -472,9 +472,9 @@ export default function CollapsibleFieldEditor({
                         }
                       }}
                       placeholder={t('placeholderNoMinimum')}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                     />
-                    <p className="text-xs text-gray-500 mt-1">
+                    <p className="text-xs text-slate-500 mt-1">
                       {t('leaveEmptyNoMinimum')}
                     </p>
                   </div>
@@ -484,9 +484,9 @@ export default function CollapsibleFieldEditor({
           )}
 
           {field.type !== 'separator' && (
-            <div className="border-t border-gray-200 pt-4 mt-2 space-y-3">
-              <p className="text-sm font-semibold text-gray-700">Conditional visibility</p>
-              <p className="text-xs text-gray-500">
+            <div className="border-t border-slate-200 pt-4 mt-2 space-y-3">
+              <p className="text-sm font-semibold text-slate-700">Conditional visibility</p>
+              <p className="text-xs text-slate-500">
                 Show this field only when another field matches a value.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">

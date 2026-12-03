@@ -49,10 +49,11 @@
         "rule": "overused-font",
         "value": "space grotesk",
         "files": [
-          "app/home-typography.css"
+          "app/home-typography.css",
+          "app/admin/admin-shell.css"
         ],
         "createdAt": "2026-12-03T10:15:18.983Z",
-        "reason": "User confirmed Space Grotesk Bold for the MeetFlow homepage hero after reviewing meetflowai.co."
+        "reason": "User confirmed Space Grotesk Bold for MeetFlow public pages and asked to unify the admin dashboard visually with the same look."
       }
     ]
   }

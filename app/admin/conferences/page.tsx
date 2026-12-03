@@ -30,8 +30,8 @@ export default function ConferencesPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600">{c('loading')}</p>
+          <div className="w-16 h-16 border-4 border-indigo-700 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-slate-600">{c('loading')}</p>
         </div>
       </div>
     )
@@ -84,8 +84,8 @@ export default function ConferencesPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600">{t('loadingConferences')}</p>
+          <div className="w-16 h-16 border-4 border-indigo-700 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-slate-600">{t('loadingConferences')}</p>
         </div>
       </div>
     )
@@ -96,13 +96,13 @@ export default function ConferencesPage() {
       {/* Header */}
       <div className="mb-8 flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">{t('title')}</h1>
-          <p className="text-gray-600 mt-2">{t('subtitle')}</p>
+          <h1 className="text-3xl font-bold text-slate-900">{t('title')}</h1>
+          <p className="text-slate-600 mt-2">{t('subtitle')}</p>
         </div>
         {isSuperAdmin && (
           <Link
             href="/admin/conferences/new"
-            className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl"
+            className="flex items-center gap-2 px-6 py-3 bg-indigo-700 text-white rounded-lg font-semibold hover:bg-indigo-800 transition-all shadow-none"
           >
             <Plus className="w-5 h-5" />
             {t('createNew')}
@@ -112,19 +112,19 @@ export default function ConferencesPage() {
 
       {/* Empty State */}
       {conferences.length === 0 && (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-12 text-center">
+        <div className="bg-white rounded-lg shadow-none border border-slate-200 p-12 text-center">
           <div className="max-w-md mx-auto">
-            <div className="w-20 h-20 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Calendar className="w-10 h-10 text-blue-600" />
+            <div className="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <Calendar className="w-10 h-10 text-indigo-700" />
             </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-3">{t('noConferencesYet')}</h2>
-            <p className="text-gray-600 mb-6">
+            <h2 className="text-2xl font-bold text-slate-900 mb-3">{t('noConferencesYet')}</h2>
+            <p className="text-slate-600 mb-6">
               {isSuperAdmin ? t('getStartedSuper') : t('noAssigned')}
             </p>
             {isSuperAdmin && (
               <Link
                 href="/admin/conferences/new"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-700 text-white rounded-lg font-semibold hover:bg-indigo-800 transition-all shadow-none"
               >
                 <Plus className="w-5 h-5" />
                 {t('createFirst')}
@@ -140,11 +140,11 @@ export default function ConferencesPage() {
           {conferences.map((conference) => (
             <div
               key={conference.id}
-              className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow"
+              className="bg-white rounded-lg shadow-none border border-slate-200 overflow-hidden hover:shadow-none transition-shadow"
             >
               {/* Conference Header/Logo */}
               <div
-                className="h-32 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center"
+                className="h-32 bg-[#080d1c] flex items-center justify-center"
                 style={conference.primary_color ? { background: conference.primary_color } : {}}
               >
                 {conference.logo_url ? (
@@ -166,7 +166,7 @@ export default function ConferencesPage() {
               {/* Conference Content */}
               <div className="p-6">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-xl font-bold text-gray-900">{conference.name}</h3>
+                  <h3 className="text-xl font-bold text-slate-900">{conference.name}</h3>
                   <div className="flex items-center gap-2">
                     {conference.published ? (
                       <span className="flex items-center gap-1 text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded">
@@ -174,7 +174,7 @@ export default function ConferencesPage() {
                         {t('published')}
                       </span>
                     ) : (
-                      <span className="flex items-center gap-1 text-xs font-semibold text-gray-500 bg-gray-100 px-2 py-1 rounded">
+                      <span className="flex items-center gap-1 text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-1 rounded">
                         <XCircle className="w-3 h-3" />
                         {t('draft')}
                       </span>
@@ -183,12 +183,12 @@ export default function ConferencesPage() {
                 </div>
 
                 {conference.description && (
-                  <p className="text-gray-600 text-sm mb-4 line-clamp-2">{conference.description}</p>
+                  <p className="text-slate-600 text-sm mb-4 line-clamp-2">{conference.description}</p>
                 )}
 
                 <div className="space-y-2 mb-4">
                   {conference.start_date && (
-                    <div className="flex items-center gap-2 text-sm text-gray-600">
+                    <div className="flex items-center gap-2 text-sm text-slate-600">
                       <Calendar className="w-4 h-4" />
                       <span>
                         {new Date(conference.start_date).toLocaleDateString()}
@@ -197,39 +197,39 @@ export default function ConferencesPage() {
                     </div>
                   )}
                   {conference.location && (
-                    <div className="flex items-center gap-2 text-sm text-gray-600">
+                    <div className="flex items-center gap-2 text-sm text-slate-600">
                       <MapPin className="w-4 h-4" />
                       <span>{conference.location}</span>
                     </div>
                   )}
                   {conference.published && (
-                    <div className="flex items-center gap-2 text-sm text-blue-600">
+                    <div className="flex items-center gap-2 text-sm text-indigo-700">
                       <Globe className="w-4 h-4" />
                       <Link
                         href={`/conferences/${conference.slug}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-blue-600 hover:text-blue-700 hover:underline font-medium"
+                        className="text-indigo-700 hover:text-indigo-700 hover:underline font-medium"
                       >
                         {t('viewPublicPage')}
                       </Link>
-                      <span className="text-gray-400 text-xs">({conference.slug})</span>
+                      <span className="text-slate-400 text-xs">({conference.slug})</span>
                     </div>
                   )}
                 </div>
 
                 {/* Actions */}
-                <div className="flex items-center gap-2 pt-4 border-t border-gray-200">
+                <div className="flex items-center gap-2 pt-4 border-t border-slate-200">
                   <button
                     onClick={() => handleSelectConference(conference)}
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-indigo-700 text-white rounded-lg font-semibold hover:bg-indigo-800 transition-colors"
                   >
                     <Eye className="w-4 h-4" />
                     {t('open')}
                   </button>
                   <Link
                     href={`/admin/conferences/${conference.id}/settings`}
-                    className="flex items-center justify-center gap-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg font-semibold hover:bg-gray-200 transition-colors"
+                    className="flex items-center justify-center gap-2 px-4 py-2 bg-slate-100 text-slate-700 rounded-lg font-semibold hover:bg-slate-200 transition-colors"
                   >
                     <Settings className="w-4 h-4" />
                   </Link>

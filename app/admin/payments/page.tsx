@@ -235,16 +235,16 @@ function PaymentsPageContent() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center max-w-md">
-          <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <AlertCircle className="w-10 h-10 text-blue-600" />
+          <div className="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <AlertCircle className="w-10 h-10 text-indigo-700" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-3">{tDashboard('noConferenceSelected')}</h2>
-          <p className="text-gray-600 mb-6">
+          <h2 className="text-2xl font-bold text-slate-900 mb-3">{tDashboard('noConferenceSelected')}</h2>
+          <p className="text-slate-600 mb-6">
             {t('noConference')}
           </p>
           <Link
             href="/admin/conferences"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-700 text-white rounded-lg font-semibold hover:bg-indigo-800 transition-all shadow-none"
           >
             {tConferences('title')}
           </Link>
@@ -256,12 +256,12 @@ function PaymentsPageContent() {
   return (
     <div className="p-6">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">{t('title')}</h1>
-        <p className="mt-2 text-gray-600">{t('subtitle')}</p>
+        <h1 className="text-3xl font-bold text-slate-900">{t('title')}</h1>
+        <p className="mt-2 text-slate-600">{t('subtitle')}</p>
       </div>
 
       {/* Tabs */}
-      <div className="border-b border-gray-200 mb-6">
+      <div className="border-b border-slate-200 mb-6">
         <nav className="-mb-px flex space-x-8">
           {(['reminders', 'refunds', 'history'] as const).map((tab) => (
             <button
@@ -269,8 +269,8 @@ function PaymentsPageContent() {
               onClick={() => setActiveTab(tab)}
               className={`py-4 px-1 border-b-2 font-medium text-sm ${
                 activeTab === tab
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  ? 'border-indigo-500 text-indigo-700'
+                  : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
               }`}
             >
               {tab === 'reminders' && t('reminders')}
@@ -283,13 +283,13 @@ function PaymentsPageContent() {
 
       {/* Payment Reminders Tab */}
       {activeTab === 'reminders' && (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('paymentReminders')}</h2>
+        <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
+          <h2 className="text-xl font-semibold text-slate-900 mb-4">{t('paymentReminders')}</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <p className="text-sm text-blue-600 font-medium">{t('pendingPayments')}</p>
-              <p className="text-2xl font-bold text-blue-900">{reminderStats.totalPending}</p>
+            <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-4">
+              <p className="text-sm text-indigo-700 font-medium">{t('pendingPayments')}</p>
+              <p className="text-2xl font-bold text-indigo-900">{reminderStats.totalPending}</p>
             </div>
             <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
               <p className="text-sm text-yellow-600 font-medium">{t('withRemindersSent')}</p>
@@ -307,22 +307,22 @@ function PaymentsPageContent() {
             <button
               onClick={() => sendReminders(true)}
               disabled={processing}
-              className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors disabled:opacity-50"
+              className="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors disabled:opacity-50"
             >
               {processing ? t('testing') : t('testRemindersDryRun')}
             </button>
             <button
               onClick={() => sendReminders(false)}
               disabled={processing}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+              className="px-4 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors disabled:opacity-50"
             >
               {processing ? t('sending') : t('sendReminders')}
             </button>
           </div>
 
-          <div className="mt-6 bg-gray-50 border border-gray-200 rounded-lg p-4">
-            <h3 className="font-semibold text-gray-900 mb-2">{t('howItWorks')}</h3>
-            <ul className="text-sm text-gray-600 space-y-1 list-disc list-inside">
+          <div className="mt-6 bg-slate-50 border border-slate-200 rounded-lg p-4">
+            <h3 className="font-semibold text-slate-900 mb-2">{t('howItWorks')}</h3>
+            <ul className="text-sm text-slate-600 space-y-1 list-disc list-inside">
               <li>{t('howItWorksBullet1')}</li>
               <li>{t('howItWorksBullet2')}</li>
               <li>{t('howItWorksBullet3')}</li>
@@ -333,30 +333,30 @@ function PaymentsPageContent() {
 
       {/* Refunds Tab */}
       {activeTab === 'refunds' && (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
-          <div className="px-6 py-4 border-b border-gray-200">
-            <h2 className="text-xl font-semibold text-gray-900">{t('refundRequests')}</h2>
+        <div className="bg-white rounded-lg shadow-none border border-slate-200">
+          <div className="px-6 py-4 border-b border-slate-200">
+            <h2 className="text-xl font-semibold text-slate-900">{t('refundRequests')}</h2>
           </div>
           {loading ? (
             <div className="p-12 text-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-700 mx-auto"></div>
             </div>
           ) : refunds.length === 0 ? (
-            <div className="p-12 text-center text-gray-500">{t('noRefundRequestsFound')}</div>
+            <div className="p-12 text-center text-slate-500">{t('noRefundRequestsFound')}</div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
+              <table className="min-w-full divide-y divide-slate-200">
+                <thead className="bg-slate-50">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('name')}</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('email')}</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('amount')}</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('status')}</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('requested')}</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('actions')}</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('name')}</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('email')}</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('amount')}</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('status')}</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('requested')}</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('actions')}</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
+                <tbody className="bg-white divide-y divide-slate-200">
                   {refunds.map((refund) => (
                     <tr key={refund.id}>
                       <td className="px-6 py-4 whitespace-nowrap">
@@ -372,7 +372,7 @@ function PaymentsPageContent() {
                             refund.refund_status === 'processed'
                               ? 'bg-green-100 text-green-800'
                               : refund.refund_status === 'approved'
-                                ? 'bg-blue-100 text-blue-800'
+                                ? 'bg-indigo-100 text-indigo-800'
                                 : refund.refund_status === 'rejected'
                                   ? 'bg-red-100 text-red-800'
                                   : 'bg-yellow-100 text-yellow-800'
@@ -389,7 +389,7 @@ function PaymentsPageContent() {
                                   : refund.refund_status}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
                         {refund.refund_requested_at
                           ? new Date(refund.refund_requested_at).toLocaleDateString()
                           : '-'}
@@ -398,7 +398,7 @@ function PaymentsPageContent() {
                         <a
                           href={`/api/admin/invoice-pdf?registrationId=${refund.id}`}
                           target="_blank"
-                          className="text-blue-600 hover:text-blue-900 mr-3"
+                          className="text-indigo-700 hover:text-indigo-900 mr-3"
                         >
                           {t('invoicePdf')}
                         </a>
@@ -406,7 +406,7 @@ function PaymentsPageContent() {
                           <div className="flex gap-2">
                             <button
                               onClick={() => updateRefundStatus(refund.id, 'approved')}
-                              className="text-blue-600 hover:text-blue-900"
+                              className="text-indigo-700 hover:text-indigo-900"
                             >
                               {t('approve')}
                             </button>
@@ -444,33 +444,33 @@ function PaymentsPageContent() {
 
       {/* Payment History Tab */}
       {activeTab === 'history' && (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
-          <div className="px-6 py-4 border-b border-gray-200">
-            <h2 className="text-xl font-semibold text-gray-900">{t('paymentHistory')}</h2>
+        <div className="bg-white rounded-lg shadow-none border border-slate-200">
+          <div className="px-6 py-4 border-b border-slate-200">
+            <h2 className="text-xl font-semibold text-slate-900">{t('paymentHistory')}</h2>
           </div>
           {loading ? (
             <div className="p-12 text-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-700 mx-auto"></div>
             </div>
           ) : paymentHistory.length === 0 ? (
-            <div className="p-12 text-center text-gray-500">{t('noPaymentHistoryFound')}</div>
+            <div className="p-12 text-center text-slate-500">{t('noPaymentHistoryFound')}</div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
+              <table className="min-w-full divide-y divide-slate-200">
+                <thead className="bg-slate-50">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('date')}</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('type')}</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('amount')}</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('paymentMethod')}</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('status')}</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('description')}</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('date')}</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('type')}</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('amount')}</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('paymentMethod')}</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('status')}</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('description')}</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
+                <tbody className="bg-white divide-y divide-slate-200">
                   {paymentHistory.map((entry) => (
                     <tr key={entry.id}>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
                         {new Date(entry.created_at).toLocaleString()}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
@@ -480,7 +480,7 @@ function PaymentsPageContent() {
                               ? 'bg-green-100 text-green-800'
                               : entry.transaction_type === 'refund'
                                 ? 'bg-red-100 text-red-800'
-                                : 'bg-gray-100 text-gray-800'
+                                : 'bg-slate-100 text-slate-800'
                           }`}
                         >
                           {entry.transaction_type}
@@ -523,7 +523,7 @@ function PaymentsPageContent() {
                               : entry.status}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-500">
+                      <td className="px-6 py-4 text-sm text-slate-500">
                         {entry.description || '-'}
                       </td>
                     </tr>
@@ -538,21 +538,21 @@ function PaymentsPageContent() {
       {/* Refund Modal */}
       {refundModalOpen && selectedRefund && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
-            <div className="px-6 py-4 border-b border-gray-200">
-              <h3 className="text-lg font-semibold text-gray-900">{t('processRefund')}</h3>
+          <div className="bg-white rounded-lg shadow-none max-w-md w-full mx-4">
+            <div className="px-6 py-4 border-b border-slate-200">
+              <h3 className="text-lg font-semibold text-slate-900">{t('processRefund')}</h3>
             </div>
             <div className="px-6 py-4 space-y-4">
               <div>
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-slate-600">
                   <strong>{t('name')}:</strong> {selectedRefund.first_name} {selectedRefund.last_name}
                 </p>
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-slate-600">
                   <strong>{t('email')}:</strong> {selectedRefund.email}
                 </p>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-slate-700 mb-2">
                   {t('refundAmount')}
                 </label>
                 <input
@@ -560,11 +560,11 @@ function PaymentsPageContent() {
                   value={refundAmount}
                   onChange={(e) => setRefundAmount(e.target.value)}
                   placeholder={t('refundAmountPlaceholder')}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-slate-700 mb-2">
                   {t('reason')}
                 </label>
                 <textarea
@@ -572,24 +572,24 @@ function PaymentsPageContent() {
                   onChange={(e) => setRefundReason(e.target.value)}
                   placeholder={t('reasonPlaceholder')}
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
             </div>
-            <div className="px-6 py-4 border-t border-gray-200 flex justify-end gap-3">
+            <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
               <button
                 onClick={() => {
                   setRefundModalOpen(false)
                   setSelectedRefund(null)
                 }}
-                className="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+                className="px-4 py-2 text-slate-700 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors"
                 disabled={processing}
               >
                 {t('cancel')}
               </button>
               <button
                 onClick={() => processRefund(true)}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+                className="px-4 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors disabled:opacity-50"
                 disabled={processing}
               >
                 {processing ? t('processing') : t('processRefund')}
@@ -608,7 +608,7 @@ export default function PaymentsPage() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center h-64">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-700"></div>
         </div>
       }
     >

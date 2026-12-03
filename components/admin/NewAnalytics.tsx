@@ -34,8 +34,8 @@ interface ChartCardProps {
 
 function ChartCard({ title, children }: ChartCardProps) {
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">{title}</h3>
+    <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
+      <h3 className="text-lg font-semibold text-slate-900 mb-4">{title}</h3>
       {children}
     </div>
   )
@@ -95,22 +95,22 @@ export function AbstractSubmissionStats({ data }: { data: AbstractStatsData }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-4">
           <div>
-            <p className="text-sm text-gray-600 mb-1">{t('totalSubmitted')}</p>
-            <p className="text-3xl font-bold text-gray-900">{data.submitted}</p>
+            <p className="text-sm text-slate-600 mb-1">{t('totalSubmitted')}</p>
+            <p className="text-3xl font-bold text-slate-900">{data.submitted}</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <p className="text-sm text-gray-600 mb-1">{t('accepted')}</p>
+              <p className="text-sm text-slate-600 mb-1">{t('accepted')}</p>
               <p className="text-2xl font-semibold text-green-600">{data.accepted}</p>
             </div>
             <div>
-              <p className="text-sm text-gray-600 mb-1">{t('pending')}</p>
+              <p className="text-sm text-slate-600 mb-1">{t('pending')}</p>
               <p className="text-2xl font-semibold text-yellow-600">{data.pending}</p>
             </div>
           </div>
           <div>
-            <p className="text-sm text-gray-600 mb-1">{t('acceptanceRate')}</p>
-            <p className="text-2xl font-semibold text-blue-600">{acceptanceRate}%</p>
+            <p className="text-sm text-slate-600 mb-1">{t('acceptanceRate')}</p>
+            <p className="text-2xl font-semibold text-indigo-700">{acceptanceRate}%</p>
           </div>
         </div>
         {pieData.length > 0 && (
@@ -160,9 +160,9 @@ export function CheckInAnalytics({ data }: { data: CheckInData }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-6">
           <div>
-            <p className="text-sm text-gray-600 mb-1">{t('checkInRate')}</p>
+            <p className="text-sm text-slate-600 mb-1">{t('checkInRate')}</p>
             <p className="text-4xl font-bold text-green-600">{data.checkInRate.toFixed(1)}%</p>
-            <div className="mt-2 bg-gray-200 rounded-full h-2">
+            <div className="mt-2 bg-slate-200 rounded-full h-2">
               <div
                 className="bg-green-600 h-2 rounded-full transition-all"
                 style={{ width: `${data.checkInRate}%` }}
@@ -171,16 +171,16 @@ export function CheckInAnalytics({ data }: { data: CheckInData }) {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-green-50 p-4 rounded-lg">
-              <p className="text-sm text-gray-600 mb-1">{t('checkedIn')}</p>
+              <p className="text-sm text-slate-600 mb-1">{t('checkedIn')}</p>
               <p className="text-2xl font-bold text-green-700">{data.checkedIn}</p>
             </div>
             <div className="bg-yellow-50 p-4 rounded-lg">
-              <p className="text-sm text-gray-600 mb-1">{t('pending')}</p>
+              <p className="text-sm text-slate-600 mb-1">{t('pending')}</p>
               <p className="text-2xl font-bold text-yellow-700">{data.notCheckedIn}</p>
             </div>
           </div>
           <div>
-            <p className="text-sm text-gray-600 mb-1">{t('noShowRate')}</p>
+            <p className="text-sm text-slate-600 mb-1">{t('noShowRate')}</p>
             <p className="text-xl font-semibold text-red-600">{data.noShowRate.toFixed(1)}%</p>
           </div>
         </div>
@@ -234,11 +234,11 @@ export function TopFeeTypes({
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      <div className="rounded-lg border border-gray-200 bg-white p-4">
-        <h3 className="text-sm font-semibold text-gray-900">{t('topFeeTypesByRevenue')}</h3>
-        <p className="mt-0.5 text-xs text-gray-500">{t('topFeeTypesByRevenueHint')}</p>
+      <div className="rounded-lg border border-slate-200 bg-white p-4">
+        <h3 className="text-sm font-semibold text-slate-900">{t('topFeeTypesByRevenue')}</h3>
+        <p className="mt-0.5 text-xs text-slate-500">{t('topFeeTypesByRevenueHint')}</p>
         {revenueItems.length === 0 ? (
-          <p className="mt-4 text-sm text-gray-500">{t('noFeeTypeData')}</p>
+          <p className="mt-4 text-sm text-slate-500">{t('noFeeTypeData')}</p>
         ) : (
           <ul className="mt-4 space-y-3">
             {revenueItems.map((item) => {
@@ -247,20 +247,20 @@ export function TopFeeTypes({
                 <li key={`rev-${item.type}`}>
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-gray-900">{item.type}</p>
+                      <p className="truncate text-sm font-medium text-slate-900">{item.type}</p>
                       {typeof item.count === 'number' && (
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-slate-500">
                           {t('feeTypePaidCount', { count: item.count })}
                         </p>
                       )}
                     </div>
-                    <p className="shrink-0 text-sm font-semibold text-gray-900">
+                    <p className="shrink-0 text-sm font-semibold text-slate-900">
                       {formatPrice(item.amount, currency)}
                     </p>
                   </div>
-                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-gray-100">
+                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
                     <div
-                      className="h-full rounded-full bg-blue-500"
+                      className="h-full rounded-full bg-indigo-500"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -271,11 +271,11 @@ export function TopFeeTypes({
         )}
       </div>
 
-      <div className="rounded-lg border border-gray-200 bg-white p-4">
-        <h3 className="text-sm font-semibold text-gray-900">{t('topFeeTypesByVolume')}</h3>
-        <p className="mt-0.5 text-xs text-gray-500">{t('topFeeTypesByVolumeHint')}</p>
+      <div className="rounded-lg border border-slate-200 bg-white p-4">
+        <h3 className="text-sm font-semibold text-slate-900">{t('topFeeTypesByVolume')}</h3>
+        <p className="mt-0.5 text-xs text-slate-500">{t('topFeeTypesByVolumeHint')}</p>
         {volumeItems.length === 0 ? (
-          <p className="mt-4 text-sm text-gray-500">{t('noFeeTypeData')}</p>
+          <p className="mt-4 text-sm text-slate-500">{t('noFeeTypeData')}</p>
         ) : (
           <ul className="mt-4 space-y-3">
             {volumeItems.map((item) => {
@@ -283,14 +283,14 @@ export function TopFeeTypes({
               return (
                 <li key={`vol-${item.type}`}>
                   <div className="flex items-start justify-between gap-3">
-                    <p className="min-w-0 truncate text-sm font-medium text-gray-900">
+                    <p className="min-w-0 truncate text-sm font-medium text-slate-900">
                       {item.type}
                     </p>
-                    <p className="shrink-0 text-sm font-semibold text-gray-900">
+                    <p className="shrink-0 text-sm font-semibold text-slate-900">
                       {item.count}
                     </p>
                   </div>
-                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-gray-100">
+                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
                     <div
                       className="h-full rounded-full bg-emerald-500"
                       style={{ width: `${pct}%` }}
@@ -337,7 +337,7 @@ export function RevenueBreakdown({ data }: { data: RevenueBreakdownData }) {
     return (
       <div className="space-y-0.5">
         <div className="text-lg font-bold">{formatPrice(breakdown.withVAT, currency)}</div>
-        <div className="text-xs text-gray-500">
+        <div className="text-xs text-slate-500">
           {formatPrice(breakdown.withoutVAT, currency)} {withoutVatLabel}
         </div>
       </div>
@@ -349,29 +349,29 @@ export function RevenueBreakdown({ data }: { data: RevenueBreakdownData }) {
       <div className="space-y-6">
         {/* Summary Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-blue-50 p-4 rounded-lg">
-            <p className="text-xs text-gray-600 mb-1">{t('today')}</p>
+          <div className="bg-indigo-50 p-4 rounded-lg">
+            <p className="text-xs text-slate-600 mb-1">{t('today')}</p>
             {showVAT ? (
               <div className="space-y-0.5">
-                <p className="text-lg font-bold text-blue-700">
+                <p className="text-lg font-bold text-indigo-700">
                   {formatPrice(getPriceBreakdownFromInput(data.todayRevenue, vatPercentage, pricesIncludeVAT).withVAT, currency)}
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-slate-500">
                   {formatPrice(getPriceBreakdownFromInput(data.todayRevenue, vatPercentage, pricesIncludeVAT).withoutVAT, currency)} {withoutVatLabel}
                 </p>
               </div>
             ) : (
-              <p className="text-lg font-bold text-blue-700">{formatPrice(data.todayRevenue, currency)}</p>
+              <p className="text-lg font-bold text-indigo-700">{formatPrice(data.todayRevenue, currency)}</p>
             )}
           </div>
           <div className="bg-green-50 p-4 rounded-lg">
-            <p className="text-xs text-gray-600 mb-1">{t('thisWeek')}</p>
+            <p className="text-xs text-slate-600 mb-1">{t('thisWeek')}</p>
             {showVAT ? (
               <div className="space-y-0.5">
                 <p className="text-lg font-bold text-green-700">
                   {formatPrice(getPriceBreakdownFromInput(data.weekRevenue, vatPercentage, pricesIncludeVAT).withVAT, currency)}
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-slate-500">
                   {formatPrice(getPriceBreakdownFromInput(data.weekRevenue, vatPercentage, pricesIncludeVAT).withoutVAT, currency)} {withoutVatLabel}
                 </p>
               </div>
@@ -379,29 +379,29 @@ export function RevenueBreakdown({ data }: { data: RevenueBreakdownData }) {
               <p className="text-lg font-bold text-green-700">{formatPrice(data.weekRevenue, currency)}</p>
             )}
           </div>
-          <div className="bg-purple-50 p-4 rounded-lg">
-            <p className="text-xs text-gray-600 mb-1">{t('thisMonth')}</p>
+          <div className="bg-indigo-50 p-4 rounded-lg">
+            <p className="text-xs text-slate-600 mb-1">{t('thisMonth')}</p>
             {showVAT ? (
               <div className="space-y-0.5">
-                <p className="text-lg font-bold text-purple-700">
+                <p className="text-lg font-bold text-indigo-800">
                   {formatPrice(getPriceBreakdownFromInput(data.monthRevenue, vatPercentage, pricesIncludeVAT).withVAT, currency)}
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-slate-500">
                   {formatPrice(getPriceBreakdownFromInput(data.monthRevenue, vatPercentage, pricesIncludeVAT).withoutVAT, currency)} {withoutVatLabel}
                 </p>
               </div>
             ) : (
-              <p className="text-lg font-bold text-purple-700">{formatPrice(data.monthRevenue, currency)}</p>
+              <p className="text-lg font-bold text-indigo-800">{formatPrice(data.monthRevenue, currency)}</p>
             )}
           </div>
           <div className="bg-indigo-50 p-4 rounded-lg">
-            <p className="text-xs text-gray-600 mb-1">{t('avgTransaction')}</p>
+            <p className="text-xs text-slate-600 mb-1">{t('avgTransaction')}</p>
             {showVAT ? (
               <div className="space-y-0.5">
                 <p className="text-lg font-bold text-indigo-700">
                   {formatPrice(getPriceBreakdownFromInput(data.averageTransaction, vatPercentage, pricesIncludeVAT).withVAT, currency)}
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-slate-500">
                   {formatPrice(getPriceBreakdownFromInput(data.averageTransaction, vatPercentage, pricesIncludeVAT).withoutVAT, currency)} {withoutVatLabel}
                 </p>
               </div>
@@ -413,14 +413,14 @@ export function RevenueBreakdown({ data }: { data: RevenueBreakdownData }) {
 
         {/* Total Revenue with VAT breakdown */}
         {showVAT && (
-          <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-lg border border-blue-200">
+          <div className="bg-indigo-50 p-4 rounded-lg border border-indigo-200">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-semibold text-gray-700 mb-1">{t('totalRevenue')}</p>
-                <p className="text-2xl font-bold text-blue-700">
+                <p className="text-sm font-semibold text-slate-700 mb-1">{t('totalRevenue')}</p>
+                <p className="text-2xl font-bold text-indigo-700">
                   {formatPrice(getPriceBreakdownFromInput(data.total, vatPercentage, pricesIncludeVAT).withVAT, currency)}
                 </p>
-                <p className="text-sm text-gray-600 mt-1">
+                <p className="text-sm text-slate-600 mt-1">
                   {formatPrice(getPriceBreakdownFromInput(data.total, vatPercentage, pricesIncludeVAT).withoutVAT, currency)} {withoutVatLabel}
                   {' • '}
                   PDV ({vatPercentage}%): {formatPrice(getPriceBreakdownFromInput(data.total, vatPercentage, pricesIncludeVAT).vatAmount, currency)}
@@ -435,7 +435,7 @@ export function RevenueBreakdown({ data }: { data: RevenueBreakdownData }) {
           {/* By Ticket Type */}
           {data.byTicketType.length > 0 && (
             <div>
-              <h4 className="text-sm font-semibold text-gray-700 mb-3">{t('byTicketType')}</h4>
+              <h4 className="text-sm font-semibold text-slate-700 mb-3">{t('byTicketType')}</h4>
               <ResponsiveContainer width="100%" height={200}>
                 <BarChart data={data.byTicketType} layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
@@ -451,7 +451,7 @@ export function RevenueBreakdown({ data }: { data: RevenueBreakdownData }) {
           {/* By Payment Method */}
           {data.byPaymentMethod.length > 0 && (
             <div>
-              <h4 className="text-sm font-semibold text-gray-700 mb-3">{t('byPaymentMethod')}</h4>
+              <h4 className="text-sm font-semibold text-slate-700 mb-3">{t('byPaymentMethod')}</h4>
               <ResponsiveContainer width="100%" height={200}>
                 <PieChart>
                   <Pie
@@ -491,7 +491,7 @@ export function EngagementMetrics({ data }: { data: EngagementData }) {
         {/* Popular Accommodations */}
         {data.popularAccommodations.length > 0 && (
           <div>
-            <h4 className="text-sm font-semibold text-gray-700 mb-3">{t('popularAccommodations')}</h4>
+            <h4 className="text-sm font-semibold text-slate-700 mb-3">{t('popularAccommodations')}</h4>
             <ResponsiveContainer width="100%" height={250}>
               <BarChart data={data.popularAccommodations} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
@@ -512,17 +512,17 @@ export function EngagementMetrics({ data }: { data: EngagementData }) {
         {/* Custom Fields Usage */}
         {data.customFieldsUsage.length > 0 && (
           <div>
-            <h4 className="text-sm font-semibold text-gray-700 mb-3">{t('customFieldsUsage')}</h4>
+            <h4 className="text-sm font-semibold text-slate-700 mb-3">{t('customFieldsUsage')}</h4>
             <div className="space-y-3">
               {data.customFieldsUsage.map((field, index) => (
                 <div key={index}>
                   <div className="flex justify-between text-sm mb-1">
-                    <span className="text-gray-700">{field.field}</span>
+                    <span className="text-slate-700">{field.field}</span>
                     <span className="font-semibold">{field.usage}%</span>
                   </div>
-                  <div className="bg-gray-200 rounded-full h-2">
+                  <div className="bg-slate-200 rounded-full h-2">
                     <div 
-                      className="bg-purple-600 h-2 rounded-full transition-all" 
+                      className="bg-indigo-700 h-2 rounded-full transition-all" 
                       style={{ width: `${field.usage}%` }}
                     ></div>
                   </div>
@@ -571,12 +571,12 @@ export function ComparisonInsights({ data }: { data: ComparisonData }) {
         {/* Current vs Previous */}
         {hasComparison && data.previousConference && (
           <div>
-            <h4 className="text-sm font-semibold text-gray-700 mb-3">{t('vsPreviousConference')}</h4>
+            <h4 className="text-sm font-semibold text-slate-700 mb-3">{t('vsPreviousConference')}</h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-gray-50 p-4 rounded-lg">
-                <p className="text-xs text-gray-600 mb-2">{t('registrationsLabel')}</p>
-                <p className="text-2xl font-bold text-gray-900">{data.currentConference.registrations}</p>
-                <p className="text-sm text-gray-600 mt-1">
+              <div className="bg-slate-50 p-4 rounded-lg">
+                <p className="text-xs text-slate-600 mb-2">{t('registrationsLabel')}</p>
+                <p className="text-2xl font-bold text-slate-900">{data.currentConference.registrations}</p>
+                <p className="text-sm text-slate-600 mt-1">
                   {t('previous')}: {data.previousConference.registrations}
                   <span className={`ml-2 font-semibold ${
                     data.currentConference.registrations >= data.previousConference.registrations 
@@ -589,10 +589,10 @@ export function ComparisonInsights({ data }: { data: ComparisonData }) {
                 </p>
               </div>
 
-              <div className="bg-gray-50 p-4 rounded-lg">
-                <p className="text-xs text-gray-600 mb-2">{t('revenueLabel')}</p>
-                <p className="text-2xl font-bold text-gray-900">€{data.currentConference.revenue.toFixed(0)}</p>
-                <p className="text-sm text-gray-600 mt-1">
+              <div className="bg-slate-50 p-4 rounded-lg">
+                <p className="text-xs text-slate-600 mb-2">{t('revenueLabel')}</p>
+                <p className="text-2xl font-bold text-slate-900">€{data.currentConference.revenue.toFixed(0)}</p>
+                <p className="text-sm text-slate-600 mt-1">
                   {t('previous')}: €{data.previousConference.revenue.toFixed(0)}
                   <span className={`ml-2 font-semibold ${
                     data.currentConference.revenue >= data.previousConference.revenue 
@@ -605,10 +605,10 @@ export function ComparisonInsights({ data }: { data: ComparisonData }) {
                 </p>
               </div>
 
-              <div className="bg-gray-50 p-4 rounded-lg">
-                <p className="text-xs text-gray-600 mb-2">{t('avgTicketPrice')}</p>
-                <p className="text-2xl font-bold text-gray-900">€{data.currentConference.avgTicketPrice.toFixed(0)}</p>
-                <p className="text-sm text-gray-600 mt-1">
+              <div className="bg-slate-50 p-4 rounded-lg">
+                <p className="text-xs text-slate-600 mb-2">{t('avgTicketPrice')}</p>
+                <p className="text-2xl font-bold text-slate-900">€{data.currentConference.avgTicketPrice.toFixed(0)}</p>
+                <p className="text-sm text-slate-600 mt-1">
                   {t('previous')}: €{data.previousConference.avgTicketPrice.toFixed(0)}
                   <span className={`ml-2 font-semibold ${
                     data.currentConference.avgTicketPrice >= data.previousConference.avgTicketPrice 
@@ -627,19 +627,19 @@ export function ComparisonInsights({ data }: { data: ComparisonData }) {
         {/* Progress vs Target */}
         {hasProjection && data.projectedTarget && data.progress && (
           <div>
-            <h4 className="text-sm font-semibold text-gray-700 mb-3">{t('progressVsTarget')}</h4>
+            <h4 className="text-sm font-semibold text-slate-700 mb-3">{t('progressVsTarget')}</h4>
             <div className="space-y-4">
               <div>
                 <div className="flex justify-between text-sm mb-2">
-                  <span className="text-gray-700">{t('registrationsLabel')}</span>
+                  <span className="text-slate-700">{t('registrationsLabel')}</span>
                   <span className="font-semibold">
                     {data.currentConference.registrations} / {data.projectedTarget.registrations} 
-                    <span className="ml-2 text-blue-600">({data.progress.registrations.toFixed(1)}%)</span>
+                    <span className="ml-2 text-indigo-700">({data.progress.registrations.toFixed(1)}%)</span>
                   </span>
                 </div>
-                <div className="bg-gray-200 rounded-full h-3">
+                <div className="bg-slate-200 rounded-full h-3">
                   <div 
-                    className="bg-blue-600 h-3 rounded-full transition-all" 
+                    className="bg-indigo-700 h-3 rounded-full transition-all" 
                     style={{ width: `${Math.min(data.progress.registrations, 100)}%` }}
                   ></div>
                 </div>
@@ -647,13 +647,13 @@ export function ComparisonInsights({ data }: { data: ComparisonData }) {
 
               <div>
                 <div className="flex justify-between text-sm mb-2">
-                  <span className="text-gray-700">{t('revenueLabel')}</span>
+                  <span className="text-slate-700">{t('revenueLabel')}</span>
                   <span className="font-semibold">
                     €{data.currentConference.revenue.toFixed(0)} / €{data.projectedTarget.revenue.toFixed(0)}
                     <span className="ml-2 text-green-600">({data.progress.revenue.toFixed(1)}%)</span>
                   </span>
                 </div>
-                <div className="bg-gray-200 rounded-full h-3">
+                <div className="bg-slate-200 rounded-full h-3">
                   <div 
                     className="bg-green-600 h-3 rounded-full transition-all" 
                     style={{ width: `${Math.min(data.progress.revenue, 100)}%` }}

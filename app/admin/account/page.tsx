@@ -225,8 +225,8 @@ export default function AccountPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600">{t('loadingAccount')}</p>
+          <div className="w-16 h-16 border-4 border-indigo-700 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-slate-600">{t('loadingAccount')}</p>
         </div>
       </div>
     )
@@ -237,8 +237,8 @@ export default function AccountPage() {
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">{t('profileNotFound')}</h2>
-          <p className="text-gray-600">{t('unableToLoadProfile')}</p>
+          <h2 className="text-2xl font-bold text-slate-900 mb-2">{t('profileNotFound')}</h2>
+          <p className="text-slate-600">{t('unableToLoadProfile')}</p>
         </div>
       </div>
     )
@@ -248,15 +248,15 @@ export default function AccountPage() {
     profile.role === 'super_admin' ? t('roleSuperAdmin') : t('roleConferenceAdmin')
 
   const fieldClass =
-    'w-full rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 outline-none transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-500'
+    'w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500'
   const readonlyClass =
-    'w-full rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700'
-  const labelClass = 'mb-1.5 block text-xs font-semibold uppercase tracking-wide text-gray-500'
+    'w-full rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700'
+  const labelClass = 'mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500'
 
   return (
     <div className="space-y-6">
       {/* Who am I — only what MeetFlow needs */}
-      <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
+      <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
         <div className="flex flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <Avatar
@@ -265,10 +265,10 @@ export default function AccountPage() {
               size="lg"
             />
             <div className="min-w-0">
-              <h1 className="truncate text-xl font-semibold text-gray-900">
+              <h1 className="truncate text-xl font-semibold text-slate-900">
                 {profile.full_name || t('title')}
               </h1>
-              <p className="truncate text-sm text-gray-500">{profile.email}</p>
+              <p className="truncate text-sm text-slate-500">{profile.email}</p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <StatusBadge tone={profile.role === 'super_admin' ? 'warning' : 'info'}>
                   {roleLabel}
@@ -279,23 +279,23 @@ export default function AccountPage() {
               </div>
             </div>
           </div>
-          <p className="text-sm text-gray-500 sm:max-w-xs sm:text-right">{t('subtitle')}</p>
+          <p className="text-sm text-slate-500 sm:max-w-xs sm:text-right">{t('subtitle')}</p>
         </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           {/* Profile Information */}
-          <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
-            <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
+          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
               <div>
-                <h2 className="text-sm font-semibold text-gray-900">{t('profileInformation')}</h2>
-                <p className="text-xs text-gray-500">{t('yourPersonalDetails')}</p>
+                <h2 className="text-sm font-semibold text-slate-900">{t('profileInformation')}</h2>
+                <p className="text-xs text-slate-500">{t('yourPersonalDetails')}</p>
               </div>
               {!isEditing && (
                 <button
                   onClick={() => setIsEditing(true)}
-                  className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium text-blue-600 hover:bg-blue-50"
+                  className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium text-indigo-700 hover:bg-indigo-50"
                 >
                   <Edit className="h-4 w-4" />
                   {c('edit')}
@@ -315,7 +315,7 @@ export default function AccountPage() {
                   disabled
                   className={`${readonlyClass} cursor-not-allowed`}
                 />
-                <p className="mt-1 text-xs text-gray-500">{t('emailCannotBeChanged')}</p>
+                <p className="mt-1 text-xs text-slate-500">{t('emailCannotBeChanged')}</p>
               </div>
 
               <div>
@@ -370,11 +370,11 @@ export default function AccountPage() {
               </div>
 
               {isEditing && (
-                <div className="flex items-center gap-2 border-t border-gray-200 pt-4">
+                <div className="flex items-center gap-2 border-t border-slate-200 pt-4">
                   <button
                     onClick={handleSaveProfile}
                     disabled={saving}
-                    className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-md bg-indigo-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-800 disabled:opacity-50"
                   >
                     {saving ? (
                       <>
@@ -397,7 +397,7 @@ export default function AccountPage() {
                         phone: profile.phone || '',
                       })
                     }}
-                    className="inline-flex items-center gap-2 rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                    className="inline-flex items-center gap-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
                   >
                     <X className="h-4 w-4" />
                     {c('cancel')}
@@ -408,18 +408,18 @@ export default function AccountPage() {
           </div>
 
           {/* Security Settings */}
-          <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
-            <div className="border-b border-gray-200 px-4 py-3">
-              <h2 className="text-sm font-semibold text-gray-900">{t('security')}</h2>
-              <p className="text-xs text-gray-500">{t('securitySubtitle')}</p>
+          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <div className="border-b border-slate-200 px-4 py-3">
+              <h2 className="text-sm font-semibold text-slate-900">{t('security')}</h2>
+              <p className="text-xs text-slate-500">{t('securitySubtitle')}</p>
             </div>
 
             <div className="p-4">
               {!showPasswordForm ? (
-                <div className="flex flex-col gap-3 rounded-md border border-gray-200 bg-gray-50/80 px-3 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 rounded-md border border-slate-200 bg-slate-50/80 px-3 py-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <h3 className="text-sm font-medium text-gray-900">{t('password')}</h3>
-                    <p className="text-xs text-gray-500">
+                    <h3 className="text-sm font-medium text-slate-900">{t('password')}</h3>
+                    <p className="text-xs text-slate-500">
                       {t('lastChanged')}{' '}
                       {profile.last_login
                         ? new Date(profile.last_login).toLocaleDateString()
@@ -428,7 +428,7 @@ export default function AccountPage() {
                   </div>
                   <button
                     onClick={() => setShowPasswordForm(true)}
-                    className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700"
+                    className="inline-flex items-center gap-2 rounded-md bg-indigo-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-800"
                   >
                     <Key className="h-4 w-4" />
                     {t('changePassword')}
@@ -456,7 +456,7 @@ export default function AccountPage() {
                             current: !showPasswords.current,
                           })
                         }
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700"
                       >
                         {showPasswords.current ? (
                           <EyeOff className="h-4 w-4" />
@@ -484,7 +484,7 @@ export default function AccountPage() {
                         onClick={() =>
                           setShowPasswords({ ...showPasswords, new: !showPasswords.new })
                         }
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700"
                       >
                         {showPasswords.new ? (
                           <EyeOff className="h-4 w-4" />
@@ -515,7 +515,7 @@ export default function AccountPage() {
                             confirm: !showPasswords.confirm,
                           })
                         }
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700"
                       >
                         {showPasswords.confirm ? (
                           <EyeOff className="h-4 w-4" />
@@ -526,7 +526,7 @@ export default function AccountPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 border-t border-gray-200 pt-4">
+                  <div className="flex items-center gap-2 border-t border-slate-200 pt-4">
                     <button
                       onClick={handleChangePassword}
                       disabled={
@@ -534,7 +534,7 @@ export default function AccountPage() {
                         !passwordData.newPassword ||
                         !passwordData.confirmPassword
                       }
-                      className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+                      className="inline-flex items-center gap-2 rounded-md bg-indigo-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-800 disabled:opacity-50"
                     >
                       {changingPassword ? (
                         <>
@@ -557,7 +557,7 @@ export default function AccountPage() {
                           confirmPassword: '',
                         })
                       }}
-                      className="inline-flex items-center gap-2 rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                      className="inline-flex items-center gap-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
                     >
                       <X className="h-4 w-4" />
                       {c('cancel')}
@@ -569,16 +569,16 @@ export default function AccountPage() {
           </div>
 
           {/* Organization Settings (VAT) */}
-          <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
-            <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
+          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
               <div>
-                <h2 className="text-sm font-semibold text-gray-900">{t('organizationSettings')}</h2>
-                <p className="text-xs text-gray-500">{t('vatSubtitle')}</p>
+                <h2 className="text-sm font-semibold text-slate-900">{t('organizationSettings')}</h2>
+                <p className="text-xs text-slate-500">{t('vatSubtitle')}</p>
               </div>
               {!isEditingVAT && (
                 <button
                   onClick={() => setIsEditingVAT(true)}
-                  className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium text-blue-600 hover:bg-blue-50"
+                  className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium text-indigo-700 hover:bg-indigo-50"
                 >
                   <Edit className="h-4 w-4" />
                   {c('edit')}
@@ -587,8 +587,8 @@ export default function AccountPage() {
             </div>
 
             <div className="space-y-4 p-4">
-              <div className="rounded-md border border-blue-100 bg-blue-50 px-3 py-2.5">
-                <p className="text-sm text-blue-900">
+              <div className="rounded-md border border-indigo-100 bg-indigo-50 px-3 py-2.5">
+                <p className="text-sm text-indigo-900">
                   <strong>{t('vatTipLabel')}</strong> {t('vatTip')}
                 </p>
               </div>
@@ -609,7 +609,7 @@ export default function AccountPage() {
                       placeholder={t('vatPercentagePlaceholder')}
                       className={fieldClass}
                     />
-                    <p className="mt-1 text-xs text-gray-500">{t('vatLeaveEmpty')}</p>
+                    <p className="mt-1 text-xs text-slate-500">{t('vatLeaveEmpty')}</p>
                   </>
                 ) : (
                   <p className={readonlyClass}>
@@ -631,7 +631,7 @@ export default function AccountPage() {
                       placeholder={t('vatPlaceholder')}
                       className={fieldClass}
                     />
-                    <p className="mt-1 text-xs text-gray-500">{t('vatFriendlyName')}</p>
+                    <p className="mt-1 text-xs text-slate-500">{t('vatFriendlyName')}</p>
                   </>
                 ) : (
                   <p className={readonlyClass}>{profile.vat_label || t('notSet')}</p>
@@ -639,11 +639,11 @@ export default function AccountPage() {
               </div>
 
               {isEditingVAT && (
-                <div className="flex items-center gap-2 border-t border-gray-200 pt-4">
+                <div className="flex items-center gap-2 border-t border-slate-200 pt-4">
                   <button
                     onClick={handleSaveVAT}
                     disabled={savingVAT}
-                    className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-md bg-indigo-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-800 disabled:opacity-50"
                   >
                     {savingVAT ? (
                       <>
@@ -666,7 +666,7 @@ export default function AccountPage() {
                         vat_label: profile.vat_label || '',
                       })
                     }}
-                    className="inline-flex items-center gap-2 rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                    className="inline-flex items-center gap-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
                   >
                     <X className="h-4 w-4" />
                     {c('cancel')}
@@ -677,16 +677,16 @@ export default function AccountPage() {
           </div>
 
           {/* Bank Account Settings — conference registration fees only */}
-          <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
-            <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
+          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
               <div>
-                <h2 className="text-sm font-semibold text-gray-900">{t('bankSettingsTitle')}</h2>
-                <p className="text-xs text-gray-500">{t('bankSettingsSubtitle')}</p>
+                <h2 className="text-sm font-semibold text-slate-900">{t('bankSettingsTitle')}</h2>
+                <p className="text-xs text-slate-500">{t('bankSettingsSubtitle')}</p>
               </div>
               {!isEditingBank && (
                 <button
                   onClick={() => setIsEditingBank(true)}
-                  className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium text-blue-600 hover:bg-blue-50"
+                  className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium text-indigo-700 hover:bg-indigo-50"
                 >
                   <Edit className="h-4 w-4" />
                   {c('edit')}
@@ -815,11 +815,11 @@ export default function AccountPage() {
               </div>
 
               {isEditingBank && (
-                <div className="flex items-center gap-2 border-t border-gray-200 pt-4">
+                <div className="flex items-center gap-2 border-t border-slate-200 pt-4">
                   <button
                     onClick={handleSaveBank}
                     disabled={savingBank}
-                    className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-md bg-indigo-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-800 disabled:opacity-50"
                   >
                     {savingBank ? (
                       <>
@@ -845,7 +845,7 @@ export default function AccountPage() {
                         bank_account_currency: profile.bank_account_currency || 'EUR',
                       })
                     }}
-                    className="inline-flex items-center gap-2 rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                    className="inline-flex items-center gap-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
                   >
                     <X className="h-4 w-4" />
                     {c('cancel')}
@@ -857,26 +857,26 @@ export default function AccountPage() {
         </div>
 
         <div className="space-y-6">
-          <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
-            <div className="border-b border-gray-200 px-4 py-3">
-              <h2 className="text-sm font-semibold text-gray-900">{t('myConferences')}</h2>
-              <p className="text-xs text-gray-500">
+          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <div className="border-b border-slate-200 px-4 py-3">
+              <h2 className="text-sm font-semibold text-slate-900">{t('myConferences')}</h2>
+              <p className="text-xs text-slate-500">
                 {t('conferencesCount', { count: conferences.length })}
               </p>
             </div>
             <div className="p-4">
               {conferences.length === 0 ? (
-                <p className="py-2 text-sm text-gray-500">{t('noConferencesAssigned')}</p>
+                <p className="py-2 text-sm text-slate-500">{t('noConferencesAssigned')}</p>
               ) : (
-                <div className="divide-y divide-gray-100">
+                <div className="divide-y divide-slate-100">
                   {conferences.slice(0, 5).map((conference) => (
                     <Link
                       key={conference.id}
                       href={`/admin/conferences/${conference.id}/settings`}
-                      className="block py-2.5 transition-colors hover:bg-gray-50/80"
+                      className="block py-2.5 transition-colors hover:bg-slate-50/80"
                     >
-                      <p className="text-sm font-medium text-gray-900">{conference.name}</p>
-                      <p className="mt-0.5 text-xs text-gray-500">
+                      <p className="text-sm font-medium text-slate-900">{conference.name}</p>
+                      <p className="mt-0.5 text-xs text-slate-500">
                         {conference.start_date
                           ? new Date(conference.start_date).toLocaleDateString()
                           : t('noDateSet')}
@@ -886,7 +886,7 @@ export default function AccountPage() {
                   {conferences.length > 5 && (
                     <Link
                       href="/admin/conferences"
-                      className="block py-2 text-sm font-medium text-blue-600 hover:text-blue-700"
+                      className="block py-2 text-sm font-medium text-indigo-700 hover:text-indigo-700"
                     >
                       {t('viewAllConferences', { count: conferences.length })}
                     </Link>
@@ -896,18 +896,18 @@ export default function AccountPage() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
-            <div className="border-b border-gray-200 px-4 py-3">
-              <h2 className="text-sm font-semibold text-gray-900">{t('accountInfo')}</h2>
+          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <div className="border-b border-slate-200 px-4 py-3">
+              <h2 className="text-sm font-semibold text-slate-900">{t('accountInfo')}</h2>
             </div>
             <div className="space-y-3 p-4 text-sm">
               <div>
                 <label className={labelClass}>{t('roleLabel')}</label>
-                <p className="font-medium text-gray-900">{roleLabel}</p>
+                <p className="font-medium text-slate-900">{roleLabel}</p>
               </div>
               <div>
                 <label className={labelClass}>{t('memberSince')}</label>
-                <p className="text-gray-900">
+                <p className="text-slate-900">
                   {profile.created_at
                     ? new Date(profile.created_at).toLocaleDateString()
                     : t('unknown')}
@@ -916,7 +916,7 @@ export default function AccountPage() {
               {profile.last_login && (
                 <div>
                   <label className={labelClass}>{t('lastLogin')}</label>
-                  <p className="text-gray-900">
+                  <p className="text-slate-900">
                     {new Date(profile.last_login).toLocaleString()}
                   </p>
                 </div>

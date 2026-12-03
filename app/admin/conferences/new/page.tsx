@@ -86,8 +86,8 @@ export default function NewConferencePage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600">{t('loading')}</p>
+          <div className="w-16 h-16 border-4 border-indigo-700 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-slate-600">{t('loading')}</p>
         </div>
       </div>
     )
@@ -428,7 +428,7 @@ export default function NewConferencePage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative py-8 md:py-12 bg-gradient-to-br from-blue-800 via-blue-900 to-blue-950 text-white overflow-hidden">
+      <section className="relative py-8 md:py-12 bg-[#080d1c] text-white overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute inset-0 opacity-10">
             <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -441,15 +441,15 @@ export default function NewConferencePage() {
             </svg>
           </div>
           
-          <div className="absolute top-1/4 left-[5%] w-64 h-64 bg-blue-500/10 rounded-full filter blur-3xl"></div>
-          <div className="absolute bottom-1/4 right-[5%] w-80 h-80 bg-blue-600/10 rounded-full filter blur-3xl"></div>
+          <div className="absolute top-1/4 left-[5%] w-64 h-64 bg-indigo-500/10 rounded-full filter blur-3xl"></div>
+          <div className="absolute bottom-1/4 right-[5%] w-80 h-80 bg-indigo-700/10 rounded-full filter blur-3xl"></div>
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
           <div className="mb-6">
             <Link
               href="/admin/conferences"
-              className="inline-flex items-center gap-2 text-blue-200 hover:text-white mb-6 transition-colors"
+              className="inline-flex items-center gap-2 text-sky-300 hover:text-white mb-6 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               {t('backToConferences')}
@@ -460,7 +460,7 @@ export default function NewConferencePage() {
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-4 leading-tight text-white">
               {t('createNewConferenceTitle')}
             </h1>
-            <p className="text-lg md:text-xl mb-6 text-blue-100 leading-relaxed">
+            <p className="text-lg md:text-xl mb-6 text-slate-300 leading-relaxed">
               {t('setUpNewConferenceDesc')}
             </p>
           </div>
@@ -470,28 +470,28 @@ export default function NewConferencePage() {
       {/* Form Section */}
       <section className="relative py-16 bg-gradient-to-b from-white via-gray-50/50 to-white overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full filter blur-3xl"></div>
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/5 rounded-full filter blur-3xl"></div>
+          <div className="absolute top-0 left-0 w-96 h-96 bg-indigo-500/5 rounded-full filter blur-3xl"></div>
+          <div className="absolute bottom-0 right-0 w-96 h-96 bg-indigo-500/5 rounded-full filter blur-3xl"></div>
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <form onSubmit={handleSubmit} className="space-y-8 max-w-5xl mx-auto">
             {/* Basic Information Card */}
-            <div className="group relative bg-white rounded-3xl p-8 md:p-10 border-2 border-gray-100 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-50/0 via-blue-50/0 to-transparent group-hover:from-blue-50/50 group-hover:via-blue-50/30 transition-all duration-500"></div>
+            <div className="group relative bg-white rounded-3xl p-8 md:p-10 border-2 border-slate-100 shadow-none hover:shadow-2xl transition-all duration-300 overflow-hidden">
+              <div className="absolute inset-0 bg-transparent transition-all duration-500"></div>
               
               <div className="relative z-10">
                 <div className="mb-6">
-                  <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mb-6 shadow-xl group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                  <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-indigo-600 to-indigo-700 flex items-center justify-center mb-6 shadow-none group-hover:scale-110 transition-all duration-300">
                     <Globe className="w-8 h-8 text-white" />
                   </div>
-                  <h2 className="text-3xl font-black text-gray-900 mb-2">{t('basicInformation')}</h2>
-                  <p className="text-gray-600">{t('enterBasicDetails')}</p>
+                  <h2 className="text-3xl font-black text-slate-900 mb-2">{t('basicInformation')}</h2>
+                  <p className="text-slate-600">{t('enterBasicDetails')}</p>
                 </div>
 
                 <div className="space-y-4">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label htmlFor="name" className="block text-sm font-semibold text-slate-700 mb-2">
                       {formData.event_type === 'conference'
                         ? t('conferenceNameStar')
                         : formData.event_type === 'workshop'
@@ -511,7 +511,7 @@ export default function NewConferencePage() {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
                       placeholder={
                         formData.event_type === 'conference'
                           ? t('placeholderConferenceName')
@@ -530,9 +530,9 @@ export default function NewConferencePage() {
 
                   {/* Conference Code */}
                   <div>
-                    <label htmlFor="conference_code" className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label htmlFor="conference_code" className="block text-sm font-semibold text-slate-700 mb-2">
                       {t('conferenceCodeStar')}
-                      <span className="text-xs text-gray-500 font-normal ml-2">
+                      <span className="text-xs text-slate-500 font-normal ml-2">
                         {t('usedInRegistrationNumbers')}
                       </span>
                     </label>
@@ -547,12 +547,12 @@ export default function NewConferencePage() {
                       }}
                       required
                       maxLength={20}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all uppercase"
+                      className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all uppercase"
                       placeholder={t('placeholderConferenceCode')}
                     />
-                    <p className="mt-2 text-xs text-gray-500">
+                    <p className="mt-2 text-xs text-slate-500">
                       {t('registrationNumbersFormat')}{' '}
-                      <strong className="text-blue-600 ml-1 font-mono">
+                      <strong className="text-indigo-700 ml-1 font-mono">
                         {formData.conference_code || 'CODE'}-001, {formData.conference_code || 'CODE'}-002
                       </strong>
                       , etc.
@@ -560,7 +560,7 @@ export default function NewConferencePage() {
                   </div>
 
                   <div>
-                    <label htmlFor="event_type" className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label htmlFor="event_type" className="block text-sm font-semibold text-slate-700 mb-2">
                       {t('eventTypeStar')}
                     </label>
                     <select
@@ -569,7 +569,7 @@ export default function NewConferencePage() {
                       value={formData.event_type}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white"
+                      className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all bg-white"
                     >
                       <option value="conference">Conference</option>
                       <option value="workshop">Workshop</option>
@@ -578,13 +578,13 @@ export default function NewConferencePage() {
                       <option value="training">Training Course</option>
                       <option value="other">Other</option>
                     </select>
-                    <p className="mt-1 text-xs text-gray-500">
+                    <p className="mt-1 text-xs text-slate-500">
                       {t('selectEventType')}
                     </p>
                   </div>
 
                   <div>
-                    <label htmlFor="description" className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label htmlFor="description" className="block text-sm font-semibold text-slate-700 mb-2">
                       {t('descriptionLabel')}
                     </label>
                     <textarea
@@ -593,14 +593,14 @@ export default function NewConferencePage() {
                       value={formData.description}
                       onChange={handleChange}
                       rows={3}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
+                      className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all resize-none"
                       placeholder={t('placeholderDescription')}
                     />
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="website_url" className="block text-sm font-semibold text-gray-700 mb-2">
+                      <label htmlFor="website_url" className="block text-sm font-semibold text-slate-700 mb-2">
                         {t('websiteUrlLabel')}
                       </label>
                       <input
@@ -609,13 +609,13 @@ export default function NewConferencePage() {
                         name="website_url"
                         value={formData.website_url}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                        className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
                         placeholder={t('placeholderWebsiteUrl')}
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="primary_color" className="block text-sm font-semibold text-gray-700 mb-2">
+                      <label htmlFor="primary_color" className="block text-sm font-semibold text-slate-700 mb-2">
                         {t('brandColorLabel')}
                       </label>
                       <div className="flex items-center gap-3">
@@ -625,20 +625,20 @@ export default function NewConferencePage() {
                           name="primary_color"
                           value={formData.primary_color}
                           onChange={handleChange}
-                          className="w-16 h-12 border-2 border-gray-200 rounded-xl cursor-pointer"
+                          className="w-16 h-12 border-2 border-slate-200 rounded-xl cursor-pointer"
                         />
                         <input
                           type="text"
                           value={formData.primary_color}
                           onChange={(e) => setFormData(prev => ({ ...prev, primary_color: e.target.value }))}
-                          className="flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                          className="flex-1 px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
                         />
                       </div>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label className="block text-sm font-semibold text-slate-700 mb-2">
                       {t('logoUrlLabel')}
                     </label>
                     <input
@@ -646,9 +646,9 @@ export default function NewConferencePage() {
                       placeholder={t('enterLogoUrl')}
                       value={formData.logo_url || ''}
                       onChange={(e) => setFormData(prev => ({ ...prev, logo_url: e.target.value }))}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
                     />
-                    <p className="mt-1 text-xs text-gray-500">
+                    <p className="mt-1 text-xs text-slate-500">
                       {t('logoUrlHint')}
                     </p>
                   </div>
@@ -657,21 +657,21 @@ export default function NewConferencePage() {
             </div>
 
             {/* Event Details Card */}
-            <div className="group relative bg-white rounded-3xl p-8 md:p-10 border-2 border-gray-100 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-50/0 via-purple-50/0 to-transparent group-hover:from-purple-50/50 group-hover:via-purple-50/30 transition-all duration-500"></div>
+            <div className="group relative bg-white rounded-3xl p-8 md:p-10 border-2 border-slate-100 shadow-none hover:shadow-2xl transition-all duration-300 overflow-hidden">
+              <div className="absolute inset-0 bg-transparent transition-all duration-500"></div>
               
               <div className="relative z-10">
                 <div className="mb-6">
-                  <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mb-6 shadow-xl group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                  <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-sky-400 to-indigo-400 text-[#080d1c] flex items-center justify-center mb-6 shadow-none group-hover:scale-110 transition-all duration-300">
                     <Calendar className="w-8 h-8 text-white" />
                   </div>
-                  <h2 className="text-3xl font-black text-gray-900 mb-2">{t('eventDetails')}</h2>
-                  <p className="text-gray-600">{t('eventDetailsDesc')}</p>
+                  <h2 className="text-3xl font-black text-slate-900 mb-2">{t('eventDetails')}</h2>
+                  <p className="text-slate-600">{t('eventDetailsDesc')}</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="start_date" className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label htmlFor="start_date" className="block text-sm font-semibold text-slate-700 mb-2">
                       {t('startDate')}
                     </label>
                     <input
@@ -680,12 +680,12 @@ export default function NewConferencePage() {
                       name="start_date"
                       value={formData.start_date}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="end_date" className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label htmlFor="end_date" className="block text-sm font-semibold text-slate-700 mb-2">
                       {t('endDate')}
                     </label>
                     <input
@@ -694,12 +694,12 @@ export default function NewConferencePage() {
                       name="end_date"
                       value={formData.end_date}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="location" className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label htmlFor="location" className="block text-sm font-semibold text-slate-700 mb-2">
                       {t('locationCityCountry')}
                     </label>
                     <input
@@ -708,13 +708,13 @@ export default function NewConferencePage() {
                       name="location"
                       value={formData.location}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
                       placeholder={t('placeholderLocation')}
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="venue" className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label htmlFor="venue" className="block text-sm font-semibold text-slate-700 mb-2">
                       {t('venueLabel')}
                     </label>
                     <input
@@ -723,7 +723,7 @@ export default function NewConferencePage() {
                       name="venue"
                       value={formData.venue}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
                       placeholder={t('placeholderVenue')}
                     />
                   </div>
@@ -732,31 +732,31 @@ export default function NewConferencePage() {
             </div>
 
             {/* Registration Information Text */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
               <div className="mb-4">
-                <h2 className="text-xl font-bold text-gray-900 mb-2">Registration Information</h2>
-                <p className="text-sm text-gray-600">
+                <h2 className="text-xl font-bold text-slate-900 mb-2">Registration Information</h2>
+                <p className="text-sm text-slate-600">
                   Add introductory text or instructions that will appear at the top of the registration form.
                 </p>
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   Information Text
                 </label>
                 <textarea
                   value={registrationInfoText}
                   onChange={(e) => setRegistrationInfoText(e.target.value)}
                   rows={6}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                  className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none"
                   placeholder="Enter information text that will be displayed to users when they register..."
                 />
               </div>
             </div>
 
             {/* Conference Settings */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">Conference Settings</h2>
+            <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
+              <h2 className="text-xl font-bold text-slate-900 mb-4">Conference Settings</h2>
 
               <div className="space-y-4">
                 <label className="flex items-start gap-3 cursor-pointer">
@@ -765,24 +765,24 @@ export default function NewConferencePage() {
                     name="registration_enabled"
                     checked={formData.registration_enabled}
                     onChange={handleChange}
-                    className="mt-1 w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
+                    className="mt-1 w-5 h-5 text-indigo-700 rounded focus:ring-2 focus:ring-indigo-500"
                   />
                   <div>
-                    <p className="font-semibold text-gray-900">Enable Registration</p>
-                    <p className="text-sm text-gray-600">Allow participants to register for the conference</p>
+                    <p className="font-semibold text-slate-900">Enable Registration</p>
+                    <p className="text-sm text-slate-600">Allow participants to register for the conference</p>
                   </div>
                 </label>
 
-                <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
                   <div className="flex items-start gap-3">
                     <div className="mt-1">
-                      <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 text-indigo-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
                     </div>
                     <div className="flex-1">
-                      <p className="font-semibold text-gray-900 mb-1">Abstract Submission</p>
-                      <p className="text-sm text-gray-600 mb-3">
+                      <p className="font-semibold text-slate-900 mb-1">Abstract Submission</p>
+                      <p className="text-sm text-slate-600 mb-3">
                         Abstract submission is handled by a separate application. When enabled, a link to the abstract submission platform will be displayed on the conference page.
                       </p>
                       <label className="flex items-center gap-2 cursor-pointer">
@@ -791,13 +791,13 @@ export default function NewConferencePage() {
                           name="abstract_submission_enabled"
                           checked={formData.abstract_submission_enabled}
                           onChange={handleChange}
-                          className="w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
+                          className="w-5 h-5 text-indigo-700 rounded focus:ring-2 focus:ring-indigo-500"
                         />
-                        <span className="text-sm font-medium text-gray-700">Show abstract submission link on conference page</span>
+                        <span className="text-sm font-medium text-slate-700">Show abstract submission link on conference page</span>
                       </label>
                       {formData.abstract_submission_enabled && (
                         <div className="mt-4">
-                          <label className="block text-sm font-medium text-gray-700 mb-2">
+                          <label className="block text-sm font-medium text-slate-700 mb-2">
                             Abstract submission method
                           </label>
                           <div className="space-y-2">
@@ -810,11 +810,11 @@ export default function NewConferencePage() {
                                 onChange={() =>
                                   setFormData((prev) => ({ ...prev, abstract_submission_method: 'online_form' as const }))
                                 }
-                                className="mt-0.5 border-gray-300 text-blue-600 focus:ring-blue-500 size-4"
+                                className="mt-0.5 border-slate-300 text-indigo-700 focus:ring-indigo-500 size-4"
                               />
                               <div>
-                                <span className="text-sm font-medium text-gray-700">Online form</span>
-                                <p className="text-xs text-gray-500 mt-0.5">
+                                <span className="text-sm font-medium text-slate-700">Online form</span>
+                                <p className="text-xs text-slate-500 mt-0.5">
                                   Authors enter the abstract directly in MeetFlow.
                                 </p>
                               </div>
@@ -828,11 +828,11 @@ export default function NewConferencePage() {
                                 onChange={() =>
                                   setFormData((prev) => ({ ...prev, abstract_submission_method: 'document_upload' as const }))
                                 }
-                                className="mt-0.5 border-gray-300 text-blue-600 focus:ring-blue-500 size-4"
+                                className="mt-0.5 border-slate-300 text-indigo-700 focus:ring-indigo-500 size-4"
                               />
                               <div>
-                                <span className="text-sm font-medium text-gray-700">Document upload</span>
-                                <p className="text-xs text-gray-500 mt-0.5">
+                                <span className="text-sm font-medium text-slate-700">Document upload</span>
+                                <p className="text-xs text-slate-500 mt-0.5">
                                   Authors upload the abstract as a document.
                                 </p>
                               </div>
@@ -850,16 +850,16 @@ export default function NewConferencePage() {
                     name="payment_required"
                     checked={formData.payment_required}
                     onChange={handleChange}
-                    className="mt-1 w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
+                    className="mt-1 w-5 h-5 text-indigo-700 rounded focus:ring-2 focus:ring-indigo-500"
                   />
                   <div>
-                    <p className="font-semibold text-gray-900">Require Payment</p>
-                    <p className="text-sm text-gray-600">Participants must pay registration fee</p>
+                    <p className="font-semibold text-slate-900">Require Payment</p>
+                    <p className="text-sm text-slate-600">Participants must pay registration fee</p>
                   </div>
                 </label>
 
                 <div>
-                  <label htmlFor="max_registrations" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="max_registrations" className="block text-sm font-semibold text-slate-700 mb-2">
                     Maximum Registrations (optional)
                   </label>
                   <input
@@ -869,7 +869,7 @@ export default function NewConferencePage() {
                     value={formData.max_registrations}
                     onChange={handleChange}
                     min="0"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     placeholder="Leave empty for unlimited"
                   />
                 </div>
@@ -877,20 +877,20 @@ export default function NewConferencePage() {
             </div>
 
             {/* Payment Options */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
               <div className="mb-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-2">Payment Options</h2>
-                <p className="text-sm text-gray-600">
+                <h2 className="text-xl font-bold text-slate-900 mb-2">Payment Options</h2>
+                <p className="text-sm text-slate-600">
                   Configure which payment methods are available for this conference
                 </p>
               </div>
 
               <div className="space-y-6">
                 {/* Enable Payment System Toggle */}
-                <div className="flex items-start justify-between p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg border border-blue-200">
+                <div className="flex items-start justify-between p-4 bg-indigo-50 rounded-lg border border-indigo-200">
                   <div className="flex-1">
-                    <h3 className="font-semibold text-gray-900 mb-1">Payment System</h3>
-                    <p className="text-sm text-gray-600">
+                    <h3 className="font-semibold text-slate-900 mb-1">Payment System</h3>
+                    <p className="text-sm text-slate-600">
                       Enable payment processing for this conference
                     </p>
                   </div>
@@ -903,7 +903,7 @@ export default function NewConferencePage() {
                       })
                     }}
                     className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                      paymentSettings.enabled ? 'bg-blue-600' : 'bg-gray-300'
+                      paymentSettings.enabled ? 'bg-indigo-700' : 'bg-slate-300'
                     }`}
                   >
                     <span
@@ -916,26 +916,26 @@ export default function NewConferencePage() {
 
                 {paymentSettings.enabled && (
                   <>
-                    <div className="space-y-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
-                      <h3 className="font-semibold text-gray-900 mb-1">Conference payment</h3>
-                      <p className="text-sm text-gray-600 mb-3">
+                    <div className="space-y-4 p-4 bg-slate-50 rounded-lg border border-slate-200">
+                      <h3 className="font-semibold text-slate-900 mb-1">Conference payment</h3>
+                      <p className="text-sm text-slate-600 mb-3">
                         Participants pay by bank transfer. A proforma invoice is generated after registration.
                       </p>
-                      <div className="p-3 bg-white rounded-lg border border-gray-200">
-                        <p className="font-semibold text-gray-900">🏦 Bank transfer</p>
+                      <div className="p-3 bg-white rounded-lg border border-slate-200">
+                        <p className="font-semibold text-slate-900">🏦 Bank transfer</p>
                         {!profile?.bank_account_number && (
                           <p className="text-xs text-amber-600 mt-2 font-medium">
                             ⚠️ Bank account not configured. Go to Account Settings to add bank details.
                           </p>
                         )}
                       </div>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-slate-500">
                         Card payments are available for MeetFlow platform billing only, not for conference registration.
                       </p>
                     </div>
 
                     {/* Payment Requirements */}
-                    <div className="space-y-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="space-y-4 p-4 bg-indigo-50 rounded-lg border border-indigo-200">
                       <label className="flex items-start gap-3 cursor-pointer">
                         <input
                           type="checkbox"
@@ -946,11 +946,11 @@ export default function NewConferencePage() {
                               required_at_registration: e.target.checked,
                             })
                           }}
-                          className="mt-1 w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
+                          className="mt-1 w-5 h-5 text-indigo-700 rounded focus:ring-2 focus:ring-indigo-500"
                         />
                         <div>
-                          <p className="font-semibold text-gray-900">Require Payment Preference at Registration</p>
-                          <p className="text-sm text-gray-600 mt-1">
+                          <p className="font-semibold text-slate-900">Require Payment Preference at Registration</p>
+                          <p className="text-sm text-slate-600 mt-1">
                             If enabled, participants must select a payment method during registration
                           </p>
                         </div>
@@ -960,7 +960,7 @@ export default function NewConferencePage() {
                     {/* Deadlines */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        <label className="block text-sm font-semibold text-slate-700 mb-2">
                           Bank Transfer Deadline (days)
                         </label>
                         <input
@@ -974,15 +974,15 @@ export default function NewConferencePage() {
                               bank_transfer_deadline_days: parseInt(e.target.value) || 7,
                             })
                           }}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                         />
-                        <p className="text-xs text-gray-500 mt-1">
+                        <p className="text-xs text-slate-500 mt-1">
                           Days after registration to complete bank transfer
                         </p>
                       </div>
 
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        <label className="block text-sm font-semibold text-slate-700 mb-2">
                           General Payment Deadline (days)
                         </label>
                         <input
@@ -996,25 +996,25 @@ export default function NewConferencePage() {
                               payment_deadline_days: parseInt(e.target.value) || 30,
                             })
                           }}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                         />
-                        <p className="text-xs text-gray-500 mt-1">
+                        <p className="text-xs text-slate-500 mt-1">
                           Days after registration to complete payment
                         </p>
                       </div>
                     </div>
 
                     {/* Info Box */}
-                    <div className="p-4 bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg border border-purple-200">
+                    <div className="p-4 bg-indigo-50 rounded-lg border border-indigo-200">
                       <div className="flex gap-3">
-                        <div className="text-purple-600 mt-0.5">
+                        <div className="text-indigo-700 mt-0.5">
                           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                           </svg>
                         </div>
                         <div>
-                          <p className="text-sm font-semibold text-gray-900 mb-1">Payment Reminders</p>
-                          <p className="text-sm text-gray-600">
+                          <p className="text-sm font-semibold text-slate-900 mb-1">Payment Reminders</p>
+                          <p className="text-sm text-slate-600">
                             Automatic payment reminders will be sent 3 days after registration for pending payments.
                           </p>
                         </div>
@@ -1026,11 +1026,11 @@ export default function NewConferencePage() {
             </div>
 
             {/* Multiple Participants Settings */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-xl font-bold text-gray-900 mb-2">Multiple Participants</h2>
-                  <p className="text-sm text-gray-600">
+                  <h2 className="text-xl font-bold text-slate-900 mb-2">Multiple Participants</h2>
+                  <p className="text-sm text-slate-600">
                     Enable this feature to allow registrations with multiple participants.
                   </p>
                 </div>
@@ -1044,7 +1044,7 @@ export default function NewConferencePage() {
                     setShowParticipantSettings(!showParticipantSettings)
                   }}
                   className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                    participantSettings.enabled ? 'bg-blue-600' : 'bg-gray-200'
+                    participantSettings.enabled ? 'bg-indigo-700' : 'bg-slate-200'
                   }`}
                 >
                   <span
@@ -1056,9 +1056,9 @@ export default function NewConferencePage() {
               </div>
 
               {showParticipantSettings && (
-                <div className="space-y-4 mt-4 pt-4 border-t border-gray-200">
+                <div className="space-y-4 mt-4 pt-4 border-t border-slate-200">
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label className="block text-sm font-semibold text-slate-700 mb-2">
                       Participant Label
                     </label>
                     <input
@@ -1071,13 +1071,13 @@ export default function NewConferencePage() {
                         })
                       }}
                       placeholder="e.g., Participant, Attendee, Delegate"
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      <label className="block text-sm font-semibold text-slate-700 mb-2">
                         Minimum Participants
                       </label>
                       <input
@@ -1091,11 +1091,11 @@ export default function NewConferencePage() {
                             minParticipants: parseInt(e.target.value) || 1,
                           })
                         }}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      <label className="block text-sm font-semibold text-slate-700 mb-2">
                         Maximum Participants
                       </label>
                       <input
@@ -1108,7 +1108,7 @@ export default function NewConferencePage() {
                             maxParticipants: parseInt(e.target.value) || 5,
                           })
                         }}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       />
                     </div>
                   </div>
@@ -1124,11 +1124,11 @@ export default function NewConferencePage() {
                           requireUniqueEmails: e.target.checked,
                         })
                       }}
-                      className="mt-1 w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                      className="mt-1 w-4 h-4 text-indigo-700 border-slate-300 rounded focus:ring-indigo-500"
                     />
-                    <label htmlFor="requireUniqueEmails" className="text-sm text-gray-700">
+                    <label htmlFor="requireUniqueEmails" className="text-sm text-slate-700">
                       <span className="font-semibold">Require unique email addresses</span>
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-slate-500 mt-1">
                         Each participant must have a unique email address
                       </p>
                     </label>
@@ -1138,22 +1138,22 @@ export default function NewConferencePage() {
             </div>
 
             {/* Custom Registration Fields – all labels use t() for i18n */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
               <div className="mb-4">
-                <h2 className="text-xl font-bold text-gray-900 mb-2">{t('customRegistrationFields')}</h2>
-                <p className="text-sm text-gray-600">
+                <h2 className="text-xl font-bold text-slate-900 mb-2">{t('customRegistrationFields')}</h2>
+                <p className="text-sm text-slate-600">
                   {t('customRegistrationFieldsDesc')}
                 </p>
               </div>
 
               <div className="flex items-center justify-between mb-4">
-                <div className="text-sm text-gray-600">
+                <div className="text-sm text-slate-600">
                   {t('fieldsConfigured', { count: formData.custom_registration_fields.length })}
                 </div>
                 <button
                   type="button"
                   onClick={addCustomRegistrationField}
-                  className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+                  className="flex items-center gap-2 px-4 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors font-medium"
                 >
                   <Plus className="w-4 h-4" />
                   {t('addField')}
@@ -1161,8 +1161,8 @@ export default function NewConferencePage() {
               </div>
 
               {formData.custom_registration_fields.length === 0 ? (
-                <div className="text-center py-8 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
-                  <p className="text-gray-500 text-sm">{t('noCustomRegistrationFields')}</p>
+                <div className="text-center py-8 bg-slate-50 rounded-lg border-2 border-dashed border-slate-300">
+                  <p className="text-slate-500 text-sm">{t('noCustomRegistrationFields')}</p>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -1192,14 +1192,14 @@ export default function NewConferencePage() {
             </div>
 
             {/* Registration Fee */}
-            <div className="bg-white rounded-lg shadow-sm border-2 border-blue-100 p-6">
+            <div className="bg-white rounded-lg shadow-none border-2 border-indigo-100 p-6">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center shadow-lg">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-700 to-indigo-800 flex items-center justify-center shadow-none">
                   <DollarSign className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-gray-900 mb-1">Registration Fee</h2>
-                  <p className="text-sm text-gray-600">
+                  <h2 className="text-xl font-bold text-slate-900 mb-1">Registration Fee</h2>
+                  <p className="text-sm text-slate-600">
                     Set registration fees for different pricing tiers.
                   </p>
                 </div>
@@ -1207,7 +1207,7 @@ export default function NewConferencePage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="currency" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="currency" className="block text-sm font-semibold text-slate-700 mb-2">
                     Currency
                   </label>
                   <select
@@ -1215,7 +1215,7 @@ export default function NewConferencePage() {
                     name="currency"
                     value={formData.currency}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   >
                     <option value="EUR">EUR (€) - Euro</option>
                     <option value="USD">USD ($) - US Dollar</option>
@@ -1227,12 +1227,12 @@ export default function NewConferencePage() {
 
                 {/* VAT Settings - same as Conference Settings */}
                 <div className="md:col-span-2">
-                  <label className="block text-sm font-semibold text-gray-700 mb-3">
+                  <label className="block text-sm font-semibold text-slate-700 mb-3">
                     PDV / VAT Settings
                   </label>
                   
                   <div className="space-y-3">
-                    <label className="flex items-start gap-3 p-4 border-2 rounded-lg cursor-pointer transition-all hover:border-blue-300 hover:bg-blue-50/50" style={{
+                    <label className="flex items-start gap-3 p-4 border-2 rounded-lg cursor-pointer transition-all hover:border-indigo-300 hover:bg-indigo-50/50" style={{
                       borderColor: useDefaultVAT ? '#3B82F6' : '#E5E7EB',
                       backgroundColor: useDefaultVAT ? '#EFF6FF' : 'white'
                     }}>
@@ -1240,18 +1240,18 @@ export default function NewConferencePage() {
                         type="radio"
                         checked={useDefaultVAT}
                         onChange={() => setUseDefaultVAT(true)}
-                        className="mt-1 w-4 h-4 text-blue-600"
+                        className="mt-1 w-4 h-4 text-indigo-700"
                       />
                       <div className="flex-1">
-                        <div className="font-semibold text-gray-900">
+                        <div className="font-semibold text-slate-900">
                           Use organization default
                           {profile?.default_vat_percentage && (
-                            <span className="ml-2 text-blue-600">
+                            <span className="ml-2 text-indigo-700">
                               ({profile.default_vat_percentage}%)
                             </span>
                           )}
                         </div>
-                        <p className="text-sm text-gray-600 mt-1">
+                        <p className="text-sm text-slate-600 mt-1">
                           {profile?.default_vat_percentage 
                             ? 'Recommended: Use the default VAT setting from your organization.'
                             : 'No default VAT set. Go to Account Settings to set one.'}
@@ -1259,7 +1259,7 @@ export default function NewConferencePage() {
                       </div>
                     </label>
 
-                    <label className="flex items-start gap-3 p-4 border-2 rounded-lg cursor-pointer transition-all hover:border-purple-300 hover:bg-purple-50/50" style={{
+                    <label className="flex items-start gap-3 p-4 border-2 rounded-lg cursor-pointer transition-all hover:border-indigo-300 hover:bg-indigo-50/50" style={{
                       borderColor: !useDefaultVAT ? '#9333EA' : '#E5E7EB',
                       backgroundColor: !useDefaultVAT ? '#FAF5FF' : 'white'
                     }}>
@@ -1267,13 +1267,13 @@ export default function NewConferencePage() {
                         type="radio"
                         checked={!useDefaultVAT}
                         onChange={() => setUseDefaultVAT(false)}
-                        className="mt-1 w-4 h-4 text-purple-600"
+                        className="mt-1 w-4 h-4 text-indigo-700"
                       />
                       <div className="flex-1">
-                        <div className="font-semibold text-gray-900">
+                        <div className="font-semibold text-slate-900">
                           Set custom VAT for this conference
                         </div>
-                        <p className="text-sm text-gray-600 mt-1 mb-3">
+                        <p className="text-sm text-slate-600 mt-1 mb-3">
                           Override the organization default
                         </p>
                         
@@ -1286,7 +1286,7 @@ export default function NewConferencePage() {
                           max="100"
                           step="0.01"
                           placeholder="e.g. 19 for 19%"
-                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:bg-gray-100 disabled:cursor-not-allowed"
+                          className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:bg-slate-100 disabled:cursor-not-allowed"
                         />
                       </div>
                     </label>
@@ -1296,7 +1296,7 @@ export default function NewConferencePage() {
                 </div>
 
                 <div>
-                  <label htmlFor="early_bird_amount" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="early_bird_amount" className="block text-sm font-semibold text-slate-700 mb-2">
                     Early Bird Price
                   </label>
                   <input
@@ -1307,12 +1307,12 @@ export default function NewConferencePage() {
                     onChange={handleChange}
                     min="0"
                     step="0.01"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="early_bird_deadline" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="early_bird_deadline" className="block text-sm font-semibold text-slate-700 mb-2">
                     Early Bird Deadline
                   </label>
                   <input
@@ -1321,12 +1321,12 @@ export default function NewConferencePage() {
                     name="early_bird_deadline"
                     value={formData.early_bird_deadline}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="regular_amount" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="regular_amount" className="block text-sm font-semibold text-slate-700 mb-2">
                     Regular Price
                   </label>
                   <input
@@ -1337,12 +1337,12 @@ export default function NewConferencePage() {
                     onChange={handleChange}
                     min="0"
                     step="0.01"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="late_amount" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="late_amount" className="block text-sm font-semibold text-slate-700 mb-2">
                     Late Registration Price
                   </label>
                   <input
@@ -1353,12 +1353,12 @@ export default function NewConferencePage() {
                     onChange={handleChange}
                     min="0"
                     step="0.01"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="student_discount" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="student_discount" className="block text-sm font-semibold text-slate-700 mb-2">
                     Student Discount
                   </label>
                   <input
@@ -1369,12 +1369,12 @@ export default function NewConferencePage() {
                     onChange={handleChange}
                     min="0"
                     step="0.01"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="accompanying_person_price" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="accompanying_person_price" className="block text-sm font-semibold text-slate-700 mb-2">
                     {t('accompanyingPersonPriceLabel')}
                   </label>
                   <input
@@ -1385,27 +1385,27 @@ export default function NewConferencePage() {
                     onChange={handleChange}
                     min="0"
                     step="0.01"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     placeholder="0.00"
                   />
-                  <p className="text-xs text-gray-500 mt-1">{t('accompanyingPersonPriceDesc')}</p>
-                  <p className="text-sm text-gray-500 mt-1">{t('accompanyingPersonHelpText')}</p>
+                  <p className="text-xs text-slate-500 mt-1">{t('accompanyingPersonPriceDesc')}</p>
+                  <p className="text-sm text-slate-500 mt-1">{t('accompanyingPersonHelpText')}</p>
                 </div>
               </div>
 
               {/* Custom Pricing Fields – all labels use t() for i18n */}
-              <div className="mt-6 pt-6 border-t border-gray-200">
+              <div className="mt-6 pt-6 border-t border-slate-200">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900">{t('customPricingFields')}</h3>
-                    <p className="text-sm text-gray-600 mt-1">
+                    <h3 className="text-lg font-semibold text-slate-900">{t('customPricingFields')}</h3>
+                    <p className="text-sm text-slate-600 mt-1">
                       {t('customPricingFieldsDesc')}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={addCustomPricingField}
-                    className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all font-medium shadow-md hover:shadow-lg"
+                    className="flex items-center gap-2 px-4 py-2 bg-indigo-700 text-white rounded-[10px] hover:bg-indigo-800 transition-all font-medium shadow-none"
                   >
                     <Plus className="w-4 h-4" />
                     {t('addField')}
@@ -1413,19 +1413,19 @@ export default function NewConferencePage() {
                 </div>
 
                 {formData.custom_pricing_fields.length === 0 ? (
-                  <div className="text-center py-12 bg-gradient-to-br from-blue-50 to-white rounded-xl border-2 border-dashed border-blue-200">
-                    <p className="text-gray-700 font-semibold text-sm mb-1">{t('noCustomPricingFields')}</p>
-                    <p className="text-gray-500 text-xs">{t('addPricingFieldHint')}</p>
+                  <div className="text-center py-12 bg-indigo-50 rounded-xl border-2 border-dashed border-indigo-200">
+                    <p className="text-slate-700 font-semibold text-sm mb-1">{t('noCustomPricingFields')}</p>
+                    <p className="text-slate-500 text-xs">{t('addPricingFieldHint')}</p>
                   </div>
                 ) : (
                   <div className="space-y-4">
                     {formData.custom_pricing_fields.map((field, index) => (
                       <div
                         key={field.id}
-                        className="bg-gray-50 rounded-lg border border-gray-200 p-4 hover:border-blue-300 hover:shadow-md transition-all"
+                        className="bg-slate-50 rounded-lg border border-slate-200 p-4 hover:border-indigo-300 hover:shadow-none transition-all"
                       >
                         <div className="flex items-start justify-between mb-4">
-                          <h4 className="text-sm font-semibold text-gray-700">
+                          <h4 className="text-sm font-semibold text-slate-700">
                             {t('customFieldNumber', { number: index + 1 })}
                           </h4>
                           <button
@@ -1440,7 +1440,7 @@ export default function NewConferencePage() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div>
-                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                            <label className="block text-sm font-semibold text-slate-700 mb-2">
                               {t('fieldNameStar')}
                             </label>
                             <input
@@ -1450,13 +1450,13 @@ export default function NewConferencePage() {
                                 updateCustomPricingField(field.id, { name: e.target.value })
                               }
                               placeholder={t('customPricingFieldPlaceholder')}
-                              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                               required
                             />
                           </div>
 
                           <div>
-                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                            <label className="block text-sm font-semibold text-slate-700 mb-2">
                               {t('valuePriceStar')}
                             </label>
                             <input
@@ -1470,14 +1470,14 @@ export default function NewConferencePage() {
                               min="0"
                               step="0.01"
                               placeholder="0.00"
-                              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                               required
                             />
                           </div>
                         </div>
 
                         <div className="mt-4">
-                          <label className="block text-sm font-semibold text-gray-700 mb-2">
+                          <label className="block text-sm font-semibold text-slate-700 mb-2">
                             {t('descriptionStar')}
                           </label>
                           <textarea
@@ -1487,7 +1487,7 @@ export default function NewConferencePage() {
                             }
                             placeholder={t('describePricingField')}
                             rows={2}
-                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                             required
                           />
                         </div>
@@ -1499,16 +1499,16 @@ export default function NewConferencePage() {
             </div>
 
             {/* Hotel Options */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
               <div className="mb-4">
-                <h2 className="text-xl font-bold text-gray-900 mb-2">Hotel Options</h2>
-                <p className="text-sm text-gray-600 mb-4">
+                <h2 className="text-xl font-bold text-slate-900 mb-2">Hotel Options</h2>
+                <p className="text-sm text-slate-600 mb-4">
                   Add available hotels and room types for accommodation booking
                 </p>
               </div>
 
               <div className="flex items-center justify-between mb-4">
-                <div className="text-sm text-gray-600">
+                <div className="text-sm text-slate-600">
                   {hotelOptions.length} hotel option(s) configured
                 </div>
                 <button
@@ -1522,8 +1522,8 @@ export default function NewConferencePage() {
               </div>
 
               {hotelOptions.length === 0 ? (
-                <div className="text-center py-8 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
-                  <p className="text-gray-500 text-sm">No hotel options yet</p>
+                <div className="text-center py-8 bg-slate-50 rounded-lg border-2 border-dashed border-slate-300">
+                  <p className="text-slate-500 text-sm">No hotel options yet</p>
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -1538,10 +1538,10 @@ export default function NewConferencePage() {
                         onDrop={() => handleHotelDrop(index)}
                         className={`bg-white rounded-lg border-2 transition-all cursor-grab active:cursor-grabbing ${
                           draggedHotelIndex === index 
-                            ? 'opacity-50 border-green-300 shadow-xl scale-105' 
+                            ? 'opacity-50 border-green-300 shadow-none scale-105' 
                             : isExpanded
-                              ? 'border-green-500 shadow-lg'
-                              : 'border-gray-200 hover:border-green-300 hover:shadow-md'
+                              ? 'border-green-500 shadow-none'
+                              : 'border-slate-200 hover:border-green-300 hover:shadow-none'
                         }`}
                       >
                         <div
@@ -1550,18 +1550,18 @@ export default function NewConferencePage() {
                         >
                           <div className="flex items-center gap-3 flex-1">
                             <div 
-                              className="cursor-grab active:cursor-grabbing text-gray-400 hover:text-gray-600 transition-colors"
+                              className="cursor-grab active:cursor-grabbing text-slate-400 hover:text-slate-600 transition-colors"
                               title="Drag to reorder"
                               onMouseDown={(e) => e.stopPropagation()}
                             >
                               <GripVertical className="w-5 h-5" />
                             </div>
                             <div className="flex-1">
-                              <h4 className="text-sm font-semibold text-gray-900">
+                              <h4 className="text-sm font-semibold text-slate-900">
                                 {hotel.name || `Hotel #${index + 1}`}
                               </h4>
                               {hotel.name && (
-                                <div className="flex items-center gap-3 mt-1 text-xs text-gray-500">
+                                <div className="flex items-center gap-3 mt-1 text-xs text-slate-500">
                                   <span>{hotel.occupancy}</span>
                                   <span>•</span>
                                   <span>{formatPriceWithoutZeros(hotel.pricePerNight)} {formData.currency}/night</span>
@@ -1582,7 +1582,7 @@ export default function NewConferencePage() {
                             </button>
                             <button
                               type="button"
-                              className="text-gray-400 hover:text-gray-600 transition-colors p-1"
+                              className="text-slate-400 hover:text-slate-600 transition-colors p-1"
                             >
                               {isExpanded ? (
                                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1598,9 +1598,9 @@ export default function NewConferencePage() {
                         </div>
 
                         {isExpanded && (
-                          <div className="px-4 pb-4 space-y-4 border-t border-gray-200 pt-4">
+                          <div className="px-4 pb-4 space-y-4 border-t border-slate-200 pt-4">
                             <div>
-                              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                              <label className="block text-sm font-semibold text-slate-700 mb-2">
                                 Hotel / room name *
                               </label>
                               <input
@@ -1610,13 +1610,13 @@ export default function NewConferencePage() {
                                   updateHotelOption(hotel.id, { name: e.target.value })
                                 }
                                 placeholder="e.g. Hotel Vis – Standard room"
-                                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                                 required
                               />
                             </div>
 
                             <div>
-                              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                              <label className="block text-sm font-semibold text-slate-700 mb-2">
                                 Room type
                               </label>
                               <select
@@ -1626,7 +1626,7 @@ export default function NewConferencePage() {
                                     room_type: (e.target.value || undefined) as RoomType | undefined,
                                   })
                                 }
-                                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                               >
                                 <option value="">— Not selected —</option>
                                 {(Object.entries(ROOM_TYPE_LABELS) as [RoomType, string][]).map(([value, label]) => (
@@ -1639,7 +1639,7 @@ export default function NewConferencePage() {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                               <div>
-                                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                <label className="block text-sm font-semibold text-slate-700 mb-2">
                                   Occupancy *
                                 </label>
                                 <select
@@ -1647,7 +1647,7 @@ export default function NewConferencePage() {
                                   onChange={(e) =>
                                     updateHotelOption(hotel.id, { occupancy: e.target.value })
                                   }
-                                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                                  className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                                   required
                                 >
                                   <option value="1 person">1 person</option>
@@ -1658,11 +1658,11 @@ export default function NewConferencePage() {
                               </div>
 
                               <div>
-                                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                <label className="block text-sm font-semibold text-slate-700 mb-2">
                                   Price Per Night ({formData.currency}) *
                                 </label>
                                 <div className="relative">
-                                  <span className="absolute left-3 top-2.5 text-gray-500 font-medium">
+                                  <span className="absolute left-3 top-2.5 text-slate-500 font-medium">
                                     {formData.currency}
                                   </span>
                                   <input
@@ -1679,7 +1679,7 @@ export default function NewConferencePage() {
                                     min="0"
                                     step="0.01"
                                     placeholder="0.00"
-                                    className="w-full pl-14 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                                    className="w-full pl-14 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                                     required
                                   />
                                 </div>
@@ -1687,7 +1687,7 @@ export default function NewConferencePage() {
                             </div>
 
                             <div>
-                              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                              <label className="block text-sm font-semibold text-slate-700 mb-2">
                                 Description (Optional)
                               </label>
                               <textarea
@@ -1697,7 +1697,7 @@ export default function NewConferencePage() {
                                 }
                                 placeholder="Additional information"
                                 rows={2}
-                                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                               />
                             </div>
                           </div>
@@ -1710,45 +1710,45 @@ export default function NewConferencePage() {
             </div>
 
             {/* Abstract Information Text */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
               <div className="mb-4">
-                <h2 className="text-xl font-bold text-gray-900 mb-2">Abstract Information</h2>
-                <p className="text-sm text-gray-600">
+                <h2 className="text-xl font-bold text-slate-900 mb-2">Abstract Information</h2>
+                <p className="text-sm text-slate-600">
                   Add introductory text or instructions that will appear at the top of the abstract submission form.
                 </p>
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   Information Text
                 </label>
                 <textarea
                   value={abstractInfoText}
                   onChange={(e) => setAbstractInfoText(e.target.value)}
                   rows={12}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+                  className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
                   placeholder="Enter information text that will be displayed to users when they submit abstracts..."
                 />
               </div>
             </div>
 
             {/* Custom Abstract Submission Fields – all labels use t() for i18n */}
-            <div className="bg-white rounded-lg shadow-sm border-2 border-purple-100 p-6">
+            <div className="bg-white rounded-lg shadow-none border-2 border-purple-100 p-6">
               <div className="mb-6">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center shadow-md">
+                  <div className="w-10 h-10 bg-gradient-to-br from-sky-400 to-indigo-400 text-[#080d1c] rounded-lg flex items-center justify-center shadow-none">
                     <Upload className="w-5 h-5 text-white" />
                   </div>
-                  <h2 className="text-xl font-bold text-gray-900">{t('customAbstractFields')}</h2>
+                  <h2 className="text-xl font-bold text-slate-900">{t('customAbstractFields')}</h2>
                 </div>
-                <p className="text-sm text-gray-600 ml-13">
+                <p className="text-sm text-slate-600 ml-13">
                   {t('customAbstractFieldsDesc')}
                 </p>
               </div>
 
-              <div className="flex items-center justify-between mb-6 p-4 bg-purple-50 rounded-lg border border-purple-200">
+              <div className="flex items-center justify-between mb-6 p-4 bg-indigo-50 rounded-lg border border-indigo-200">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-semibold text-purple-900">
+                  <span className="text-sm font-semibold text-indigo-900">
                     {t('fieldsConfigured', { count: formData.custom_abstract_fields.length })}
                   </span>
                 </div>
@@ -1756,7 +1756,7 @@ export default function NewConferencePage() {
                   <button
                     type="button"
                     onClick={addCustomAbstractSeparator}
-                    className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-gray-600 to-gray-700 text-white rounded-lg hover:from-gray-700 hover:to-gray-800 transition-all font-medium shadow-md hover:shadow-lg"
+                    className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-gray-600 to-gray-700 text-white rounded-lg hover:from-gray-700 hover:to-gray-800 transition-all font-medium shadow-none"
                     title={t('addSectionSeparator')}
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1767,7 +1767,7 @@ export default function NewConferencePage() {
                   <button
                     type="button"
                     onClick={addCustomAbstractField}
-                    className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 transition-all font-medium shadow-md hover:shadow-lg"
+                    className="flex items-center gap-2 px-4 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-all font-medium shadow-none"
                   >
                     <Plus className="w-4 h-4" />
                     {t('addField')}
@@ -1776,9 +1776,9 @@ export default function NewConferencePage() {
               </div>
 
               {formData.custom_abstract_fields.length === 0 ? (
-                <div className="text-center py-12 bg-gradient-to-br from-purple-50 to-white rounded-xl border-2 border-dashed border-purple-200">
-                  <p className="text-gray-700 font-semibold text-sm mb-1">{t('noAbstractFields')}</p>
-                  <p className="text-gray-500 text-xs">{t('addAbstractFieldHint')}</p>
+                <div className="text-center py-12 bg-indigo-50 rounded-xl border-2 border-dashed border-indigo-200">
+                  <p className="text-slate-700 font-semibold text-sm mb-1">{t('noAbstractFields')}</p>
+                  <p className="text-slate-500 text-xs">{t('addAbstractFieldHint')}</p>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -1808,12 +1808,12 @@ export default function NewConferencePage() {
             </div>
 
             {/* Email Settings */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">Email Settings</h2>
+            <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
+              <h2 className="text-xl font-bold text-slate-900 mb-4">Email Settings</h2>
 
               <div className="space-y-4">
                 <div>
-                  <label htmlFor="from_email" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="from_email" className="block text-sm font-semibold text-slate-700 mb-2">
                     From Email
                   </label>
                   <input
@@ -1822,13 +1822,13 @@ export default function NewConferencePage() {
                     name="from_email"
                     value={formData.from_email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     placeholder="conference@yourorganization.com"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="from_name" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="from_name" className="block text-sm font-semibold text-slate-700 mb-2">
                     From Name
                   </label>
                   <input
@@ -1837,13 +1837,13 @@ export default function NewConferencePage() {
                     name="from_name"
                     value={formData.from_name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     placeholder="Conference Team"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="reply_to" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="reply_to" className="block text-sm font-semibold text-slate-700 mb-2">
                     Reply-To Email
                   </label>
                   <input
@@ -1852,7 +1852,7 @@ export default function NewConferencePage() {
                     name="reply_to"
                     value={formData.reply_to}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     placeholder="support@yourorganization.com"
                   />
                 </div>
@@ -1863,14 +1863,14 @@ export default function NewConferencePage() {
             <div className="flex items-center justify-end gap-4 pt-8">
               <Link
                 href="/admin/conferences"
-                className="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition-all"
+                className="px-6 py-3 border-2 border-slate-300 text-slate-700 rounded-xl font-semibold hover:bg-slate-50 transition-all"
               >
                 Cancel
               </Link>
               <button
                 type="submit"
                 disabled={loading}
-                className="flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-semibold hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center gap-2 px-8 py-4 bg-indigo-700 text-white rounded-xl font-semibold hover:bg-indigo-800 transition-all shadow-none disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>

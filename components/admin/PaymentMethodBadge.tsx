@@ -33,7 +33,7 @@ export default function PaymentMethodBadge({
     tone = 'neutral'
     label = labels.other
   } else if (!normalized) {
-    return <span className="text-xs text-gray-400">—</span>
+    return <span className="text-xs text-slate-400">—</span>
   }
 
   return <StatusBadge tone={tone}>{label}</StatusBadge>

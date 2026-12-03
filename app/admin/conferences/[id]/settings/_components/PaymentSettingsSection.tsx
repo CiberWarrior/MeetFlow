@@ -15,8 +15,8 @@ export default function PaymentSettingsSection({
   onChange,
 }: PaymentSettingsSectionProps) {
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-      <p className="text-sm text-gray-500">
+    <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
+      <p className="text-sm text-slate-500">
         Payment options are configured inline in settings page.
       </p>
     </div>

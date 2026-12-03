@@ -50,10 +50,10 @@ export default function RegistrationAddonsSection({
   }
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-6 space-y-4">
+    <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
       <div>
-        <h3 className="text-lg font-semibold text-gray-900">Registration add-ons</h3>
-        <p className="text-sm text-gray-600 mt-1">
+        <h3 className="text-lg font-semibold text-slate-900">Registration add-ons</h3>
+        <p className="text-sm text-slate-600 mt-1">
           Optional extras (workshops, dinners) offered during registration. Price is
           added to the fee total (Stripe live checkout still deferred).
         </p>
@@ -84,17 +84,17 @@ export default function RegistrationAddonsSection({
       </div>
 
       {addons.length === 0 ? (
-        <p className="text-sm text-gray-500">No add-ons yet.</p>
+        <p className="text-sm text-slate-500">No add-ons yet.</p>
       ) : (
-        <ul className="divide-y divide-gray-100 border border-gray-100 rounded-lg">
+        <ul className="divide-y divide-slate-100 border border-slate-100 rounded-lg">
           {addons.map((addon) => (
             <li
               key={addon.id}
               className="flex items-center justify-between gap-3 px-3 py-2 text-sm"
             >
               <div>
-                <span className="font-medium text-gray-900">{addon.label}</span>
-                <span className="text-gray-500 ml-2">
+                <span className="font-medium text-slate-900">{addon.label}</span>
+                <span className="text-slate-500 ml-2">
                   {Number(addon.price || 0).toFixed(2)} {addon.currency || currency}
                 </span>
                 {addon.active === false && (

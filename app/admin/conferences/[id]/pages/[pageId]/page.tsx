@@ -154,19 +154,19 @@ export default function ConferencePageEditor() {
   }
 
   if (loading) {
-    return <div className="max-w-5xl mx-auto p-6 text-gray-600">{t('loadingPage')}</div>
+    return <div className="max-w-5xl mx-auto p-6 text-slate-600">{t('loadingPage')}</div>
   }
 
   if (!page) {
-    return <div className="max-w-5xl mx-auto p-6 text-gray-600">{t('pageNotFound')}</div>
+    return <div className="max-w-5xl mx-auto p-6 text-slate-600">{t('pageNotFound')}</div>
   }
 
   return (
     <div className="max-w-5xl mx-auto p-6">
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">{t('editPage')}</h1>
-          <p className="text-gray-600 mt-1">
+          <h1 className="text-3xl font-bold text-slate-900">{t('editPage')}</h1>
+          <p className="text-slate-600 mt-1">
             {t('urlSlug')} <span className="font-mono">{slugPreview || t('empty')}</span>
           </p>
         </div>
@@ -175,7 +175,7 @@ export default function ConferencePageEditor() {
             <Link
               href={`/conferences/${conferenceSlug}/p/${slugPreview}`}
               target="_blank"
-              className="px-4 py-2 rounded-lg border border-blue-300 text-blue-700 hover:bg-blue-50 flex items-center gap-2"
+              className="px-4 py-2 rounded-lg border border-indigo-300 text-indigo-700 hover:bg-indigo-50 flex items-center gap-2"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -185,7 +185,7 @@ export default function ConferencePageEditor() {
           )}
           <Link
             href={`/admin/conferences/${conferenceId}/pages`}
-            className="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50"
+            className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50"
           >
             {t('back')}
           </Link>
@@ -199,9 +199,9 @@ export default function ConferencePageEditor() {
         </div>
       </div>
 
-      <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+      <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
         {/* Tab Navigation */}
-        <div className="border-b border-gray-200">
+        <div className="border-b border-slate-200">
           <nav className="flex -mb-px overflow-x-auto">
             {[
               { id: 'basic', label: t('tabBasic') },
@@ -216,8 +216,8 @@ export default function ConferencePageEditor() {
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`px-6 py-3 text-sm font-medium border-b-2 transition-colors ${
                   activeTab === tab.id
-                    ? 'border-blue-600 text-blue-600'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                    ? 'border-indigo-700 text-indigo-700'
+                    : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
                 }`}
               >
                 {tab.label}
@@ -233,21 +233,21 @@ export default function ConferencePageEditor() {
             <div className="space-y-5">
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">{t('titleLabel')}</label>
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">{t('titleLabel')}</label>
                   <input
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">{t('slugLabel')}</label>
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">{t('slugLabel')}</label>
                   <input
                     value={slug}
                     onChange={(e) => setSlug(e.target.value)}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"
                   />
-                  <p className="text-xs text-gray-500 mt-2">
+                  <p className="text-xs text-slate-500 mt-2">
                     {t('publicUrl')} <span className="font-mono">/conferences/[conference]/p/{slugPreview || '...'}</span>
                   </p>
                 </div>
@@ -255,12 +255,12 @@ export default function ConferencePageEditor() {
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">{t('orderLabelShort')}</label>
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">{t('orderLabelShort')}</label>
                   <input
                     type="number"
                     value={sortOrder}
                     onChange={(e) => setSortOrder(parseInt(e.target.value || '0', 10))}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                 </div>
                 <div className="flex items-end">
@@ -271,7 +271,7 @@ export default function ConferencePageEditor() {
                       onChange={(e) => setPublished(e.target.checked)}
                       className="w-5 h-5"
                     />
-                    <span className="text-sm font-semibold text-gray-700">{t('publishedLabel')}</span>
+                    <span className="text-sm font-semibold text-slate-700">{t('publishedLabel')}</span>
                   </label>
                 </div>
               </div>
@@ -282,17 +282,17 @@ export default function ConferencePageEditor() {
           {activeTab === 'hero' && (
             <div className="space-y-5">
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('heroSectionOptional')}</h3>
-                <p className="text-sm text-gray-600 mb-4">
+                <h3 className="text-lg font-semibold text-slate-900 mb-4">{t('heroSectionOptional')}</h3>
+                <p className="text-sm text-slate-600 mb-4">
                   {t('heroUsesPageTitle')}
                 </p>
                 
                 <div className="mb-4">
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">{t('heroLayoutType')}</label>
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">{t('heroLayoutType')}</label>
                   <select
                     value={heroLayoutType}
                     onChange={(e) => setHeroLayoutType(e.target.value)}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   >
                     <option value="centered">{t('centeredDefault')}</option>
                     <option value="split">{t('splitLayout')}</option>
@@ -301,39 +301,39 @@ export default function ConferencePageEditor() {
 
                 <div className="grid md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">{t('heroBackgroundColor')}</label>
+              <label className="block text-sm font-semibold text-slate-700 mb-2">{t('heroBackgroundColor')}</label>
               <div className="flex gap-2">
                 <input
                   type="text"
                   value={heroBackgroundColor}
                   onChange={(e) => setHeroBackgroundColor(e.target.value)}
-                  className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono"
+                  className="flex-1 px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"
                   placeholder={t('heroColorPlaceholder')}
                 />
                 <input
                   type="color"
                   value={heroBackgroundColor || '#DC2626'}
                   onChange={(e) => setHeroBackgroundColor(e.target.value)}
-                  className="w-16 h-12 border border-gray-300 rounded-lg cursor-pointer"
+                  className="w-16 h-12 border border-slate-300 rounded-lg cursor-pointer"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">{t('heroBackgroundImageUrl')}</label>
+              <label className="block text-sm font-semibold text-slate-700 mb-2">{t('heroBackgroundImageUrl')}</label>
               <input
                 type="url"
                 value={heroImageUrl}
                 onChange={(e) => setHeroImageUrl(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder={t('heroImagePlaceholder')}
               />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-sm font-semibold text-gray-700 mb-2">{t('heroSubtitle')}</label>
+              <label className="block text-sm font-semibold text-slate-700 mb-2">{t('heroSubtitle')}</label>
               <input
                 value={heroSubtitle}
                 onChange={(e) => setHeroSubtitle(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder={t('heroSubtitlePlaceholder')}
               />
             </div>
@@ -341,28 +341,28 @@ export default function ConferencePageEditor() {
             {heroLayoutType === 'split' && (
               <>
                 <div className="md:col-span-2">
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">{t('heroLogoUrl')}</label>
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">{t('heroLogoUrl')}</label>
                   <input
                     type="url"
                     value={heroLogoUrl}
                     onChange={(e) => setHeroLogoUrl(e.target.value)}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     placeholder={t('heroLogoPlaceholder')}
                   />
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs text-slate-500 mt-1">
                     {t('heroLogoHint')}
                   </p>
                 </div>
                 <div className="md:col-span-2">
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">{t('infoCardsJson')}</label>
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">{t('infoCardsJson')}</label>
                   <textarea
                     value={heroInfoCards}
                     onChange={(e) => setHeroInfoCards(e.target.value)}
                     rows={6}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm"
+                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-sm"
                     placeholder={t('infoCardsJsonPlaceholder')}
                   />
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs text-slate-500 mt-1">
                     {t('infoCardsHint')}
                   </p>
                 </div>
@@ -377,14 +377,14 @@ export default function ConferencePageEditor() {
           {activeTab === 'content' && (
             <div className="space-y-5">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">{t('contentLabel')}</label>
+                <label className="block text-sm font-semibold text-slate-700 mb-2">{t('contentLabel')}</label>
                 <TiptapEditor
                   content={content}
                   onChange={setContent}
                   placeholder={t('contentPlaceholder')}
                   conferenceId={conferenceId}
                 />
-                <p className="text-xs text-gray-500 mt-2">
+                <p className="text-xs text-slate-500 mt-2">
                   {t('contentToolbarHint')}
                 </p>
               </div>
@@ -394,48 +394,48 @@ export default function ConferencePageEditor() {
           {/* SEO Tab */}
           {activeTab === 'seo' && (
             <div className="space-y-5">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('seoSettingsOptional')}</h3>
-              <p className="text-sm text-gray-600 mb-4">
+              <h3 className="text-lg font-semibold text-slate-900 mb-4">{t('seoSettingsOptional')}</h3>
+              <p className="text-sm text-slate-600 mb-4">
                 {t('seoCustomizeMeta')}
               </p>
               <div className="space-y-4">
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">{t('metaTitle')}</label>
+              <label className="block text-sm font-semibold text-slate-700 mb-2">{t('metaTitle')}</label>
               <input
                 value={metaTitle}
                 onChange={(e) => setMetaTitle(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder={t('metaTitlePlaceholder')}
                 maxLength={60}
               />
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 {t('metaTitleChars', { count: metaTitle.length })}
               </p>
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">{t('metaDescription')}</label>
+              <label className="block text-sm font-semibold text-slate-700 mb-2">{t('metaDescription')}</label>
               <textarea
                 value={metaDescription}
                 onChange={(e) => setMetaDescription(e.target.value)}
                 rows={3}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder={t('metaDescriptionPlaceholder')}
                 maxLength={160}
               />
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 {t('metaDescriptionChars', { count: metaDescription.length })}
               </p>
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">{t('ogImageUrl')}</label>
+              <label className="block text-sm font-semibold text-slate-700 mb-2">{t('ogImageUrl')}</label>
               <input
                 type="url"
                 value={ogImageUrl}
                 onChange={(e) => setOgImageUrl(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder={t('ogImagePlaceholder')}
               />
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 {t('ogImageHint')}
               </p>
             </div>
@@ -446,20 +446,20 @@ export default function ConferencePageEditor() {
           {/* Advanced Tab */}
           {activeTab === 'advanced' && (
             <div className="space-y-5">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('customCssOptional')}</h3>
-              <p className="text-sm text-gray-600 mb-4">
+              <h3 className="text-lg font-semibold text-slate-900 mb-4">{t('customCssOptional')}</h3>
+              <p className="text-sm text-slate-600 mb-4">
                 {t('customCssHint')}
               </p>
               <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">{t('cssCode')}</label>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">{t('cssCode')}</label>
             <textarea
               value={customCss}
               onChange={(e) => setCustomCss(e.target.value)}
               rows={8}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm"
+              className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-sm"
               placeholder={t('cssPlaceholder')}
             />
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               {t('cssInjectHint')}
             </p>
           </div>
@@ -469,22 +469,22 @@ export default function ConferencePageEditor() {
           {/* Preview Tab */}
           {activeTab === 'preview' && (
             <div className="space-y-5">
-              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('pagePreview')}</h3>
+              <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
+                <h3 className="text-lg font-semibold text-slate-900 mb-4">{t('pagePreview')}</h3>
                 {conferenceSlug && slugPreview && published ? (
                   <div className="space-y-4">
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-slate-600">
                       {t('yourPagePublished')}
                     </p>
-                    <div className="bg-white rounded-lg p-4 border border-gray-200">
-                      <code className="text-sm text-blue-600 break-all">
+                    <div className="bg-white rounded-lg p-4 border border-slate-200">
+                      <code className="text-sm text-indigo-700 break-all">
                         /conferences/{conferenceSlug}/p/{slugPreview}
                       </code>
                     </div>
                     <Link
                       href={`/conferences/${conferenceSlug}/p/${slugPreview}`}
                       target="_blank"
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -505,11 +505,11 @@ export default function ConferencePageEditor() {
         </div>
 
         {/* Save Button - Always visible */}
-        <div className="border-t border-gray-200 px-6 py-4 bg-gray-50 flex items-center justify-end gap-2">
+        <div className="border-t border-slate-200 px-6 py-4 bg-slate-50 flex items-center justify-end gap-2">
           <button
             onClick={save}
             disabled={saving}
-            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed font-medium"
+            className="px-6 py-3 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 disabled:bg-slate-300 disabled:cursor-not-allowed font-medium"
           >
             {saving ? t('saving') : t('save')}
           </button>

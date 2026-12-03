@@ -268,13 +268,8 @@ export default function Sidebar({
     }
   }, [profile, currentConference?.id])
 
-  // Different sidebar colors based on role
-  const sidebarBgColor = isSuperAdmin 
-    ? 'bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900' 
-    : 'bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900'
-  const sidebarBorderColor = isSuperAdmin 
-    ? 'border-gray-700' 
-    : 'border-slate-700'
+  const sidebarBgColor = 'bg-[#080d1c]'
+  const sidebarBorderColor = 'border-white/10'
 
   // Prevent hydration mismatch by not rendering active state until mounted
   const getIsActive = (href: string, sidebarKey?: string) => {
@@ -329,19 +324,18 @@ export default function Sidebar({
 
   const navContent = (
     <>
-          <div className="flex items-center flex-shrink-0 px-4 mb-8 justify-between">
-            <Link href="/admin/dashboard" className="flex items-center" onClick={onClose}>
-              <div className={`w-8 h-8 ${isSuperAdmin ? 'bg-gradient-to-br from-yellow-500 to-yellow-600' : 'bg-gradient-to-br from-slate-600 to-slate-700'} rounded-lg flex items-center justify-center mr-3 shadow-lg`}>
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <span className="text-xl font-bold text-white">MeetFlow</span>
+          <div className="mb-8 flex flex-shrink-0 items-center justify-between px-4">
+            <Link
+              href="/admin/dashboard"
+              className="inline-flex min-h-11 items-center text-xl font-bold tracking-tight text-white"
+              onClick={onClose}
+            >
+              <span className="text-sky-300">Meet</span>Flow
             </Link>
             {onClose && (
               <button
                 type="button"
-                className="md:hidden text-gray-300 hover:text-white p-2"
+                className="md:hidden text-slate-300 hover:text-white p-2"
                 onClick={onClose}
                 aria-label={t('closeMenu')}
               >
@@ -354,7 +348,7 @@ export default function Sidebar({
           <div className="flex-1 flex flex-col">
             {authLoading ? (
               <div className="flex-1 px-2 py-4 flex items-center justify-center">
-                <div className="w-6 h-6 border-2 border-gray-600 border-t-gray-400 rounded-full animate-spin"></div>
+                <div className="w-6 h-6 border-2 border-slate-600 border-t-gray-400 rounded-full animate-spin"></div>
               </div>
             ) : (
             <nav className="flex-1 px-2 space-y-3">
@@ -362,7 +356,7 @@ export default function Sidebar({
                 <div key={sectionIdx}>
                   {section.titleKey && (
                     <div className="px-3 mb-2">
-                      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                      <p className="px-0 text-xs font-semibold uppercase tracking-wider text-slate-500">
                         {t(section.titleKey)}
                       </p>
                     </div>
@@ -371,24 +365,18 @@ export default function Sidebar({
                     {section.items.map((item) => {
                       const href = resolveHref(item)
                       const isActive = getIsActive(href, item.sidebarKey)
-                      const activeBgColor = isSuperAdmin
-                        ? 'bg-gradient-to-r from-yellow-600 to-yellow-500'
-                        : 'bg-gradient-to-r from-slate-700 to-slate-600'
-                      const hoverBgColor = isSuperAdmin
-                        ? 'hover:bg-gray-800'
-                        : 'hover:bg-slate-800'
                       return (
                         <Link
                           key={item.sidebarKey}
                           href={href}
                           onClick={onClose}
-                          className={`group flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors duration-150 ${
+                          className={`group flex items-center rounded-[10px] px-3 py-2.5 text-sm font-medium transition-colors duration-150 ${
                             isActive
-                              ? `${activeBgColor} text-white shadow-lg`
-                              : `text-gray-300 ${hoverBgColor} hover:text-white`
+                              ? 'bg-indigo-100 text-indigo-950'
+                              : 'text-slate-300 hover:bg-white/5 hover:text-white'
                           }`}
                         >
-                          <span className={`mr-3 ${isActive ? 'text-white' : 'text-gray-400 group-hover:text-gray-300'}`}>
+                          <span className={`mr-3 ${isActive ? 'text-indigo-800' : 'text-slate-400 group-hover:text-slate-200'}`}>
                             {item.icon}
                           </span>
                           {t(item.sidebarKey)}
@@ -402,17 +390,17 @@ export default function Sidebar({
             )}
             
             {!authLoading && role && (
-              <div className={`px-4 py-3 border-t ${isSuperAdmin ? 'border-gray-700' : 'border-slate-700'}`}>
-                <div className={`flex items-center gap-2 px-3 py-2 rounded-lg ${
-                  isSuperAdmin 
-                    ? 'bg-gradient-to-r from-yellow-600/20 to-yellow-500/20 border border-yellow-500/30' 
-                    : 'bg-gradient-to-r from-slate-700/30 to-slate-600/30 border border-slate-500/40'
+              <div className="border-t border-white/10 px-4 py-3">
+                <div className={`flex items-center gap-2 rounded-[10px] border px-3 py-2 ${
+                  isSuperAdmin
+                    ? 'border-amber-400/30 bg-amber-400/10'
+                    : 'border-white/10 bg-white/5'
                 }`}>
-                  <div className={`w-3 h-3 rounded-full ${
-                    role === 'super_admin' ? 'bg-yellow-400 shadow-lg shadow-yellow-400/50' : 'bg-slate-400 shadow-lg shadow-slate-400/50'
+                  <div className={`h-2.5 w-2.5 rounded-full ${
+                    role === 'super_admin' ? 'bg-amber-400' : 'bg-sky-300'
                   }`}></div>
-                  <span className={`text-xs font-bold ${
-                    role === 'super_admin' ? 'text-yellow-300' : 'text-slate-300'
+                  <span className={`text-xs font-semibold ${
+                    role === 'super_admin' ? 'text-amber-200' : 'text-slate-200'
                   }`}>
                     {role === 'super_admin' ? t('superAdmin') : t('conferenceAdmin')}
                   </span>
@@ -420,22 +408,22 @@ export default function Sidebar({
               </div>
             )}
           </div>
-          <div className="flex-shrink-0 flex flex-col gap-3 border-t border-gray-800 p-4">
+          <div className="flex flex-shrink-0 flex-col gap-3 border-t border-white/10 p-4">
             <div className="flex justify-center">
-              <LanguageSwitcher />
+              <LanguageSwitcher tone="dark" />
             </div>
             <Link
               href="/"
               target="_blank"
-              className="flex-shrink-0 w-full group block"
+              className="group block w-full flex-shrink-0"
             >
               <div className="flex items-center">
                 <div className="flex-1">
-                  <p className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors">
+                  <p className="text-sm font-medium text-slate-300 transition-colors group-hover:text-white">
                     {t('homepage')}
                   </p>
                 </div>
-                <svg className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="h-5 w-5 text-slate-400 transition-colors group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
               </div>
@@ -464,7 +452,7 @@ export default function Sidebar({
             aria-label={t('closeMenu')}
             onClick={onClose}
           />
-          <div className={`relative z-10 flex flex-col w-72 max-w-[85vw] h-full pt-5 pb-4 overflow-y-auto ${sidebarBgColor} border-r ${sidebarBorderColor} shadow-xl`}>
+          <div className={`relative z-10 flex flex-col w-72 max-w-[85vw] h-full pt-5 pb-4 overflow-y-auto ${sidebarBgColor} border-r ${sidebarBorderColor} shadow-none`}>
             {navContent}
           </div>
         </div>

@@ -150,11 +150,11 @@ export default function ProgramAdminPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">{t('title')}</h1>
-        <p className="text-sm text-gray-600 mt-1">
+        <h1 className="text-2xl font-bold text-slate-900">{t('title')}</h1>
+        <p className="text-sm text-slate-600 mt-1">
           {t('subtitle')}{' '}
           <a
-            className="text-blue-600 underline"
+            className="text-indigo-700 underline"
             href={`/conferences/${currentConference.slug}/program`}
             target="_blank"
             rel="noreferrer"
@@ -164,7 +164,7 @@ export default function ProgramAdminPage() {
         </p>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-lg p-4 grid gap-3 md:grid-cols-4">
+      <div className="bg-white border border-slate-200 rounded-lg p-4 grid gap-3 md:grid-cols-4">
         <input
           className="border rounded-lg px-3 py-2 text-sm"
           placeholder={t('sessionTitle')}
@@ -206,17 +206,17 @@ export default function ProgramAdminPage() {
       </div>
 
       {loading ? (
-        <p className="text-gray-500">{t('loading')}</p>
+        <p className="text-slate-500">{t('loading')}</p>
       ) : sessions.length === 0 ? (
-        <p className="text-gray-500">{t('noSessions')}</p>
+        <p className="text-slate-500">{t('noSessions')}</p>
       ) : (
         <div className="space-y-4">
           {sessions.map((session) => (
-            <div key={session.id} className="bg-white border border-gray-200 rounded-lg p-4">
+            <div key={session.id} className="bg-white border border-slate-200 rounded-lg p-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h2 className="font-semibold text-gray-900">{session.title}</h2>
-                  <p className="text-xs text-gray-500 mt-1">
+                  <h2 className="font-semibold text-slate-900">{session.title}</h2>
+                  <p className="text-xs text-slate-500 mt-1">
                     {[session.session_type, session.room, session.track].filter(Boolean).join(' · ')}
                   </p>
                 </div>
@@ -229,11 +229,11 @@ export default function ProgramAdminPage() {
                 </button>
               </div>
 
-              <ul className="mt-3 space-y-1 text-sm text-gray-700">
+              <ul className="mt-3 space-y-1 text-sm text-slate-700">
                 {(session.items || []).map((item) => (
-                  <li key={item.id} className="flex justify-between border-b border-gray-100 py-1">
+                  <li key={item.id} className="flex justify-between border-b border-slate-100 py-1">
                     <span>{item.title || item.abstract?.file_name || t('itemFallback')}</span>
-                    <span className="text-gray-400 text-xs">{item.speaker_name}</span>
+                    <span className="text-slate-400 text-xs">{item.speaker_name}</span>
                   </li>
                 ))}
               </ul>

@@ -133,11 +133,11 @@ export default function AdminParticipantDetailPage() {
   const getLoyaltyColor = (tier: string) => {
     switch (tier) {
       case 'platinum':
-        return 'bg-purple-100 text-purple-800 border-purple-300'
+        return 'bg-indigo-100 text-indigo-800 border-indigo-300'
       case 'gold':
         return 'bg-yellow-100 text-yellow-800 border-yellow-300'
       case 'silver':
-        return 'bg-gray-100 text-gray-800 border-gray-300'
+        return 'bg-slate-100 text-slate-800 border-slate-300'
       default:
         return 'bg-orange-100 text-orange-800 border-orange-300'
     }
@@ -172,8 +172,8 @@ export default function AdminParticipantDetailPage() {
   if (!participant) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-600">{t('participantNotFound')}</p>
-        <Link href="/admin/participants" className="text-blue-600 hover:text-blue-800 mt-4 inline-block">
+        <p className="text-slate-600">{t('participantNotFound')}</p>
+        <Link href="/admin/participants" className="text-indigo-700 hover:text-indigo-800 mt-4 inline-block">
           {t('backToParticipantsShort')}
         </Link>
       </div>
@@ -190,7 +190,7 @@ export default function AdminParticipantDetailPage() {
       {/* Back Button */}
       <Link
         href="/admin/participants"
-        className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900"
+        className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900"
       >
         <ArrowLeft className="w-4 h-4" />
         {t('backToParticipants')}
@@ -201,7 +201,7 @@ export default function AdminParticipantDetailPage() {
         <div className="flex items-start justify-between">
           <div className="flex items-start gap-6">
             {/* Avatar */}
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-2xl font-bold">
+            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-indigo-600 to-indigo-700 flex items-center justify-center text-white text-2xl font-bold">
               {participant.first_name[0]}{participant.last_name[0]}
             </div>
 
@@ -214,14 +214,14 @@ export default function AdminParticipantDetailPage() {
                       type="text"
                       value={editData.first_name}
                       onChange={(e) => setEditData({ ...editData, first_name: e.target.value })}
-                      className="px-3 py-2 border border-gray-300 rounded-lg"
+                      className="px-3 py-2 border border-slate-300 rounded-lg"
                       placeholder={t('firstNamePlaceholder')}
                     />
                     <input
                       type="text"
                       value={editData.last_name}
                       onChange={(e) => setEditData({ ...editData, last_name: e.target.value })}
-                      className="px-3 py-2 border border-gray-300 rounded-lg"
+                      className="px-3 py-2 border border-slate-300 rounded-lg"
                       placeholder={t('lastNamePlaceholder')}
                     />
                   </div>
@@ -229,33 +229,33 @@ export default function AdminParticipantDetailPage() {
                     type="text"
                     value={editData.phone}
                     onChange={(e) => setEditData({ ...editData, phone: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg"
                     placeholder={t('phonePlaceholder')}
                   />
                   <input
                     type="text"
                     value={editData.country}
                     onChange={(e) => setEditData({ ...editData, country: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg"
                     placeholder={t('countryPlaceholder')}
                   />
                   <input
                     type="text"
                     value={editData.institution}
                     onChange={(e) => setEditData({ ...editData, institution: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg"
                     placeholder={t('institutionPlaceholder')}
                   />
                   <div className="flex gap-2">
                     <button
                       onClick={handleSaveEdit}
-                      className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                      className="px-4 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800"
                     >
                       {c('save')}
                     </button>
                     <button
                       onClick={() => setIsEditing(false)}
-                      className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300"
+                      className="px-4 py-2 bg-slate-200 text-slate-700 rounded-lg hover:bg-slate-300"
                     >
                       {c('cancel')}
                     </button>
@@ -263,10 +263,10 @@ export default function AdminParticipantDetailPage() {
                 </div>
               ) : (
                 <>
-                  <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                  <h1 className="text-3xl font-bold text-slate-900 mb-2">
                     {participant.first_name} {participant.last_name}
                   </h1>
-                  <div className="space-y-1 text-gray-600">
+                  <div className="space-y-1 text-slate-600">
                     <div className="flex items-center gap-2">
                       <Mail className="w-4 h-4" />
                       <span>{participant.email}</span>
@@ -300,7 +300,7 @@ export default function AdminParticipantDetailPage() {
             {!isEditing && (
               <button
                 onClick={() => setIsEditing(true)}
-                className="flex items-center gap-2 px-4 py-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                className="flex items-center gap-2 px-4 py-2 text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors"
               >
                 <Edit2 className="w-4 h-4" />
                 {c('edit')}
@@ -317,7 +317,7 @@ export default function AdminParticipantDetailPage() {
                   {t('hasAccount')}
                 </span>
               ) : (
-                <span className="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800 border border-gray-300">
+                <span className="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-slate-100 text-slate-800 border border-slate-300">
                   {t('guest')}
                 </span>
               )}
@@ -331,17 +331,17 @@ export default function AdminParticipantDetailPage() {
         <div className="bg-white rounded-lg shadow p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">{t('totalRegistrations')}</p>
-              <p className="text-3xl font-bold text-gray-900">{registrations.length}</p>
+              <p className="text-sm text-slate-600">{t('totalRegistrations')}</p>
+              <p className="text-3xl font-bold text-slate-900">{registrations.length}</p>
             </div>
-            <Calendar className="w-10 h-10 text-blue-500" />
+            <Calendar className="w-10 h-10 text-indigo-600" />
           </div>
         </div>
 
         <div className="bg-white rounded-lg shadow p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">{t('attendedEvents')}</p>
+              <p className="text-sm text-slate-600">{t('attendedEvents')}</p>
               <p className="text-3xl font-bold text-green-600">{attendedCount}</p>
             </div>
             <CheckCircle className="w-10 h-10 text-green-500" />
@@ -351,8 +351,8 @@ export default function AdminParticipantDetailPage() {
         <div className="bg-white rounded-lg shadow p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">{t('totalPaid')}</p>
-              <p className="text-3xl font-bold text-gray-900">
+              <p className="text-sm text-slate-600">{t('totalPaid')}</p>
+              <p className="text-3xl font-bold text-slate-900">
                 {registrations[0]?.currency || '€'}{formatPriceWithoutZeros(totalPaid)}
               </p>
             </div>
@@ -363,69 +363,69 @@ export default function AdminParticipantDetailPage() {
         <div className="bg-white rounded-lg shadow p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">{t('loyaltyPoints')}</p>
-              <p className="text-3xl font-bold text-purple-600">{participant.loyalty_points}</p>
+              <p className="text-sm text-slate-600">{t('loyaltyPoints')}</p>
+              <p className="text-3xl font-bold text-indigo-700">{participant.loyalty_points}</p>
             </div>
-            <Award className="w-10 h-10 text-purple-500" />
+            <Award className="w-10 h-10 text-indigo-600" />
           </div>
         </div>
       </div>
 
       {/* Registrations Table */}
       <div className="bg-white rounded-lg shadow overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-200">
-          <h2 className="text-xl font-bold text-gray-900">{t('registrationHistory')}</h2>
+        <div className="px-6 py-4 border-b border-slate-200">
+          <h2 className="text-xl font-bold text-slate-900">{t('registrationHistory')}</h2>
         </div>
 
         {registrations.length === 0 ? (
-          <div className="text-center py-12 text-gray-500">
+          <div className="text-center py-12 text-slate-500">
             {t('noRegistrationsYet')}
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-slate-200">
+              <thead className="bg-slate-50">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                     {t('regNumber')}
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                     {t('conference')}
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                     {t('date')}
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                     {t('status')}
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                     {t('payment')}
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                     {t('amount')}
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                     {t('checkIn')}
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-white divide-y divide-slate-200">
                 {registrations.map((reg) => (
-                  <tr key={reg.id} className="hover:bg-gray-50">
+                  <tr key={reg.id} className="hover:bg-slate-50">
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="font-mono text-sm font-semibold text-blue-600">
+                      <span className="font-mono text-sm font-semibold text-indigo-700">
                         {reg.registration_number || 'N/A'}
                       </span>
                     </td>
                     <td className="px-6 py-4">
                       <div>
-                        <div className="font-medium text-gray-900">{reg.conference.name}</div>
+                        <div className="font-medium text-slate-900">{reg.conference.name}</div>
                         {reg.conference.event_type && (
-                          <div className="text-xs text-gray-500 capitalize">{reg.conference.event_type}</div>
+                          <div className="text-xs text-slate-500 capitalize">{reg.conference.event_type}</div>
                         )}
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
                       {new Date(reg.registered_at).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
@@ -434,14 +434,14 @@ export default function AdminParticipantDetailPage() {
                     <td className="px-6 py-4 whitespace-nowrap">
                       {getPaymentStatusBadge(reg.payment_status)}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
                       {reg.amount_paid ? `${reg.currency || '€'}${formatPriceWithoutZeros(reg.amount_paid)}` : '-'}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       {reg.checked_in ? (
                         <CheckCircle className="w-5 h-5 text-green-500" />
                       ) : (
-                        <XCircle className="w-5 h-5 text-gray-300" />
+                        <XCircle className="w-5 h-5 text-slate-300" />
                       )}
                     </td>
                   </tr>
@@ -455,15 +455,15 @@ export default function AdminParticipantDetailPage() {
       {/* Loyalty Discounts */}
       {discounts.length > 0 && (
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">{t('loyaltyDiscounts')}</h2>
+          <h2 className="text-xl font-bold text-slate-900 mb-4">{t('loyaltyDiscounts')}</h2>
           <div className="space-y-3">
             {discounts.map((discount) => (
-              <div key={discount.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+              <div key={discount.id} className="flex items-center justify-between p-4 bg-slate-50 rounded-lg">
                 <div>
-                  <p className="font-medium text-gray-900 capitalize">
+                  <p className="font-medium text-slate-900 capitalize">
                     {discount.discount_type.replace('_', ' ')}
                   </p>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-slate-600">
                     {discount.discount_percentage && `${discount.discount_percentage}% off`}
                     {discount.discount_amount && `€${discount.discount_amount} off`}
                   </p>
@@ -474,11 +474,11 @@ export default function AdminParticipantDetailPage() {
                       {t('applied')}
                     </span>
                   ) : (
-                    <span className="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
+                    <span className="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-slate-100 text-slate-800">
                       {t('available')}
                     </span>
                   )}
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs text-slate-500 mt-1">
                     {new Date(discount.created_at).toLocaleDateString()}
                   </p>
                 </div>

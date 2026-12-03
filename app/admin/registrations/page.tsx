@@ -677,14 +677,14 @@ function RegistrationsPageContent() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center max-w-md">
-          <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <AlertCircle className="w-10 h-10 text-blue-600" />
+          <div className="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <AlertCircle className="w-10 h-10 text-indigo-700" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-3">{tDashboard('noConferenceSelected')}</h2>
-          <p className="text-gray-600 mb-6">{t('noConference')}</p>
+          <h2 className="text-2xl font-bold text-slate-900 mb-3">{tDashboard('noConferenceSelected')}</h2>
+          <p className="text-slate-600 mb-6">{t('noConference')}</p>
           <Link
             href="/admin/conferences"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-700 text-white rounded-lg font-semibold hover:bg-indigo-800 transition-all shadow-none"
           >
             {tConferences('title')}
           </Link>
@@ -696,7 +696,7 @@ function RegistrationsPageContent() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-700"></div>
       </div>
     )
   }
@@ -705,15 +705,15 @@ function RegistrationsPageContent() {
     <div>
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold text-gray-900">{t('title')}</h2>
-          <p className="mt-2 text-gray-600">{t('subtitle')}</p>
+          <h2 className="text-3xl font-bold text-slate-900">{t('title')}</h2>
+          <p className="mt-2 text-slate-600">{t('subtitle')}</p>
         </div>
         <div className="flex gap-2">
           {/* Export Dropdown Menu */}
           <div className="relative">
             <button
               onClick={() => setExportMenuOpen(!exportMenuOpen)}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2 shadow-sm"
+              className="px-4 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors flex items-center gap-2 shadow-none"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -730,47 +730,47 @@ function RegistrationsPageContent() {
                   className="fixed inset-0 z-10"
                   onClick={() => setExportMenuOpen(false)}
                 />
-                <div className="absolute right-0 mt-2 w-72 bg-white rounded-lg shadow-lg border border-gray-200 z-20">
+                <div className="absolute right-0 mt-2 w-72 bg-white rounded-lg shadow-none border border-slate-200 z-20">
                   <div className="py-1">
                     {/* Quick Export Section - Basic Contacts Only */}
-                    <div className="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider bg-gray-50">
+                    <div className="px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider bg-slate-50">
                       {t('quickExportBasic')}
                     </div>
                     <button
                       onClick={exportBasicContactsCSV}
-                      className="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 flex items-center gap-3"
+                      className="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-indigo-50 flex items-center gap-3"
                     >
-                      <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5 text-indigo-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
                       </svg>
                       <div>
-                        <div className="font-medium text-gray-900">{t('contactsCsv')}</div>
-                        <div className="text-xs text-gray-500">{t('contactsCsvDesc')}</div>
+                        <div className="font-medium text-slate-900">{t('contactsCsv')}</div>
+                        <div className="text-xs text-slate-500">{t('contactsCsvDesc')}</div>
                       </div>
                     </button>
                     <button
                       onClick={exportBasicContactsExcel}
-                      className="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-green-50 flex items-center gap-3"
+                      className="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-green-50 flex items-center gap-3"
                     >
                       <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                       </svg>
                       <div>
-                        <div className="font-medium text-gray-900">{t('contactsExcel')}</div>
-                        <div className="text-xs text-gray-500">{t('contactsCsvDesc')}</div>
+                        <div className="font-medium text-slate-900">{t('contactsExcel')}</div>
+                        <div className="text-xs text-slate-500">{t('contactsCsvDesc')}</div>
                       </div>
                     </button>
 
                     {/* Divider */}
-                    <div className="my-1 border-t border-gray-200"></div>
+                    <div className="my-1 border-t border-slate-200"></div>
 
                     {/* Full Export Section - All Data */}
-                    <div className="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider bg-gray-50">
+                    <div className="px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider bg-slate-50">
                       {t('fullExportAll')}
                     </div>
                     <button
                       onClick={exportToCSV}
-                      className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
+                      className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -779,7 +779,7 @@ function RegistrationsPageContent() {
                     </button>
                     <button
                       onClick={exportToExcel}
-                      className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
+                      className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -788,7 +788,7 @@ function RegistrationsPageContent() {
                     </button>
                     <button
                       onClick={exportToGoogleSheets}
-                      className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
+                      className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -805,7 +805,7 @@ function RegistrationsPageContent() {
             <a
               href="/api/admin/backup?format=csv"
               download
-              className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2 shadow-sm"
+              className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2 shadow-none"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -822,8 +822,8 @@ function RegistrationsPageContent() {
         </div>
       )}
 
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200">
-        <div className="p-6 border-b border-gray-200">
+      <div className="bg-white rounded-lg shadow-none border border-slate-200">
+        <div className="p-6 border-b border-slate-200">
           <div className="flex flex-col sm:flex-row gap-4">
             <div className="flex-1">
               <div className="relative">
@@ -832,10 +832,10 @@ function RegistrationsPageContent() {
                   placeholder={t('searchPlaceholder')}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                 />
                 <svg
-                  className="absolute left-3 top-2.5 w-5 h-5 text-gray-400"
+                  className="absolute left-3 top-2.5 w-5 h-5 text-slate-400"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -847,7 +847,7 @@ function RegistrationsPageContent() {
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
             >
               <option value="all">{t('allStatuses')}</option>
               <option value="pending">{t('pendingPayment')}</option>
@@ -857,7 +857,7 @@ function RegistrationsPageContent() {
             <select
               value={filterAccommodation}
               onChange={(e) => setFilterAccommodation(e.target.value as AccommodationFilter)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
             >
               <option value="all">{t('filterAccommodationAll')}</option>
               <option value="with_hotel">{t('filterAccommodationWithHotel')}</option>
@@ -869,14 +869,14 @@ function RegistrationsPageContent() {
 
         {/* Bulk Actions Toolbar */}
         {selectedIds.size > 0 && (
-          <div className="bg-blue-50 border-b border-blue-200 px-6 py-3 flex items-center justify-between">
+          <div className="bg-indigo-50 border-b border-indigo-200 px-6 py-3 flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <span className="text-sm font-medium text-blue-900">
+              <span className="text-sm font-medium text-indigo-900">
                 {t('selectedCount', { count: selectedIds.size })}
               </span>
               <button
                 onClick={() => setSelectedIds(new Set())}
-                className="text-sm text-blue-600 hover:text-blue-700"
+                className="text-sm text-indigo-700 hover:text-indigo-700"
               >
                 {t('clearSelection')}
               </button>
@@ -885,7 +885,7 @@ function RegistrationsPageContent() {
               <div className="relative">
                 <button
                   onClick={() => setBulkActionMenuOpen(!bulkActionMenuOpen)}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2 text-sm"
+                  className="px-4 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors flex items-center gap-2 text-sm"
                   disabled={bulkProcessing}
                 >
                   {t('bulkActions')}
@@ -899,24 +899,24 @@ function RegistrationsPageContent() {
                       className="fixed inset-0 z-10"
                       onClick={() => setBulkActionMenuOpen(false)}
                     />
-                    <div className="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-200 z-20">
+                    <div className="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-none border border-slate-200 z-20">
                       <div className="py-1">
                         <button
                           onClick={() => {
                             setBulkEmailModalOpen(true)
                             setBulkActionMenuOpen(false)
                           }}
-                          className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
+                          className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2"
                         >
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                           </svg>
                           {t('sendEmail')}
                         </button>
-                        <div className="border-t border-gray-200 my-1" />
+                        <div className="border-t border-slate-200 my-1" />
                         <button
                           onClick={() => handleBulkUpdateStatus('paid')}
-                          className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
+                          className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2"
                           disabled={bulkProcessing}
                         >
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -926,7 +926,7 @@ function RegistrationsPageContent() {
                         </button>
                         <button
                           onClick={() => handleBulkUpdateStatus('pending')}
-                          className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
+                          className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2"
                           disabled={bulkProcessing}
                         >
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -936,7 +936,7 @@ function RegistrationsPageContent() {
                         </button>
                         <button
                           onClick={() => handleBulkUpdateStatus('not_required')}
-                          className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
+                          className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2"
                           disabled={bulkProcessing}
                         >
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -944,10 +944,10 @@ function RegistrationsPageContent() {
                           </svg>
                           {t('markAsNotRequired')}
                         </button>
-                        <div className="border-t border-gray-200 my-1" />
+                        <div className="border-t border-slate-200 my-1" />
                         <button
                           onClick={handleBulkExport}
-                          className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
+                          className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2"
                         >
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -975,70 +975,70 @@ function RegistrationsPageContent() {
         )}
 
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+          <table className="min-w-full divide-y divide-slate-200">
+            <thead className="bg-slate-50">
               <tr>
                 <th className="px-6 py-3 text-left">
                   <input
                     type="checkbox"
                     checked={selectedIds.size === filteredRegistrations.length && filteredRegistrations.length > 0}
                     onChange={toggleSelectAll}
-                    className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    className="rounded border-slate-300 text-indigo-700 focus:ring-indigo-500"
                   />
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                   {t('regNumber')}
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                   {t('details')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                   {t('name')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                   {t('email')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                   {t('phone')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                   {t('country')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                   {t('institution')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                   {t('arrival')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                   {t('departure')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                   {t('hotel')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                   {t('payment')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                   {t('paymentMethod')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                   {t('status')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                   {t('checkIn')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                   {t('qrCode')}
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-white divide-y divide-slate-200">
               {filteredRegistrations.length === 0 ? (
                 <tr>
-                  <td colSpan={15} className="px-6 py-12 text-center text-gray-500">
+                  <td colSpan={15} className="px-6 py-12 text-center text-slate-500">
                     <svg
-                      className="mx-auto h-12 w-12 text-gray-400"
+                      className="mx-auto h-12 w-12 text-slate-400"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -1055,17 +1055,17 @@ function RegistrationsPageContent() {
                 </tr>
               ) : (
                 filteredRegistrations.map((reg) => (
-                  <tr key={reg.id} className="hover:bg-gray-50 transition-colors">
+                  <tr key={reg.id} className="hover:bg-slate-50 transition-colors">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <input
                         type="checkbox"
                         checked={selectedIds.has(reg.id)}
                         onChange={() => toggleSelect(reg.id)}
-                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                        className="rounded border-slate-300 text-indigo-700 focus:ring-indigo-500"
                       />
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="font-mono text-sm font-semibold text-blue-600">
+                      <span className="font-mono text-sm font-semibold text-indigo-700">
                         {reg.registration_number || '-'}
                       </span>
                     </td>
@@ -1073,7 +1073,7 @@ function RegistrationsPageContent() {
                       <button
                         type="button"
                         onClick={() => setDetailRegistration(reg)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition-colors"
                         title={t('viewDetails')}
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1084,31 +1084,31 @@ function RegistrationsPageContent() {
                       </button>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm font-medium text-gray-900">
+                      <div className="text-sm font-medium text-slate-900">
                         {reg.firstName || ''} {reg.lastName || ''}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-500">{reg.email || '-'}</div>
+                      <div className="text-sm text-slate-500">{reg.email || '-'}</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-500">{reg.phone || '-'}</div>
+                      <div className="text-sm text-slate-500">{reg.phone || '-'}</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-500">{reg.country || '-'}</div>
+                      <div className="text-sm text-slate-500">{reg.country || '-'}</div>
                     </td>
                     <td className="px-6 py-4">
-                      <div className="text-sm text-gray-500 max-w-xs truncate" title={reg.institution || ''}>
+                      <div className="text-sm text-slate-500 max-w-xs truncate" title={reg.institution || ''}>
                         {reg.institution || '-'}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-slate-500">
                         {reg.arrivalDate ? new Date(reg.arrivalDate).toLocaleDateString() : '-'}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-slate-500">
                         {reg.departureDate ? new Date(reg.departureDate).toLocaleDateString() : '-'}
                       </div>
                     </td>
@@ -1118,9 +1118,9 @@ function RegistrationsPageContent() {
                         if (acc.hasHotelSelection && acc.hotelName) {
                           return (
                             <div className="text-sm">
-                              <div className="font-medium text-gray-900">{acc.hotelName}</div>
+                              <div className="font-medium text-slate-900">{acc.hotelName}</div>
                               {acc.numberOfNights != null && (
-                                <div className="text-xs text-gray-500">
+                                <div className="text-xs text-slate-500">
                                   {acc.numberOfNights} {t('nights')}
                                 </div>
                               )}
@@ -1134,14 +1134,14 @@ function RegistrationsPageContent() {
                             </span>
                           )
                         }
-                        return <span className="text-gray-400 text-sm">-</span>
+                        return <span className="text-slate-400 text-sm">-</span>
                       })()}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       {reg.paymentRequired ? (
-                        <span className="text-blue-600 text-sm">{t('yes')}</span>
+                        <span className="text-indigo-700 text-sm">{t('yes')}</span>
                       ) : (
-                        <span className="text-gray-400 text-sm">{t('no')}</span>
+                        <span className="text-slate-400 text-sm">{t('no')}</span>
                       )}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
@@ -1175,7 +1175,7 @@ function RegistrationsPageContent() {
                                   showError(error instanceof Error ? error.message : t('viewProof'))
                                 })
                               }}
-                              className="text-xs text-blue-600 hover:text-blue-800 underline"
+                              className="text-xs text-indigo-700 hover:text-indigo-800 underline"
                             >
                               {t('viewProof')}
                             </button>
@@ -1193,7 +1193,7 @@ function RegistrationsPageContent() {
                             <button
                               onClick={() => handleConfirmBankPayment(reg, false)}
                               disabled={confirmingPaymentId === reg.id}
-                              className="text-xs font-medium text-gray-500 hover:text-red-700 disabled:opacity-50"
+                              className="text-xs font-medium text-slate-500 hover:text-red-700 disabled:opacity-50"
                             >
                               {t('undoBankPaymentConfirmation')}
                             </button>
@@ -1206,7 +1206,7 @@ function RegistrationsPageContent() {
                         {reg.checkedIn ? t('checkedIn') : t('notCheckedIn')}
                       </StatusBadge>
                       {reg.checkedInAt && (
-                        <p className="text-xs text-gray-500 mt-1">
+                        <p className="text-xs text-slate-500 mt-1">
                           {new Date(reg.checkedInAt).toLocaleString()}
                         </p>
                       )}
@@ -1217,7 +1217,7 @@ function RegistrationsPageContent() {
                           setSelectedQRRegistration(reg)
                           setQrModalOpen(true)
                         }}
-                        className="text-blue-600 hover:text-blue-900 flex items-center gap-1"
+                        className="text-indigo-700 hover:text-indigo-900 flex items-center gap-1"
                         title={t('viewQrCode')}
                       >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1233,8 +1233,8 @@ function RegistrationsPageContent() {
           </table>
         </div>
 
-        <div className="px-6 py-4 border-t border-gray-200 bg-gray-50 flex items-center justify-between flex-wrap gap-4">
-          <p className="text-sm text-gray-600">
+        <div className="px-6 py-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between flex-wrap gap-4">
+          <p className="text-sm text-slate-600">
             {t('showingCount', {
               filtered: filteredRegistrations.length,
               total: totalCount,
@@ -1246,18 +1246,18 @@ function RegistrationsPageContent() {
                 type="button"
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page <= 1}
-                className="px-3 py-1.5 border border-gray-300 rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+                className="px-3 py-1.5 border border-slate-300 rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50"
               >
                 {c('previous')}
               </button>
-              <span className="text-sm text-gray-600">
+              <span className="text-sm text-slate-600">
                 {c('page')} {page} / {Math.ceil(totalCount / pageSize)}
               </span>
               <button
                 type="button"
                 onClick={() => setPage((p) => Math.min(Math.ceil(totalCount / pageSize), p + 1))}
                 disabled={page >= Math.ceil(totalCount / pageSize)}
-                className="px-3 py-1.5 border border-gray-300 rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+                className="px-3 py-1.5 border border-slate-300 rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50"
               >
                 {c('next')}
               </button>
@@ -1269,15 +1269,15 @@ function RegistrationsPageContent() {
       {/* Bulk Email Modal */}
       {bulkEmailModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
-            <div className="px-6 py-4 border-b border-gray-200">
-              <h3 className="text-lg font-semibold text-gray-900">
+          <div className="bg-white rounded-lg shadow-none max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div className="px-6 py-4 border-b border-slate-200">
+              <h3 className="text-lg font-semibold text-slate-900">
                 {t('sendEmailToCount', { count: selectedIds.size })}
               </h3>
             </div>
             <div className="px-6 py-4 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-slate-700 mb-2">
                   {t('emailType')}
                 </label>
                 <select
@@ -1287,7 +1287,7 @@ function RegistrationsPageContent() {
                       e.target.value as 'payment_reminder' | 'pre_conference_reminder' | 'event_details'
                     )
                   }
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 >
                   <option value="payment_reminder">{t('paymentReminder')}</option>
                   <option value="pre_conference_reminder">{t('preConferenceReminder')}</option>
@@ -1298,7 +1298,7 @@ function RegistrationsPageContent() {
               {(bulkEmailType === 'pre_conference_reminder' || bulkEmailType === 'event_details') && (
                 <>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-slate-700 mb-2">
                       {t('conferenceDate')}
                     </label>
                     <input
@@ -1308,11 +1308,11 @@ function RegistrationsPageContent() {
                         setBulkEmailData({ ...bulkEmailData, conferenceDate: e.target.value })
                       }
                       placeholder={t('conferenceDatePlaceholder')}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-slate-700 mb-2">
                       {t('conferenceLocation')}
                     </label>
                     <input
@@ -1322,11 +1322,11 @@ function RegistrationsPageContent() {
                         setBulkEmailData({ ...bulkEmailData, conferenceLocation: e.target.value })
                       }
                       placeholder={t('conferenceLocationPlaceholder')}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-slate-700 mb-2">
                       {t('conferenceProgram')}
                     </label>
                     <textarea
@@ -1336,14 +1336,14 @@ function RegistrationsPageContent() {
                       }
                       placeholder={t('conferenceProgramPlaceholder')}
                       rows={4}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                 </>
               )}
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-slate-700 mb-2">
                   {t('customMessageOptional')}
                 </label>
                 <textarea
@@ -1353,11 +1353,11 @@ function RegistrationsPageContent() {
                   }
                   placeholder={t('customMessagePlaceholder')}
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
             </div>
-            <div className="px-6 py-4 border-t border-gray-200 flex justify-end gap-3">
+            <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
               <button
                 onClick={() => {
                   setBulkEmailModalOpen(false)
@@ -1368,14 +1368,14 @@ function RegistrationsPageContent() {
                     conferenceProgram: '',
                   })
                 }}
-                className="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+                className="px-4 py-2 text-slate-700 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors"
                 disabled={bulkProcessing}
               >
                 {t('cancel')}
               </button>
               <button
                 onClick={handleBulkSendEmail}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
+                className="px-4 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors flex items-center gap-2"
                 disabled={bulkProcessing}
               >
                 {bulkProcessing ? (
@@ -1424,15 +1424,15 @@ function RegistrationsPageContent() {
       {/* QR Code Modal */}
       {qrModalOpen && selectedQRRegistration && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
-            <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-gray-900">QR Code</h3>
+          <div className="bg-white rounded-lg shadow-none max-w-md w-full mx-4">
+            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+              <h3 className="text-lg font-semibold text-slate-900">QR Code</h3>
               <button
                 onClick={() => {
                   setQrModalOpen(false)
                   setSelectedQRRegistration(null)
                 }}
-                className="text-gray-400 hover:text-gray-600"
+                className="text-slate-400 hover:text-slate-600"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -1441,12 +1441,12 @@ function RegistrationsPageContent() {
             </div>
             <div className="px-6 py-6 text-center">
               <div className="mb-4">
-                <p className="text-sm font-medium text-gray-900">
+                <p className="text-sm font-medium text-slate-900">
                   {selectedQRRegistration.firstName} {selectedQRRegistration.lastName}
                 </p>
-                <p className="text-sm text-gray-500">{selectedQRRegistration.email}</p>
+                <p className="text-sm text-slate-500">{selectedQRRegistration.email}</p>
               </div>
-              <div className="flex justify-center mb-4 p-4 bg-gray-50 rounded-lg">
+              <div className="flex justify-center mb-4 p-4 bg-slate-50 rounded-lg">
                 <QRCodeSVG
                   value={selectedQRRegistration.id}
                   size={200}
@@ -1454,7 +1454,7 @@ function RegistrationsPageContent() {
                   includeMargin={true}
                 />
               </div>
-              <p className="text-xs text-gray-500 mb-4">
+              <p className="text-xs text-slate-500 mb-4">
                 {t('registrationId')} {selectedQRRegistration.id}
               </p>
               <div className="flex gap-3">
@@ -1463,7 +1463,7 @@ function RegistrationsPageContent() {
                     navigator.clipboard.writeText(selectedQRRegistration.id)
                     showSuccess(t('idCopied'))
                   }}
-                  className="flex-1 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-sm"
+                  className="flex-1 px-4 py-2 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors text-sm"
                 >
                   {t('copyId')}
                 </button>
@@ -1472,7 +1472,7 @@ function RegistrationsPageContent() {
                     setQrModalOpen(false)
                     setSelectedQRRegistration(null)
                   }}
-                  className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
+                  className="flex-1 px-4 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors text-sm"
                 >
                   {t('close')}
                 </button>
@@ -1492,7 +1492,7 @@ export default function RegistrationsPage() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center h-64">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-700"></div>
         </div>
       }
     >

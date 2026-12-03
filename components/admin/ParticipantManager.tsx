@@ -115,7 +115,7 @@ export default function ParticipantManager({
   const parseMarkdownToHtml = (text: string): string => {
     return text.replace(
       /\[([^\]]+)\]\(([^)]+)\)/g,
-      '<a href="$2" class="text-blue-600 hover:text-blue-800 underline" target="_blank" rel="noopener noreferrer">$1</a>'
+      '<a href="$2" class="text-indigo-700 hover:text-indigo-800 underline" target="_blank" rel="noopener noreferrer">$1</a>'
     )
   }
 
@@ -167,8 +167,8 @@ export default function ParticipantManager({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Users className="w-5 h-5 text-gray-600" />
-          <h3 className="text-lg font-semibold text-gray-900">
+          <Users className="w-5 h-5 text-slate-600" />
+          <h3 className="text-lg font-semibold text-slate-900">
             {t('participantsSectionTitle')} ({participants.length}/{maxParticipants})
           </h3>
         </div>
@@ -177,7 +177,7 @@ export default function ParticipantManager({
             <button
               type="button"
               onClick={() => addParticipant(false)}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
+              className="flex items-center gap-2 px-4 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors text-sm font-medium"
             >
               <Plus className="w-4 h-4" />
               {t('addParticipant', { label: displayLabel })}
@@ -204,27 +204,27 @@ export default function ParticipantManager({
         {participants.map((participant, index) => (
           <div
             key={index}
-            className="border border-gray-200 rounded-lg overflow-hidden bg-white"
+            className="border border-slate-200 rounded-lg overflow-hidden bg-white"
           >
             {/* Participant Header */}
             <div
-              className="flex items-center justify-between p-4 bg-gray-50 cursor-pointer hover:bg-gray-100 transition-colors"
+              className="flex items-center justify-between p-4 bg-slate-50 cursor-pointer hover:bg-slate-100 transition-colors"
               onClick={() =>
                 setExpandedParticipant(expandedParticipant === index ? -1 : index)
               }
             >
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-semibold text-sm">
+                <div className="w-8 h-8 bg-indigo-700 text-white rounded-full flex items-center justify-center font-semibold text-sm">
                   {index + 1}
                 </div>
                 <div>
-                  <p className="font-medium text-gray-900">
+                  <p className="font-medium text-slate-900">
                     {getParticipantDisplayName(
                       participant,
                       `${displayLabel} ${index + 1}`
                     )}
                     {participant.isAccompanying && (
-                      <span className="ml-2 text-xs font-semibold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full">
+                      <span className="ml-2 text-xs font-semibold text-violet-700 bg-indigo-50 px-2 py-0.5 rounded-full">
                         {t('accompanyingPersonBadge')}
                       </span>
                     )}
@@ -232,7 +232,7 @@ export default function ParticipantManager({
                   {participant.isAccompanying &&
                     participant.accompanyingForIndex != null &&
                     participants[participant.accompanyingForIndex] && (
-                      <p className="text-xs text-violet-600 mt-0.5">
+                      <p className="text-xs text-indigo-700 mt-0.5">
                         {t('accompanyingPersonFor', {
                           name: getParticipantDisplayName(
                             participants[participant.accompanyingForIndex],
@@ -243,7 +243,7 @@ export default function ParticipantManager({
                     )}
                   {(() => {
                     const email = participant.customFields?.['email'] || participant.customFields?.['Email'] || ''
-                    return email ? <p className="text-sm text-gray-500">{email}</p> : null
+                    return email ? <p className="text-sm text-slate-500">{email}</p> : null
                   })()}
                 </div>
               </div>
@@ -263,7 +263,7 @@ export default function ParticipantManager({
                   </button>
                 )}
                 <svg
-                  className={`w-5 h-5 text-gray-400 transition-transform ${
+                  className={`w-5 h-5 text-slate-400 transition-transform ${
                     expandedParticipant === index ? 'rotate-180' : ''
                   }`}
                   fill="none"
@@ -284,7 +284,7 @@ export default function ParticipantManager({
             {expandedParticipant === index && (
               <div className="p-4 space-y-4">
                 {allowMultiple && participants.length > 1 && (
-                  <div className="rounded-lg border border-violet-100 bg-violet-50/60 p-4 space-y-3">
+                  <div className="rounded-lg border border-violet-100 bg-indigo-50/60 p-4 space-y-3">
                     <label className="flex items-start gap-3 cursor-pointer">
                       <input
                         type="checkbox"
@@ -307,13 +307,13 @@ export default function ParticipantManager({
                             })
                           }
                         }}
-                        className="mt-1 w-4 h-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500"
+                        className="mt-1 w-4 h-4 rounded border-slate-300 text-indigo-700 focus:ring-violet-500"
                       />
                       <span>
-                        <span className="block text-sm font-semibold text-gray-900">
+                        <span className="block text-sm font-semibold text-slate-900">
                           {t('accompanyingPersonLabel')}
                         </span>
-                        <span className="block text-xs text-gray-600 mt-0.5">
+                        <span className="block text-xs text-slate-600 mt-0.5">
                           {t('accompanyingPersonHelp')}
                         </span>
                       </span>
@@ -321,7 +321,7 @@ export default function ParticipantManager({
 
                     {participant.isAccompanying && (
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                        <label className="block text-sm font-medium text-slate-700 mb-1.5">
                           {t('accompanyingPersonForLabel')}
                         </label>
                         <select
@@ -338,7 +338,7 @@ export default function ParticipantManager({
                                   : parseInt(e.target.value, 10),
                             })
                           }
-                          className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-sm"
+                          className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white text-sm"
                           required
                         >
                           <option value="">{t('selectMainParticipant')}</option>
@@ -373,10 +373,10 @@ export default function ParticipantManager({
                       // Section separator: heading only, no input, never required
                       if (field.type === 'separator') {
                         return (
-                          <div key={field.id} className="pt-2 pb-1 border-t border-gray-200 first:border-t-0 first:pt-0">
-                            <h4 className="text-base font-bold text-gray-900">{displayLabel}</h4>
+                          <div key={field.id} className="pt-2 pb-1 border-t border-slate-200 first:border-t-0 first:pt-0">
+                            <h4 className="text-base font-bold text-slate-900">{displayLabel}</h4>
                             {field.description && (
-                              <p className="text-xs text-gray-500 mt-1">{field.description}</p>
+                              <p className="text-xs text-slate-500 mt-1">{field.description}</p>
                             )}
                           </div>
                         )
@@ -388,12 +388,12 @@ export default function ParticipantManager({
 
                       return (
                         <div key={field.id}>
-                          <label className="block text-sm font-semibold text-gray-700 mb-2">
+                          <label className="block text-sm font-semibold text-slate-700 mb-2">
                             {displayLabel}
                             {field.required && <span className="text-red-500 ml-1">*</span>}
                           </label>
                           {field.description && (
-                            <p className="text-xs text-gray-500 mb-2">{field.description}</p>
+                            <p className="text-xs text-slate-500 mb-2">{field.description}</p>
                           )}
 
                           {/* Text Input */}
@@ -406,7 +406,7 @@ export default function ParticipantManager({
                                 updateParticipant(index, field.name, e.target.value)
                               }
                               placeholder={field.placeholder}
-                              className="w-full px-4 py-3 rounded-lg border border-gray-400 bg-white text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                              className="w-full px-4 py-3 rounded-lg border border-slate-400 bg-white text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                             />
                           )}
 
@@ -420,7 +420,7 @@ export default function ParticipantManager({
                               }
                               placeholder={field.placeholder}
                               rows={4}
-                              className="w-full px-4 py-3 rounded-lg border border-gray-400 bg-white text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                              className="w-full px-4 py-3 rounded-lg border border-slate-400 bg-white text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                             />
                           )}
 
@@ -434,7 +434,7 @@ export default function ParticipantManager({
                                 updateParticipant(index, field.name, e.target.value)
                               }
                               placeholder={field.placeholder}
-                              className="w-full px-4 py-3 rounded-lg border border-gray-400 bg-white text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                              className="w-full px-4 py-3 rounded-lg border border-slate-400 bg-white text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                             />
                           )}
 
@@ -448,7 +448,7 @@ export default function ParticipantManager({
                                 updateParticipant(index, field.name, e.target.value)
                               }
                               placeholder={field.placeholder}
-                              className="w-full px-4 py-3 rounded-lg border border-gray-400 bg-white text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                              className="w-full px-4 py-3 rounded-lg border border-slate-400 bg-white text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                             />
                           )}
 
@@ -464,7 +464,7 @@ export default function ParticipantManager({
                               placeholder={field.placeholder}
                               min={field.validation?.min}
                               max={field.validation?.max}
-                              className="w-full px-4 py-3 rounded-lg border border-gray-400 bg-white text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                              className="w-full px-4 py-3 rounded-lg border border-slate-400 bg-white text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                             />
                           )}
 
@@ -477,7 +477,7 @@ export default function ParticipantManager({
                               onChange={(e) =>
                                 updateParticipant(index, field.name, e.target.value)
                               }
-                              className="w-full px-4 py-3 rounded-lg border border-gray-400 bg-white text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                              className="w-full px-4 py-3 rounded-lg border border-slate-400 bg-white text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                             />
                           )}
 
@@ -489,7 +489,7 @@ export default function ParticipantManager({
                               onChange={(e) =>
                                 updateParticipant(index, field.name, e.target.value)
                               }
-                              className="w-full px-4 py-3 rounded-lg border border-gray-400 bg-white text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                              className="w-full px-4 py-3 rounded-lg border border-slate-400 bg-white text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                             >
                               <option value="">{t('selectPlaceholder')}</option>
                               {field.options.map((option) => {
@@ -520,11 +520,11 @@ export default function ParticipantManager({
                                         updateParticipant(index, field.name, e.target.value)
                                       }
                                       required={field.required}
-                                      className="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                                      className="w-4 h-4 text-indigo-700 border-slate-300 focus:ring-indigo-500"
                                     />
                                     <label
                                       htmlFor={`${field.name}-${index}-${trimmed}`}
-                                      className="ml-2 text-sm text-gray-700"
+                                      className="ml-2 text-sm text-slate-700"
                                     >
                                       {trimmed}
                                     </label>
@@ -545,11 +545,11 @@ export default function ParticipantManager({
                                   updateParticipant(index, field.name, e.target.checked)
                                 }
                                 required={field.required}
-                                className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 mt-1 flex-shrink-0"
+                                className="w-4 h-4 text-indigo-700 border-slate-300 rounded focus:ring-indigo-500 mt-1 flex-shrink-0"
                               />
                               <label 
                                 htmlFor={`${field.name}-${index}`}
-                                className="text-sm text-gray-700 cursor-pointer"
+                                className="text-sm text-slate-700 cursor-pointer"
                                 dangerouslySetInnerHTML={{ 
                                   __html: parseMarkdownToHtml(field.placeholder || displayLabel)
                                 }}
@@ -569,10 +569,10 @@ export default function ParticipantManager({
                                 placeholder={field.placeholder}
                                 rows={8}
                                 maxLength={field.validation?.maxLength}
-                                className="w-full px-4 py-3 rounded-lg border border-gray-400 bg-white text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                className="w-full px-4 py-3 rounded-lg border border-slate-400 bg-white text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                               />
                               {field.validation?.maxLength && (
-                                <p className="text-xs text-gray-500 mt-1 text-right">
+                                <p className="text-xs text-slate-500 mt-1 text-right">
                                   {String(fieldValue).length} / {field.validation.maxLength}
                                 </p>
                               )}
@@ -591,16 +591,16 @@ export default function ParticipantManager({
                                     const file = e.target.files?.[0]
                                     if (file) handleFileUpload(index, field, file)
                                   }}
-                                  className="w-full px-4 py-3 border-2 border-dashed border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white cursor-pointer file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed"
+                                  className="w-full px-4 py-3 border-2 border-dashed border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white cursor-pointer file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-700 file:text-white hover:file:bg-indigo-800 disabled:opacity-60 disabled:cursor-not-allowed"
                                 />
                               </div>
                               {field.fileTypes && field.fileTypes.length > 0 && (
-                                <p className="text-xs text-gray-500 mt-1">
+                                <p className="text-xs text-slate-500 mt-1">
                                   {t('allowedFileTypesHint', { types: field.fileTypes.join(', ') })}
                                 </p>
                               )}
                               {isUploading && (
-                                <div className="mt-2 flex items-center gap-2 text-sm text-blue-700">
+                                <div className="mt-2 flex items-center gap-2 text-sm text-indigo-700">
                                   <Loader2 className="w-4 h-4 animate-spin" />
                                   <span>{t('uploading')}</span>
                                 </div>
@@ -608,7 +608,7 @@ export default function ParticipantManager({
                               {!isUploading && fieldValue && (
                                 <div className="mt-2 p-3 bg-green-50 rounded-lg border border-green-200 flex items-center gap-2">
                                   <FileCheck className="w-4 h-4 text-green-600 flex-shrink-0" />
-                                  <span className="text-sm font-medium text-gray-900 truncate">
+                                  <span className="text-sm font-medium text-slate-900 truncate">
                                     {uploadedFileName || t('fileUploaded')}
                                   </span>
                                 </div>
@@ -620,7 +620,7 @@ export default function ParticipantManager({
                     })}
                   </div>
                 ) : (
-                  <div className="text-center py-8 text-gray-500">
+                  <div className="text-center py-8 text-slate-500">
                     <p>{t('noFieldsConfiguredParticipant')}</p>
                     <p className="text-sm mt-1">{t('addCustomFieldsInSettings')}</p>
                   </div>

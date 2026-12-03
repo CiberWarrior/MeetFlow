@@ -504,17 +504,17 @@ export default function InquiriesPage() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'new':
-        return 'bg-blue-100 text-blue-800 border-blue-200'
+        return 'bg-indigo-100 text-indigo-800 border-indigo-200'
       case 'contacted':
         return 'bg-yellow-100 text-yellow-800 border-yellow-200'
       case 'qualified':
-        return 'bg-purple-100 text-purple-800 border-purple-200'
+        return 'bg-indigo-100 text-indigo-800 border-indigo-200'
       case 'converted':
         return 'bg-green-100 text-green-800 border-green-200'
       case 'rejected':
         return 'bg-red-100 text-red-800 border-red-200'
       default:
-        return 'bg-gray-100 text-gray-800 border-gray-200'
+        return 'bg-slate-100 text-slate-800 border-slate-200'
     }
   }
 
@@ -527,9 +527,9 @@ export default function InquiriesPage() {
       case 'medium':
         return 'bg-yellow-100 text-yellow-800'
       case 'low':
-        return 'bg-blue-100 text-blue-800'
+        return 'bg-indigo-100 text-indigo-800'
       default:
-        return 'bg-gray-100 text-gray-800'
+        return 'bg-slate-100 text-slate-800'
     }
   }
 
@@ -547,7 +547,7 @@ export default function InquiriesPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-700"></div>
       </div>
     )
   }
@@ -555,45 +555,45 @@ export default function InquiriesPage() {
   return (
     <div>
       <div className="mb-8">
-        <h2 className="text-3xl font-bold text-gray-900">{t('title')}</h2>
-        <p className="mt-2 text-gray-600">{t('subtitle')}</p>
+        <h2 className="text-3xl font-bold text-slate-900">{t('title')}</h2>
+        <p className="mt-2 text-slate-600">{t('subtitle')}</p>
       </div>
 
       {/* Stats Grid */}
       {stats && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+          <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Inquiries</p>
-                <p className="text-3xl font-bold text-gray-900 mt-2">{stats.total_inquiries}</p>
+                <p className="text-sm font-medium text-slate-600">Total Inquiries</p>
+                <p className="text-3xl font-bold text-slate-900 mt-2">{stats.total_inquiries}</p>
               </div>
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                <Mail className="w-6 h-6 text-blue-600" />
+              <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                <Mail className="w-6 h-6 text-indigo-700" />
               </div>
             </div>
-            <p className="text-sm text-gray-500 mt-4">
+            <p className="text-sm text-slate-500 mt-4">
               {stats.inquiries_last_7_days} in last 7 days
             </p>
           </div>
 
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+          <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">New Inquiries</p>
-                <p className="text-3xl font-bold text-blue-600 mt-2">{stats.new_inquiries}</p>
+                <p className="text-sm font-medium text-slate-600">New Inquiries</p>
+                <p className="text-3xl font-bold text-indigo-700 mt-2">{stats.new_inquiries}</p>
               </div>
               <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
                 <Clock className="w-6 h-6 text-yellow-600" />
               </div>
             </div>
-            <p className="text-sm text-gray-500 mt-4">Awaiting response</p>
+            <p className="text-sm text-slate-500 mt-4">Awaiting response</p>
           </div>
 
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+          <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Conversion Rate</p>
+                <p className="text-sm font-medium text-slate-600">Conversion Rate</p>
                 <p className="text-3xl font-bold text-green-600 mt-2">
                   {stats.conversion_rate_percent || 0}%
                 </p>
@@ -602,41 +602,41 @@ export default function InquiriesPage() {
                 <TrendingUp className="w-6 h-6 text-green-600" />
               </div>
             </div>
-            <p className="text-sm text-gray-500 mt-4">
+            <p className="text-sm text-slate-500 mt-4">
               {stats.converted_inquiries} converted
             </p>
           </div>
 
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+          <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Avg Response Time</p>
-                <p className="text-3xl font-bold text-purple-600 mt-2">
+                <p className="text-sm font-medium text-slate-600">Avg Response Time</p>
+                <p className="text-3xl font-bold text-indigo-700 mt-2">
                   {stats.avg_response_time_hours?.toFixed(1) || 0}h
                 </p>
               </div>
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                <Clock className="w-6 h-6 text-purple-600" />
+              <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                <Clock className="w-6 h-6 text-indigo-700" />
               </div>
             </div>
-            <p className="text-sm text-gray-500 mt-4">Average response</p>
+            <p className="text-sm text-slate-500 mt-4">Average response</p>
           </div>
         </div>
       )}
 
       {/* Filters and Actions */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+      <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6 mb-6">
         <div className="flex flex-col md:flex-row gap-4">
           {/* Search */}
           <div className="flex-1">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
               <input
                 type="text"
                 placeholder={t('searchPlaceholder')}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
           </div>
@@ -645,7 +645,7 @@ export default function InquiriesPage() {
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
           >
             <option value="all">{t('allStatus')}</option>
             <option value="new">{t('new')}</option>
@@ -661,7 +661,7 @@ export default function InquiriesPage() {
           <select
             value={filterPriority}
             onChange={(e) => setFilterPriority(e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
           >
             <option value="all">{t('allPriority')}</option>
             <option value="urgent">{t('urgent')}</option>
@@ -682,10 +682,10 @@ export default function InquiriesPage() {
             </button>
 
             {exportMenuOpen && (
-              <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50">
+              <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-lg shadow-none border border-slate-200 py-2 z-50">
                 <button
                   onClick={exportToExcel}
-                  className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors flex items-center gap-3 group"
+                  className="w-full px-4 py-3 text-left hover:bg-slate-50 transition-colors flex items-center gap-3 group"
                 >
                   <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center group-hover:bg-green-200 transition-colors">
                     <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -693,44 +693,44 @@ export default function InquiriesPage() {
                     </svg>
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-900 text-sm">{t('exportExcel')}</p>
-                    <p className="text-xs text-gray-500">{t('exportExcelDesc')}</p>
+                    <p className="font-semibold text-slate-900 text-sm">{t('exportExcel')}</p>
+                    <p className="text-xs text-slate-500">{t('exportExcelDesc')}</p>
                   </div>
                 </button>
 
                 <button
                   onClick={exportToCSV}
-                  className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors flex items-center gap-3 group"
+                  className="w-full px-4 py-3 text-left hover:bg-slate-50 transition-colors flex items-center gap-3 group"
                 >
-                  <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center group-hover:bg-blue-200 transition-colors">
-                    <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center group-hover:bg-indigo-200 transition-colors">
+                    <svg className="w-5 h-5 text-indigo-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                     </svg>
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-900 text-sm">{t('exportCsv')}</p>
-                    <p className="text-xs text-gray-500">{t('exportCsvDesc')}</p>
+                    <p className="font-semibold text-slate-900 text-sm">{t('exportCsv')}</p>
+                    <p className="text-xs text-slate-500">{t('exportCsvDesc')}</p>
                   </div>
                 </button>
 
                 <button
                   onClick={exportToJSON}
-                  className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors flex items-center gap-3 group"
+                  className="w-full px-4 py-3 text-left hover:bg-slate-50 transition-colors flex items-center gap-3 group"
                 >
-                  <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center group-hover:bg-purple-200 transition-colors">
-                    <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center group-hover:bg-indigo-200 transition-colors">
+                    <svg className="w-5 h-5 text-indigo-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                     </svg>
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-900 text-sm">{t('exportJson')}</p>
-                    <p className="text-xs text-gray-500">{t('exportJsonDesc')}</p>
+                    <p className="font-semibold text-slate-900 text-sm">{t('exportJson')}</p>
+                    <p className="text-xs text-slate-500">{t('exportJsonDesc')}</p>
                   </div>
                 </button>
 
                 <button
                   onClick={copyToClipboard}
-                  className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors flex items-center gap-3 group"
+                  className="w-full px-4 py-3 text-left hover:bg-slate-50 transition-colors flex items-center gap-3 group"
                 >
                   <div className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center group-hover:bg-orange-200 transition-colors">
                     <svg className="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -738,13 +738,13 @@ export default function InquiriesPage() {
                     </svg>
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-900 text-sm">{t('copyToClipboard')}</p>
-                    <p className="text-xs text-gray-500">{t('copyToClipboardDesc')}</p>
+                    <p className="font-semibold text-slate-900 text-sm">{t('copyToClipboard')}</p>
+                    <p className="text-xs text-slate-500">{t('copyToClipboardDesc')}</p>
                   </div>
                 </button>
 
-                <div className="border-t border-gray-200 mt-2 pt-2 px-4 py-2">
-                  <p className="text-xs text-gray-500 flex items-center gap-2">
+                <div className="border-t border-slate-200 mt-2 pt-2 px-4 py-2">
+                  <p className="text-xs text-slate-500 flex items-center gap-2">
                     <Info className="w-3 h-3" />
                     {t('exportCount', { count: filteredInquiries.length })}
                   </p>
@@ -756,58 +756,58 @@ export default function InquiriesPage() {
       </div>
 
       {/* Inquiries Table */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+      <div className="bg-white rounded-lg shadow-none border border-slate-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
+            <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   {t('contact')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   {t('organization')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   {t('details')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   {t('status')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   {t('priority')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   {t('date')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   {t('actions')}
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200">
+            <tbody className="divide-y divide-slate-200">
               {filteredInquiries.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-6 py-12 text-center text-gray-500">
+                  <td colSpan={7} className="px-6 py-12 text-center text-slate-500">
                     {t('noInquiriesFound')}
                   </td>
                 </tr>
               ) : (
                 filteredInquiries.map((inquiry) => (
-                  <tr key={inquiry.id} className="hover:bg-gray-50 transition-colors">
+                  <tr key={inquiry.id} className="hover:bg-slate-50 transition-colors">
                     <td className="px-6 py-4">
                       <div>
-                        <p className="font-medium text-gray-900">{inquiry.name}</p>
-                        <p className="text-sm text-gray-500">{inquiry.email}</p>
+                        <p className="font-medium text-slate-900">{inquiry.name}</p>
+                        <p className="text-sm text-slate-500">{inquiry.email}</p>
                         {inquiry.phone && (
-                          <p className="text-sm text-gray-500">{inquiry.phone}</p>
+                          <p className="text-sm text-slate-500">{inquiry.phone}</p>
                         )}
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <p className="text-sm font-medium text-gray-900">{inquiry.organization}</p>
+                      <p className="text-sm font-medium text-slate-900">{inquiry.organization}</p>
                     </td>
                     <td className="px-6 py-4">
-                      <div className="text-sm text-gray-600">
+                      <div className="text-sm text-slate-600">
                         {inquiry.conference_type && (
                           <p>{formatConferenceType(inquiry.conference_type)}</p>
                         )}
@@ -835,14 +835,14 @@ export default function InquiriesPage() {
                         {getPriorityLabel(inquiry.priority)}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-600">
+                    <td className="px-6 py-4 text-sm text-slate-600">
                       {new Date(inquiry.created_at).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex gap-2">
                         <button
                           onClick={() => handleOpenDetails(inquiry)}
-                          className="text-blue-600 hover:text-blue-700 text-sm font-medium"
+                          className="text-indigo-700 hover:text-indigo-700 text-sm font-medium"
                         >
                           {t('view')}
                         </button>
@@ -874,12 +874,12 @@ export default function InquiriesPage() {
       {detailsModalOpen && selectedInquiry && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="p-6 border-b border-gray-200">
+            <div className="p-6 border-b border-slate-200">
               <div className="flex items-center justify-between">
-                <h3 className="text-2xl font-bold text-gray-900">{t('inquiryDetails')}</h3>
+                <h3 className="text-2xl font-bold text-slate-900">{t('inquiryDetails')}</h3>
                 <button
                   onClick={() => setDetailsModalOpen(false)}
-                  className="text-gray-400 hover:text-gray-600"
+                  className="text-slate-400 hover:text-slate-600"
                 >
                   <XCircle className="w-6 h-6" />
                 </button>
@@ -887,30 +887,30 @@ export default function InquiriesPage() {
             </div>
             <div className="p-6 space-y-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">{t('name')}</label>
-                <p className="text-gray-900">{selectedInquiry.name}</p>
+                <label className="block text-sm font-semibold text-slate-700 mb-1">{t('name')}</label>
+                <p className="text-slate-900">{selectedInquiry.name}</p>
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">{t('email')}</label>
+                <label className="block text-sm font-semibold text-slate-700 mb-1">{t('email')}</label>
                 <a
                   href={`mailto:${selectedInquiry.email}`}
-                  className="text-blue-600 hover:underline"
+                  className="text-indigo-700 hover:underline"
                 >
                   {selectedInquiry.email}
                 </a>
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">
+                <label className="block text-sm font-semibold text-slate-700 mb-1">
                   {t('organization')}
                 </label>
-                <p className="text-gray-900">{selectedInquiry.organization}</p>
+                <p className="text-slate-900">{selectedInquiry.organization}</p>
               </div>
               {selectedInquiry.phone && (
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">{t('phone')}</label>
+                  <label className="block text-sm font-semibold text-slate-700 mb-1">{t('phone')}</label>
                   <a
                     href={`tel:${selectedInquiry.phone}`}
-                    className="text-blue-600 hover:underline"
+                    className="text-indigo-700 hover:underline"
                   >
                     {selectedInquiry.phone}
                   </a>
@@ -918,41 +918,41 @@ export default function InquiriesPage() {
               )}
               {selectedInquiry.conference_type && (
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">
+                  <label className="block text-sm font-semibold text-slate-700 mb-1">
                     {t('conferenceType')}
                   </label>
-                  <p className="text-gray-900">
+                  <p className="text-slate-900">
                     {formatConferenceType(selectedInquiry.conference_type)}
                   </p>
                 </div>
               )}
               {selectedInquiry.expected_attendees && (
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">
+                  <label className="block text-sm font-semibold text-slate-700 mb-1">
                     {t('expectedAttendees')}
                   </label>
-                  <p className="text-gray-900">{selectedInquiry.expected_attendees}</p>
+                  <p className="text-slate-900">{selectedInquiry.expected_attendees}</p>
                 </div>
               )}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">{t('message')}</label>
-                <p className="text-gray-900 whitespace-pre-wrap bg-gray-50 p-4 rounded-lg">
+                <label className="block text-sm font-semibold text-slate-700 mb-1">{t('message')}</label>
+                <p className="text-slate-900 whitespace-pre-wrap bg-slate-50 p-4 rounded-lg">
                   {selectedInquiry.message}
                 </p>
               </div>
               {selectedInquiry.notes && (
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">
+                  <label className="block text-sm font-semibold text-slate-700 mb-1">
                     {t('internalNotes')}
                   </label>
-                  <p className="text-gray-900 whitespace-pre-wrap bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                  <p className="text-slate-900 whitespace-pre-wrap bg-yellow-50 p-4 rounded-lg border border-yellow-200">
                     {selectedInquiry.notes}
                   </p>
                 </div>
               )}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">Status</label>
+                  <label className="block text-sm font-semibold text-slate-700 mb-1">Status</label>
                   <span
                     className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold border ${getStatusColor(
                       selectedInquiry.status
@@ -963,7 +963,7 @@ export default function InquiriesPage() {
                   </span>
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">
+                  <label className="block text-sm font-semibold text-slate-700 mb-1">
                     Priority
                   </label>
                   <span
@@ -976,18 +976,18 @@ export default function InquiriesPage() {
                 </div>
               </div>
               <div>
-<label className="block text-sm font-semibold text-gray-700 mb-1">
+<label className="block text-sm font-semibold text-slate-700 mb-1">
                 {t('submitted')}
                 </label>
-                <p className="text-gray-900">
+                <p className="text-slate-900">
                   {new Date(selectedInquiry.created_at).toLocaleString()}
                 </p>
               </div>
             </div>
-            <div className="p-6 border-t border-gray-200 flex justify-between gap-3">
+            <div className="p-6 border-t border-slate-200 flex justify-between gap-3">
               <button
                 onClick={() => setDetailsModalOpen(false)}
-                className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors font-medium"
+                className="px-6 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors font-medium"
               >
                 {t('close')}
               </button>
@@ -998,7 +998,7 @@ export default function InquiriesPage() {
                       setDetailsModalOpen(false)
                       handleOpenOffer(selectedInquiry)
                     }}
-                    className="inline-flex items-center gap-2 px-6 py-2 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-lg hover:from-green-700 hover:to-emerald-700 transition-colors font-medium"
+                    className="inline-flex items-center gap-2 px-6 py-2 bg-gradient-to-r bg-emerald-700 text-white rounded-lg hover:bg-emerald-800 transition-colors font-medium"
                     title={stripeConfigured === null ? 'Checking Stripe configuration...' : undefined}
                     disabled={stripeConfigured === null}
                   >
@@ -1007,7 +1007,7 @@ export default function InquiriesPage() {
                   </button>
                 )}
                 {selectedInquiry.status !== 'converted' && stripeConfigured === false && (
-                  <div className="inline-flex items-center gap-2 px-6 py-2 bg-gray-300 text-gray-600 rounded-lg cursor-not-allowed font-medium" title="Stripe payment processing is not yet configured">
+                  <div className="inline-flex items-center gap-2 px-6 py-2 bg-slate-300 text-slate-600 rounded-lg cursor-not-allowed font-medium" title="Stripe payment processing is not yet configured">
                     <CreditCard className="w-4 h-4" />
                     {t('sendPaymentOffer')}
                     <span className="text-xs">(Stripe not configured)</span>
@@ -1018,7 +1018,7 @@ export default function InquiriesPage() {
                     setDetailsModalOpen(false)
                     handleOpenUpdate(selectedInquiry)
                   }}
-                  className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+                  className="px-6 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors font-medium"
                 >
                   {t('updateStatus')}
                 </button>
@@ -1032,12 +1032,12 @@ export default function InquiriesPage() {
       {updateModalOpen && selectedInquiry && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg max-w-lg w-full">
-            <div className="p-6 border-b border-gray-200">
+            <div className="p-6 border-b border-slate-200">
               <div className="flex items-center justify-between">
-                <h3 className="text-2xl font-bold text-gray-900">Update Inquiry</h3>
+                <h3 className="text-2xl font-bold text-slate-900">Update Inquiry</h3>
                 <button
                   onClick={() => setUpdateModalOpen(false)}
-                  className="text-gray-400 hover:text-gray-600"
+                  className="text-slate-400 hover:text-slate-600"
                 >
                   <XCircle className="w-6 h-6" />
                 </button>
@@ -1045,11 +1045,11 @@ export default function InquiriesPage() {
             </div>
             <div className="p-6 space-y-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">{t('status')}</label>
+                <label className="block text-sm font-semibold text-slate-700 mb-2">{t('status')}</label>
                 <select
                   value={updateData.status}
                   onChange={(e) => setUpdateData({ ...updateData, status: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 >
                   <option value="new">{t('new')}</option>
                   <option value="contacted">{t('contacted')}</option>
@@ -1061,11 +1061,11 @@ export default function InquiriesPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">{t('priority')}</label>
+                <label className="block text-sm font-semibold text-slate-700 mb-2">{t('priority')}</label>
                 <select
                   value={updateData.priority}
                   onChange={(e) => setUpdateData({ ...updateData, priority: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 >
                   <option value="low">{t('low')}</option>
                   <option value="medium">{t('medium')}</option>
@@ -1074,7 +1074,7 @@ export default function InquiriesPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   {t('followUpDate')}
                 </label>
                 <input
@@ -1083,34 +1083,34 @@ export default function InquiriesPage() {
                   onChange={(e) =>
                     setUpdateData({ ...updateData, follow_up_date: e.target.value })
                   }
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   Internal Notes
                 </label>
                 <textarea
                   value={updateData.notes}
                   onChange={(e) => setUpdateData({ ...updateData, notes: e.target.value })}
                   rows={4}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   placeholder={t('internalNotesPlaceholder')}
                 />
               </div>
             </div>
-            <div className="p-6 border-t border-gray-200 flex justify-end gap-3">
+            <div className="p-6 border-t border-slate-200 flex justify-end gap-3">
               <button
                 onClick={() => setUpdateModalOpen(false)}
                 disabled={processing}
-                className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors font-medium disabled:opacity-50"
+                className="px-6 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors font-medium disabled:opacity-50"
               >
                 Cancel
               </button>
               <button
                 onClick={handleUpdateInquiry}
                 disabled={processing}
-                className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium disabled:opacity-50 flex items-center gap-2"
+                className="px-6 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors font-medium disabled:opacity-50 flex items-center gap-2"
               >
                 {processing ? (
                   <>
@@ -1133,17 +1133,17 @@ export default function InquiriesPage() {
       {offerModalOpen && selectedInquiry && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="p-6 border-b border-gray-200">
+            <div className="p-6 border-b border-slate-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-900">{t('sendPaymentOffer')}</h3>
-                  <p className="text-gray-600 mt-1">
+                  <h3 className="text-2xl font-bold text-slate-900">{t('sendPaymentOffer')}</h3>
+                  <p className="text-slate-600 mt-1">
                     Create and send a payment link to {selectedInquiry.name}
                   </p>
                 </div>
                 <button
                   onClick={() => setOfferModalOpen(false)}
-                  className="text-gray-400 hover:text-gray-600"
+                  className="text-slate-400 hover:text-slate-600"
                 >
                   <XCircle className="w-6 h-6" />
                 </button>
@@ -1151,26 +1151,26 @@ export default function InquiriesPage() {
             </div>
             <div className="p-6 space-y-6">
               {/* Customer Info */}
-              <div className="bg-gray-50 p-4 rounded-lg space-y-2">
+              <div className="bg-slate-50 p-4 rounded-lg space-y-2">
                 <div className="flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-gray-600" />
+                  <Building2 className="w-4 h-4 text-slate-600" />
                   <span className="font-semibold">{selectedInquiry.organization}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-gray-600" />
-                  <span className="text-gray-700">{selectedInquiry.email}</span>
+                  <Mail className="w-4 h-4 text-slate-600" />
+                  <span className="text-slate-700">{selectedInquiry.email}</span>
                 </div>
               </div>
 
               {/* Plan Selection */}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   Subscription Plan *
                 </label>
                 <select
                   value={offerData.planId}
                   onChange={(e) => setOfferData({ ...offerData, planId: e.target.value })}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                  className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <option value="">Select a plan...</option>
                   {subscriptionPlans.map((plan) => (
@@ -1181,13 +1181,13 @@ export default function InquiriesPage() {
                   ))}
                 </select>
                 {offerData.planId && (
-                  <div className="mt-3 p-4 bg-blue-50 rounded-lg">
+                  <div className="mt-3 p-4 bg-indigo-50 rounded-lg">
                     {(() => {
                       const selectedPlan = subscriptionPlans.find(p => p.id === offerData.planId)
                       return selectedPlan ? (
                         <>
-                          <h4 className="font-semibold text-gray-900 mb-2">{selectedPlan.name} Features:</h4>
-                          <ul className="space-y-1 text-sm text-gray-700">
+                          <h4 className="font-semibold text-slate-900 mb-2">{selectedPlan.name} Features:</h4>
+                          <ul className="space-y-1 text-sm text-slate-700">
                             {selectedPlan.features.map((feature, idx) => (
                               <li key={idx} className="flex items-start gap-2">
                                 <CheckCircle className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
@@ -1204,7 +1204,7 @@ export default function InquiriesPage() {
 
               {/* Billing Cycle */}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   Billing Cycle *
                 </label>
                 <div className="grid grid-cols-2 gap-4">
@@ -1213,22 +1213,22 @@ export default function InquiriesPage() {
                     className={`p-4 rounded-lg border-2 transition-all ${
                       offerData.billingCycle === 'monthly'
                         ? 'border-green-600 bg-green-50 text-green-900'
-                        : 'border-gray-300 hover:border-gray-400'
+                        : 'border-slate-300 hover:border-slate-400'
                     }`}
                   >
                     <div className="font-semibold">Monthly</div>
-                    <div className="text-sm text-gray-600 mt-1">Billed every month</div>
+                    <div className="text-sm text-slate-600 mt-1">Billed every month</div>
                   </button>
                   <button
                     onClick={() => setOfferData({ ...offerData, billingCycle: 'yearly' })}
                     className={`p-4 rounded-lg border-2 transition-all ${
                       offerData.billingCycle === 'yearly'
                         ? 'border-green-600 bg-green-50 text-green-900'
-                        : 'border-gray-300 hover:border-gray-400'
+                        : 'border-slate-300 hover:border-slate-400'
                     }`}
                   >
                     <div className="font-semibold">Yearly</div>
-                    <div className="text-sm text-gray-600 mt-1">
+                    <div className="text-sm text-slate-600 mt-1">
                       Save up to 17%
                       <span className="ml-1 px-2 py-0.5 bg-green-600 text-white text-xs rounded-full">
                         Best Value
@@ -1240,27 +1240,27 @@ export default function InquiriesPage() {
 
               {/* Custom Price (optional) */}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   Custom Price (Optional)
                 </label>
                 <div className="relative">
-                  <DollarSign className="absolute left-3 top-3 w-5 h-5 text-gray-400" />
+                  <DollarSign className="absolute left-3 top-3 w-5 h-5 text-slate-400" />
                   <input
                     type="number"
                     value={offerData.customPrice}
                     onChange={(e) => setOfferData({ ...offerData, customPrice: e.target.value })}
-                    className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                    className="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                     placeholder={`Default: ${subscriptionPlans.find(p => p.id === offerData.planId)?.[offerData.billingCycle === 'monthly' ? 'price_monthly' : 'price_yearly'] || 0}`}
                   />
                 </div>
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-slate-500 mt-1">
                   Leave empty to use the default plan price
                 </p>
               </div>
 
               {/* Discount Percentage */}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   Discount % (Optional)
                 </label>
                 <input
@@ -1269,18 +1269,18 @@ export default function InquiriesPage() {
                   onChange={(e) => setOfferData({ ...offerData, discountPercent: parseInt(e.target.value) || 0 })}
                   min="0"
                   max="100"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                  className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                   placeholder="0"
                 />
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-slate-500 mt-1">
                   Applied on top of custom price if set
                 </p>
               </div>
 
               {/* Price Summary */}
               {offerData.planId && (
-                <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
-                  <h4 className="font-semibold text-gray-900 mb-2">Price Summary</h4>
+                <div className="p-4 bg-emerald-50 rounded-lg border border-green-200">
+                  <h4 className="font-semibold text-slate-900 mb-2">Price Summary</h4>
                   {(() => {
                     const selectedPlan = subscriptionPlans.find(p => p.id === offerData.planId)
                     if (!selectedPlan) return null
@@ -1292,7 +1292,7 @@ export default function InquiriesPage() {
                       <div className="space-y-1 text-sm">
                         <div className="flex justify-between">
                           <span>Base Price:</span>
-                          <span className={offerData.customPrice ? 'line-through text-gray-500' : 'font-semibold'}>
+                          <span className={offerData.customPrice ? 'line-through text-slate-500' : 'font-semibold'}>
                             €{basePrice.toFixed(2)}
                           </span>
                         </div>
@@ -1318,18 +1318,18 @@ export default function InquiriesPage() {
                 </div>
               )}
             </div>
-            <div className="p-6 border-t border-gray-200 flex justify-end gap-3">
+            <div className="p-6 border-t border-slate-200 flex justify-end gap-3">
               <button
                 onClick={() => setOfferModalOpen(false)}
                 disabled={sendingOffer}
-                className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors font-medium disabled:opacity-50"
+                className="px-6 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors font-medium disabled:opacity-50"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSendOffer}
                 disabled={sendingOffer || !offerData.planId}
-                className="px-6 py-2 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-lg hover:from-green-700 hover:to-emerald-700 transition-colors font-medium disabled:opacity-50 flex items-center gap-2"
+                className="px-6 py-2 bg-gradient-to-r bg-emerald-700 text-white rounded-lg hover:bg-emerald-800 transition-colors font-medium disabled:opacity-50 flex items-center gap-2"
               >
                 {sendingOffer ? (
                   <>

@@ -223,16 +223,16 @@ export default function CertificatesPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center max-w-md">
-          <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <AlertCircle className="w-10 h-10 text-blue-600" />
+          <div className="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <AlertCircle className="w-10 h-10 text-indigo-700" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-3">{tDashboard('noConferenceSelected')}</h2>
-          <p className="text-gray-600 mb-6">
+          <h2 className="text-2xl font-bold text-slate-900 mb-3">{tDashboard('noConferenceSelected')}</h2>
+          <p className="text-slate-600 mb-6">
             {t('selectConferenceHint')}
           </p>
           <Link
             href="/admin/conferences"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-700 text-white rounded-lg font-semibold hover:bg-indigo-800 transition-all shadow-none"
           >
             {t('goToMyConferences')}
           </Link>
@@ -244,27 +244,27 @@ export default function CertificatesPage() {
   return (
     <div className="p-6">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">{t('title')}</h1>
-        <p className="mt-2 text-gray-600">{t('subtitle')}</p>
+        <h1 className="text-3xl font-bold text-slate-900">{t('title')}</h1>
+        <p className="mt-2 text-slate-600">{t('subtitle')}</p>
       </div>
 
       {/* Settings */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('certificateSettings')}</h2>
+      <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6 mb-6">
+        <h2 className="text-xl font-semibold text-slate-900 mb-4">{t('certificateSettings')}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-slate-700 mb-2">
               {t('conferenceName')}
             </label>
             <input
               type="text"
               value={conferenceName}
               onChange={(e) => setConferenceName(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-slate-700 mb-2">
               {t('certificateType')}
             </label>
             <select
@@ -274,7 +274,7 @@ export default function CertificatesPage() {
                   e.target.value as 'participation' | 'presentation' | 'organizer' | 'volunteer'
                 )
               }
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
             >
               <option value="participation">{t('participation')}</option>
               <option value="presentation">{t('presentation')}</option>
@@ -283,7 +283,7 @@ export default function CertificatesPage() {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-slate-700 mb-2">
               {t('conferenceDate')}
             </label>
             <input
@@ -291,11 +291,11 @@ export default function CertificatesPage() {
               value={conferenceDate}
               onChange={(e) => setConferenceDate(e.target.value)}
               placeholder={t('conferenceDatePlaceholder')}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-slate-700 mb-2">
               {t('conferenceLocation')}
             </label>
             <input
@@ -303,11 +303,11 @@ export default function CertificatesPage() {
               value={conferenceLocation}
               onChange={(e) => setConferenceLocation(e.target.value)}
               placeholder={t('conferenceLocationPlaceholder')}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
           <div className="md:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-slate-700 mb-2">
               {t('logoUrlOptional')}
             </label>
             <input
@@ -315,9 +315,9 @@ export default function CertificatesPage() {
               value={logoUrl}
               onChange={(e) => setLogoUrl(e.target.value)}
               placeholder={t('logoUrlPlaceholder')}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-slate-500">
               {t('logoUrlHint')}
             </p>
           </div>
@@ -326,14 +326,14 @@ export default function CertificatesPage() {
 
       {/* Bulk Actions */}
       {selectedIds.size > 0 && (
-        <div className="bg-blue-50 border-b border-blue-200 px-6 py-3 mb-6 flex items-center justify-between rounded-lg">
+        <div className="bg-indigo-50 border-b border-indigo-200 px-6 py-3 mb-6 flex items-center justify-between rounded-lg">
           <div className="flex items-center gap-4">
-            <span className="text-sm font-medium text-blue-900">
+            <span className="text-sm font-medium text-indigo-900">
               {t('selectedCount', { count: selectedIds.size })}
             </span>
             <button
               onClick={() => setSelectedIds(new Set())}
-              className="text-sm text-blue-600 hover:text-blue-700"
+              className="text-sm text-indigo-700 hover:text-indigo-700"
             >
               {t('clearSelection')}
             </button>
@@ -341,7 +341,7 @@ export default function CertificatesPage() {
           <button
             onClick={generateBulkCertificates}
             disabled={processing}
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+            className="px-4 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors disabled:opacity-50"
           >
             {processing ? t('generating') : t('generateCertificates')}
           </button>
@@ -349,38 +349,38 @@ export default function CertificatesPage() {
       )}
 
       {/* Certificates List */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200">
-        <div className="px-6 py-4 border-b border-gray-200">
-          <h2 className="text-xl font-semibold text-gray-900">{t('certificatesList')}</h2>
+      <div className="bg-white rounded-lg shadow-none border border-slate-200">
+        <div className="px-6 py-4 border-b border-slate-200">
+          <h2 className="text-xl font-semibold text-slate-900">{t('certificatesList')}</h2>
         </div>
         {loading ? (
           <div className="p-12 text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-700 mx-auto"></div>
           </div>
         ) : certificates.length === 0 ? (
-          <div className="p-12 text-center text-gray-500">{t('noCertificatesFound')}</div>
+          <div className="p-12 text-center text-slate-500">{t('noCertificatesFound')}</div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-slate-200">
+              <thead className="bg-slate-50">
                 <tr>
                   <th className="px-6 py-3 text-left">
                     <input
                       type="checkbox"
                       checked={selectedIds.size === certificates.length && certificates.length > 0}
                       onChange={toggleSelectAll}
-                      className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                      className="rounded border-slate-300 text-indigo-700 focus:ring-indigo-500"
                     />
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('name')}</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('email')}</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('type')}</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('certificateNumber')}</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('issued')}</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('actions')}</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('name')}</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('email')}</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('type')}</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('certificateNumber')}</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('issued')}</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">{t('actions')}</th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-white divide-y divide-slate-200">
                 {certificates.map((cert) => (
                   <tr key={cert.id}>
                     <td className="px-6 py-4 whitespace-nowrap">
@@ -388,7 +388,7 @@ export default function CertificatesPage() {
                         type="checkbox"
                         checked={selectedIds.has(cert.registration_id)}
                         onChange={() => toggleSelect(cert.registration_id)}
-                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                        className="rounded border-slate-300 text-indigo-700 focus:ring-indigo-500"
                       />
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
@@ -400,7 +400,7 @@ export default function CertificatesPage() {
                       {cert.registration?.email || '-'}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                      <span className="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-indigo-100 text-indigo-800">
                         {cert.certificate_type === 'participation'
                           ? t('participation')
                           : cert.certificate_type === 'presentation'
@@ -412,17 +412,17 @@ export default function CertificatesPage() {
                                 : cert.certificate_type}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
                       {cert.certificate_number}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
                       {new Date(cert.issued_date).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                       <button
                         onClick={() => generateCertificate(cert.registration_id)}
                         disabled={processing}
-                        className="text-blue-600 hover:text-blue-900 disabled:opacity-50"
+                        className="text-indigo-700 hover:text-indigo-900 disabled:opacity-50"
                       >
                         {t('download')}
                       </button>

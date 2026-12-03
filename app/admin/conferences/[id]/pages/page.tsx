@@ -211,29 +211,29 @@ export default function ConferencePagesAdminPage() {
     <div className="max-w-6xl mx-auto p-6">
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">{t('conferencePages')}</h1>
-          <p className="text-gray-600 mt-1">
+          <h1 className="text-3xl font-bold text-slate-900">{t('conferencePages')}</h1>
+          <p className="text-slate-600 mt-1">
             {t('phase1Desc')}
           </p>
         </div>
         <Link
           href={`/admin/conferences/${conferenceId}/settings`}
-          className="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50"
+          className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50"
         >
           {t('backToSettings')}
         </Link>
       </div>
 
       {/* Create */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">{t('createNewPage')}</h2>
+      <div className="bg-white rounded-lg border border-slate-200 p-6 mb-6">
+        <h2 className="text-lg font-semibold text-slate-900 mb-4">{t('createNewPage')}</h2>
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">{t('templateOptional')}</label>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">{t('templateOptional')}</label>
             <select
               value={selectedTemplate}
               onChange={(e) => setSelectedTemplate(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
             >
               {PAGE_TEMPLATES.map((template) => (
                 <option key={template.id} value={template.id}>
@@ -241,38 +241,38 @@ export default function ConferencePagesAdminPage() {
                 </option>
               ))}
             </select>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               {t('templateHint')}
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-4">
             <div className="md:col-span-1">
-              <label className="block text-sm font-semibold text-gray-700 mb-2">{t('titleLabel')}</label>
+              <label className="block text-sm font-semibold text-slate-700 mb-2">{t('titleLabel')}</label>
               <input
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder={t('placeholderTitle')}
               />
             </div>
             <div className="md:col-span-1">
-              <label className="block text-sm font-semibold text-gray-700 mb-2">{t('slugLabel')}</label>
+              <label className="block text-sm font-semibold text-slate-700 mb-2">{t('slugLabel')}</label>
               <input
                 value={newSlug}
                 onChange={(e) => {
                   setSlugTouched(true)
                   setNewSlug(e.target.value)
                 }}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder={t('placeholderSlug')}
               />
-              <p className="text-xs text-gray-500 mt-2">{t('usedInUrl')} <span className="font-mono">/conferences/[slug]/p/{newSlug || '...'}</span></p>
+              <p className="text-xs text-slate-500 mt-2">{t('usedInUrl')} <span className="font-mono">/conferences/[slug]/p/{newSlug || '...'}</span></p>
             </div>
             <div className="md:col-span-1 flex items-end justify-end">
               <button
                 onClick={createPage}
                 disabled={creating}
-                className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed font-medium"
+                className="px-6 py-3 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 disabled:bg-slate-300 disabled:cursor-not-allowed font-medium"
               >
                 {creating ? t('creating') : t('addPage')}
               </button>
@@ -282,23 +282,23 @@ export default function ConferencePagesAdminPage() {
       </div>
 
       {/* List */}
-      <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-gray-900">{t('pages')}</h2>
+      <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-slate-900">{t('pages')}</h2>
           <button
             onClick={loadPages}
-            className="px-3 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 text-sm"
+            className="px-3 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm"
           >
             {t('refresh')}
           </button>
         </div>
 
         {loading ? (
-          <div className="p-6 text-gray-600">{t('loadingPage')}</div>
+          <div className="p-6 text-slate-600">{t('loadingPage')}</div>
         ) : sortedPages.length === 0 ? (
-          <div className="p-6 text-gray-600">{t('noPagesYet')}</div>
+          <div className="p-6 text-slate-600">{t('noPagesYet')}</div>
         ) : (
-          <div className="divide-y divide-gray-200">
+          <div className="divide-y divide-slate-200">
             {sortedPages.map((p, index) => (
               <div
                 key={p.id}
@@ -310,29 +310,29 @@ export default function ConferencePagesAdminPage() {
                 className={`px-6 py-4 flex items-center justify-between gap-4 ${
                   draggedIndex === index ? 'opacity-50' : ''
                 } ${
-                  draggedOverIndex === index ? 'bg-blue-50 border-l-4 border-l-blue-500' : ''
-                } ${!updatingOrder ? 'cursor-move hover:bg-gray-50' : ''} transition-colors`}
+                  draggedOverIndex === index ? 'bg-indigo-50 border-l-4 border-l-blue-500' : ''
+                } ${!updatingOrder ? 'cursor-move hover:bg-slate-50' : ''} transition-colors`}
               >
                 <div className="flex items-center gap-3 min-w-0 flex-1">
                   {/* Drag handle */}
-                  <div className="flex-shrink-0 text-gray-400 cursor-move">
+                  <div className="flex-shrink-0 text-slate-400 cursor-move">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8h16M4 16h16" />
                     </svg>
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-3">
-                      <div className="font-semibold text-gray-900 truncate">{p.title}</div>
+                      <div className="font-semibold text-slate-900 truncate">{p.title}</div>
                       <span
                         className={`text-xs font-semibold px-2 py-1 rounded-full ${
-                          p.published ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-700'
+                          p.published ? 'bg-green-100 text-green-800' : 'bg-slate-100 text-slate-700'
                         }`}
                       >
                         {p.published ? t('published') : t('draft')}
                       </span>
-                      <span className="text-xs text-gray-500">{t('orderLabel')} {p.sort_order ?? 0}</span>
+                      <span className="text-xs text-slate-500">{t('orderLabel')} {p.sort_order ?? 0}</span>
                     </div>
-                    <div className="text-sm text-gray-600 truncate">
+                    <div className="text-sm text-slate-600 truncate">
                       {t('slugLabel')} <span className="font-mono">{p.slug}</span>
                     </div>
                   </div>
@@ -340,7 +340,7 @@ export default function ConferencePagesAdminPage() {
                 <div className="flex items-center gap-2 flex-shrink-0">
                   <Link
                     href={`/admin/conferences/${conferenceId}/pages/${p.id}`}
-                    className="px-4 py-2 rounded-lg bg-gray-900 text-white hover:bg-gray-800 text-sm font-medium"
+                    className="px-4 py-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800 text-sm font-medium"
                   >
                     {c('edit')}
                   </Link>

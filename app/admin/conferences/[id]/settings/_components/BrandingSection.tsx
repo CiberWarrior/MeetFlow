@@ -69,16 +69,16 @@ export default function BrandingSection({
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-      <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-        <Palette className="w-5 h-5 text-purple-600" />
+    <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
+      <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <Palette className="w-5 h-5 text-indigo-700" />
         Branding & Visual Identity
       </h2>
 
       <div className="space-y-6">
         {/* Logo Upload */}
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
+          <label className="block text-sm font-semibold text-slate-700 mb-2">
             {t('conferenceLogo')}
           </label>
           <div className="flex items-start gap-4">
@@ -89,7 +89,7 @@ export default function BrandingSection({
                   alt={t('currentLogo')}
                   width={120}
                   height={120}
-                  className="w-24 h-24 object-contain border-2 border-gray-200 rounded-lg p-2 bg-gray-50"
+                  className="w-24 h-24 object-contain border-2 border-slate-200 rounded-lg p-2 bg-slate-50"
                   unoptimized
                 />
               </div>
@@ -102,18 +102,18 @@ export default function BrandingSection({
                   accept="image/*"
                   onChange={handleLogoUpload}
                   disabled={uploadingLogo}
-                  className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 />
                 {uploadingLogo && (
                   <div className="absolute inset-0 flex items-center justify-center bg-white/80 rounded-lg">
-                    <div className="flex items-center gap-2 text-blue-600">
-                      <div className="w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+                    <div className="flex items-center gap-2 text-indigo-700">
+                      <div className="w-4 h-4 border-2 border-indigo-700 border-t-transparent rounded-full animate-spin"></div>
                       <span className="text-sm font-medium">{t('uploading')}</span>
                     </div>
                   </div>
                 )}
               </div>
-              <p className="mt-2 text-xs text-gray-500">
+              <p className="mt-2 text-xs text-slate-500">
                 {t('uploadLogoHint')}
               </p>
               <input
@@ -121,7 +121,7 @@ export default function BrandingSection({
                 placeholder={t('orEnterLogoUrl')}
                 value={formData.logo_url || ''}
                 onChange={(e) => onChange({ logo_url: e.target.value })}
-                className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                className="mt-2 w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
               />
             </div>
           </div>
@@ -129,7 +129,7 @@ export default function BrandingSection({
 
         {/* Primary Color */}
         <div>
-          <label htmlFor="primary_color" className="block text-sm font-semibold text-gray-700 mb-2">
+          <label htmlFor="primary_color" className="block text-sm font-semibold text-slate-700 mb-2">
             {t('brandColorLabelShort')}
           </label>
           <div className="flex items-center gap-3">
@@ -139,13 +139,13 @@ export default function BrandingSection({
               name="primary_color"
               value={formData.primary_color}
               onChange={(e) => onChange({ primary_color: e.target.value })}
-              className="w-16 h-12 border border-gray-300 rounded cursor-pointer"
+              className="w-16 h-12 border border-slate-300 rounded cursor-pointer"
             />
             <input
               type="text"
               value={formData.primary_color}
               onChange={(e) => onChange({ primary_color: e.target.value })}
-              className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="flex-1 px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
         </div>

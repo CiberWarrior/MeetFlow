@@ -167,17 +167,17 @@ export default function AuthorManager({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-purple-100 rounded-lg">
-            <Users className="w-5 h-5 text-purple-600" />
+          <div className="p-2 bg-indigo-100 rounded-lg">
+            <Users className="w-5 h-5 text-indigo-700" />
           </div>
-          <h3 className="text-xl font-bold text-gray-900">
+          <h3 className="text-xl font-bold text-slate-900">
             Autori ({authors.length})
           </h3>
         </div>
         <button
           type="button"
           onClick={addAuthor}
-          className="group flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 transition-all duration-200 shadow-lg hover:shadow-xl hover:shadow-purple-500/30 transform hover:-translate-y-0.5 active:translate-y-0 font-semibold"
+          className="group flex items-center gap-2 px-5 py-2.5 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-all duration-200 shadow-none font-semibold"
         >
           <Plus className="w-5 h-5 group-hover:scale-110 transition-transform duration-200" />
           Dodaj autora
@@ -199,33 +199,33 @@ export default function AuthorManager({
               key={index}
               className={`border rounded-lg transition-all ${
                 isExpanded
-                  ? 'border-purple-500 bg-white shadow-lg'
-                  : 'border-gray-200 bg-gray-50'
+                  ? 'border-purple-500 bg-white shadow-none'
+                  : 'border-slate-200 bg-slate-50'
               }`}
             >
               {/* Header - Always visible */}
               <div
-                className="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-100 transition-colors rounded-t-lg"
+                className="flex items-center justify-between p-4 cursor-pointer hover:bg-slate-100 transition-colors rounded-t-lg"
                 onClick={() => setExpandedAuthor(isExpanded ? -1 : index)}
               >
                 <div className="flex items-center gap-3 flex-1 min-w-0">
-                  <span className="flex-shrink-0 w-8 h-8 bg-purple-100 text-purple-700 rounded-full flex items-center justify-center text-sm font-bold">
+                  <span className="flex-shrink-0 w-8 h-8 bg-indigo-100 text-indigo-800 rounded-full flex items-center justify-center text-sm font-bold">
                     {index + 1}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-gray-900 truncate">
+                    <p className="text-sm font-semibold text-slate-900 truncate">
                       {displayName}
                       {author.isCorresponding && (
-                        <span className="ml-2 text-xs px-2 py-0.5 bg-blue-100 text-blue-700 rounded">
+                        <span className="ml-2 text-xs px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded">
                           Glavni autor
                         </span>
                       )}
                     </p>
                     {author.email && (
-                      <p className="text-xs text-gray-500 truncate">{author.email}</p>
+                      <p className="text-xs text-slate-500 truncate">{author.email}</p>
                     )}
                     {filledAffiliations.length > 0 && (
-                      <p className="text-xs text-gray-500 truncate">
+                      <p className="text-xs text-slate-500 truncate">
                         {filledAffiliations.join(' · ')}
                       </p>
                     )}
@@ -242,7 +242,7 @@ export default function AuthorManager({
                         moveAuthor(index, 'up')
                       }}
                       disabled={index === 0}
-                      className="p-1 text-gray-400 hover:text-purple-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                      className="p-1 text-slate-400 hover:text-indigo-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                       title="Pomjeri gore"
                     >
                       <ArrowUp className="w-3 h-3" />
@@ -254,7 +254,7 @@ export default function AuthorManager({
                         moveAuthor(index, 'down')
                       }}
                       disabled={index === authors.length - 1}
-                      className="p-1 text-gray-400 hover:text-purple-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                      className="p-1 text-slate-400 hover:text-indigo-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                       title="Pomjeri dolje"
                     >
                       <ArrowDown className="w-3 h-3" />
@@ -277,7 +277,7 @@ export default function AuthorManager({
 
                   {/* Expand/collapse indicator */}
                   <svg
-                    className={`w-5 h-5 text-gray-400 transition-transform ${
+                    className={`w-5 h-5 text-slate-400 transition-transform ${
                       isExpanded ? 'rotate-180' : ''
                     }`}
                     fill="none"
@@ -296,9 +296,9 @@ export default function AuthorManager({
 
               {/* Expanded Content */}
               {isExpanded && (
-                <div className="border-t border-gray-200 p-4 space-y-4 bg-white rounded-b-lg">
+                <div className="border-t border-slate-200 p-4 space-y-4 bg-white rounded-b-lg">
                   {/* Corresponding Author Checkbox */}
-                  <div className="flex items-center gap-2 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                  <div className="flex items-center gap-2 p-3 bg-indigo-50 border border-indigo-200 rounded-lg">
                     <input
                       type="checkbox"
                       id={`corresponding-${index}`}
@@ -308,11 +308,11 @@ export default function AuthorManager({
                           setCorrespondingAuthor(index)
                         }
                       }}
-                      className="w-4 h-4 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
+                      className="w-4 h-4 text-indigo-700 rounded focus:ring-2 focus:ring-indigo-500"
                     />
                     <label
                       htmlFor={`corresponding-${index}`}
-                      className="text-sm font-medium text-blue-900 cursor-pointer flex-1"
+                      className="text-sm font-medium text-indigo-900 cursor-pointer flex-1"
                     >
                       Glavni autor (autor za korespondenciju)
                     </label>
@@ -322,7 +322,7 @@ export default function AuthorManager({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* First Name */}
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      <label className="block text-sm font-semibold text-slate-700 mb-2">
                         Ime <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -333,13 +333,13 @@ export default function AuthorManager({
                         }
                         placeholder="Unesite ime"
                         required
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                        className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
                       />
                     </div>
 
                     {/* Last Name */}
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      <label className="block text-sm font-semibold text-slate-700 mb-2">
                         Prezime <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -350,14 +350,14 @@ export default function AuthorManager({
                         }
                         placeholder="Unesite prezime"
                         required
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                        className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
                       />
                     </div>
                   </div>
 
                   {/* Email */}
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label className="block text-sm font-semibold text-slate-700 mb-2">
                       <Mail className="w-4 h-4 inline mr-1" />
                       Email <span className="text-red-500">*</span>
                     </label>
@@ -367,23 +367,23 @@ export default function AuthorManager({
                       onChange={(e) => updateAuthor(index, { email: e.target.value })}
                       placeholder="autor@primjer.com"
                       required
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                      className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
                     />
                   </div>
 
                   {/* Affiliations (one or more institutions) */}
                   <fieldset>
-                    <legend className="block text-sm font-semibold text-gray-700 mb-2">
+                    <legend className="block text-sm font-semibold text-slate-700 mb-2">
                       <Building2 className="w-4 h-4 inline mr-1" />
                       Institucija / Organizacija <span className="text-red-500">*</span>
                     </legend>
-                    <p className="text-xs text-gray-500 mb-2">
+                    <p className="text-xs text-slate-500 mb-2">
                       Ako autor radi na više institucija, dodajte svaku kao zasebnu stavku.
                     </p>
                     <div className="space-y-2">
                       {affiliationRows.map((affiliation, affIndex) => (
                         <div key={affIndex} className="flex items-center gap-2">
-                          <span className="flex-shrink-0 w-6 h-6 bg-purple-50 text-purple-700 rounded flex items-center justify-center text-xs font-semibold">
+                          <span className="flex-shrink-0 w-6 h-6 bg-indigo-50 text-indigo-800 rounded flex items-center justify-center text-xs font-semibold">
                             {affIndex + 1}
                           </span>
                           <input
@@ -396,13 +396,13 @@ export default function AuthorManager({
                             required={affIndex === 0}
                             list="author-affiliation-suggestions"
                             aria-label={`Institucija ${affIndex + 1}`}
-                            className="flex-1 min-w-0 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                            className="flex-1 min-w-0 px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
                           />
                           {affiliationRows.length > 1 && (
                             <button
                               type="button"
                               onClick={() => removeAffiliation(index, affIndex)}
-                              className="flex-shrink-0 p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                              className="flex-shrink-0 p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                               title="Ukloni instituciju"
                               aria-label={`Ukloni instituciju ${affIndex + 1}`}
                             >
@@ -415,7 +415,7 @@ export default function AuthorManager({
                     <button
                       type="button"
                       onClick={() => addAffiliation(index)}
-                      className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-purple-700 bg-purple-50 border border-purple-200 rounded-lg hover:bg-purple-100 transition-colors"
+                      className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-lg hover:bg-indigo-100 transition-colors"
                     >
                       <Plus className="w-4 h-4" />
                       Dodaj instituciju
@@ -426,7 +426,7 @@ export default function AuthorManager({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* Country */}
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      <label className="block text-sm font-semibold text-slate-700 mb-2">
                         <Globe className="w-4 h-4 inline mr-1" />
                         Država
                       </label>
@@ -435,7 +435,7 @@ export default function AuthorManager({
                         onChange={(e) =>
                           updateAuthor(index, { country: e.target.value })
                         }
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all bg-white"
+                        className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all bg-white"
                       >
                         <option value="">— Odaberite državu —</option>
                         {countryOptions.map((country) => (
@@ -452,7 +452,7 @@ export default function AuthorManager({
 
                     {/* City */}
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      <label className="block text-sm font-semibold text-slate-700 mb-2">
                         Grad
                       </label>
                       <input
@@ -462,7 +462,7 @@ export default function AuthorManager({
                           updateAuthor(index, { city: e.target.value })
                         }
                         placeholder="Zagreb, New York, itd."
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                        className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
                       />
                     </div>
                   </div>
@@ -471,7 +471,7 @@ export default function AuthorManager({
                   {/* Custom Fields (if enabled and available) */}
                   {showCustomFields && customFields.length > 0 && (
                     <div className="border-t pt-4 mt-4">
-                      <h4 className="text-sm font-semibold text-gray-700 mb-3">
+                      <h4 className="text-sm font-semibold text-slate-700 mb-3">
                         Dodatna polja
                       </h4>
                       <div className="space-y-3">
@@ -479,14 +479,14 @@ export default function AuthorManager({
                           .filter((field) => field.type !== 'separator')
                           .map((field) => (
                             <div key={field.id}>
-                              <label className="block text-sm font-medium text-gray-700 mb-1">
+                              <label className="block text-sm font-medium text-slate-700 mb-1">
                                 {field.label}
                                 {field.required && (
                                   <span className="text-red-500 ml-1">*</span>
                                 )}
                               </label>
                               {field.description && (
-                                <p className="text-xs text-gray-500 mb-2">
+                                <p className="text-xs text-slate-500 mb-2">
                                   {field.description}
                                 </p>
                               )}
@@ -504,7 +504,7 @@ export default function AuthorManager({
                                   }
                                   placeholder={field.placeholder}
                                   required={field.required}
-                                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm"
+                                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm"
                                 />
                               )}
 
@@ -521,7 +521,7 @@ export default function AuthorManager({
                                   placeholder={field.placeholder}
                                   required={field.required}
                                   rows={3}
-                                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm resize-y"
+                                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm resize-y"
                                 />
                               )}
 
@@ -536,7 +536,7 @@ export default function AuthorManager({
                                     )
                                   }
                                   required={field.required}
-                                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm"
+                                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm"
                                 >
                                   <option value="">
                                     {field.placeholder || 'Odaberite...'}
@@ -561,12 +561,12 @@ export default function AuthorManager({
       </div>
 
       {authors.length === 0 && (
-        <div className="text-center py-8 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
-          <Users className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-          <p className="text-gray-600 font-medium mb-2">
+        <div className="text-center py-8 bg-slate-50 rounded-lg border-2 border-dashed border-slate-300">
+          <Users className="w-12 h-12 text-slate-400 mx-auto mb-3" />
+          <p className="text-slate-600 font-medium mb-2">
             Još nema dodanih autora
           </p>
-          <p className="text-sm text-gray-500 mb-4">
+          <p className="text-sm text-slate-500 mb-4">
             Kliknite "Dodaj autora" za dodavanje prvog autora
           </p>
         </div>

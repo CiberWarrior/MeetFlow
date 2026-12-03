@@ -1019,7 +1019,7 @@ function DashboardPageContent() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-700"></div>
       </div>
     )
   }
@@ -1032,20 +1032,20 @@ function DashboardPageContent() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center max-w-md">
-          <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <AlertCircle className="w-10 h-10 text-blue-600" />
+          <div className="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <AlertCircle className="w-10 h-10 text-indigo-700" />
           </div>
           {hasConferences ? (
             <>
-              <h2 className="text-2xl font-bold text-gray-900 mb-3">{t('noConferenceSelectedTitle')}</h2>
-              <p className="text-gray-600 mb-6">
+              <h2 className="text-2xl font-bold text-slate-900 mb-3">{t('noConferenceSelectedTitle')}</h2>
+              <p className="text-slate-600 mb-6">
                 {t('selectConferencePrompt')}
               </p>
             </>
           ) : (
             <>
-              <h2 className="text-2xl font-bold text-gray-900 mb-3">{t('noConferencesAssignedTitle')}</h2>
-              <p className="text-gray-600 mb-6">
+              <h2 className="text-2xl font-bold text-slate-900 mb-3">{t('noConferencesAssignedTitle')}</h2>
+              <p className="text-slate-600 mb-6">
                 {t('noConferencesAssignedPrompt')}
               </p>
             </>
@@ -1066,8 +1066,8 @@ function DashboardPageContent() {
             <h3 className="text-lg font-semibold text-red-900 mb-2">{t('configError')}</h3>
             <p className="text-red-700 mb-4">{error}</p>
             <div className="bg-white rounded p-4 border border-red-200">
-              <p className="text-sm text-gray-700 mb-2">{t('configErrorHint')} <code className="bg-gray-100 px-2 py-1 rounded">.env.local</code></p>
-              <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
+              <p className="text-sm text-slate-700 mb-2">{t('configErrorHint')} <code className="bg-slate-100 px-2 py-1 rounded">.env.local</code></p>
+              <ul className="list-disc list-inside text-sm text-slate-600 space-y-1">
                 <li><code>NEXT_PUBLIC_SUPABASE_URL</code> — {t('envCheck1')}</li>
                 <li><code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> — {t('envCheck2')}</li>
                 <li>{t('envCheck3')}</li>
@@ -1085,8 +1085,8 @@ function DashboardPageContent() {
     return (
       <div>
         <div className="mb-8">
-          <h2 className="text-3xl font-bold text-gray-900">{t('platformOverview')}</h2>
-          <p className="mt-2 text-gray-600">{t('welcomeBack', { name: profile?.full_name || 'Super Admin' })}</p>
+          <h2 className="text-3xl font-bold text-slate-900">{t('platformOverview')}</h2>
+          <p className="mt-2 text-slate-600">{t('welcomeBack', { name: profile?.full_name || 'Super Admin' })}</p>
         </div>
 
         {/* Action queue comes first: it contains only work that needs a decision,
@@ -1095,8 +1095,8 @@ function DashboardPageContent() {
           <section className="mb-8">
             <div className="flex items-end justify-between gap-4 mb-3">
               <div>
-                <h3 className="text-lg font-semibold text-gray-900">{t('needsAttention')}</h3>
-                <p className="text-sm text-gray-600">{t('needsAttentionHint')}</p>
+                <h3 className="text-lg font-semibold text-slate-900">{t('needsAttention')}</h3>
+                <p className="text-sm text-slate-600">{t('needsAttentionHint')}</p>
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1121,15 +1121,15 @@ function DashboardPageContent() {
               {inquiryStats.newInquiries > 0 && (
                 <Link
                   href="/admin/inquiries"
-                  className="flex items-center justify-between gap-4 rounded-lg border border-blue-200 bg-blue-50 p-4 transition-colors hover:bg-blue-100"
+                  className="flex items-center justify-between gap-4 rounded-lg border border-indigo-200 bg-indigo-50 p-4 transition-colors hover:bg-indigo-100"
                 >
                   <div>
-                    <p className="font-semibold text-blue-950">{t('newInquiries')}</p>
-                    <p className="text-sm text-blue-800 mt-1">
+                    <p className="font-semibold text-indigo-950">{t('newInquiries')}</p>
+                    <p className="text-sm text-indigo-800 mt-1">
                       {t('newInquiriesHint', { count: inquiryStats.newInquiries })}
                     </p>
                   </div>
-                  <span className="shrink-0 rounded-full bg-blue-200 px-3 py-1 text-sm font-bold text-blue-900">
+                  <span className="shrink-0 rounded-full bg-indigo-200 px-3 py-1 text-sm font-bold text-indigo-900">
                     {inquiryStats.newInquiries}
                   </span>
                 </Link>
@@ -1143,12 +1143,12 @@ function DashboardPageContent() {
         <section className="mb-8">
           <div className="flex items-end justify-between gap-4 mb-3">
             <div>
-              <h3 className="text-lg font-semibold text-gray-900">{t('platformBusiness')}</h3>
-              <p className="text-sm text-gray-600">{t('platformBusinessHint')}</p>
+              <h3 className="text-lg font-semibold text-slate-900">{t('platformBusiness')}</h3>
+              <p className="text-sm text-slate-600">{t('platformBusinessHint')}</p>
             </div>
             <Link
               href="/admin/subscriptions"
-              className="hidden sm:inline-flex text-sm text-blue-600 hover:text-blue-700 font-medium"
+              className="hidden sm:inline-flex text-sm text-indigo-700 hover:text-indigo-800 font-medium"
             >
               {t('manageSubscriptions')}
             </Link>
@@ -1175,8 +1175,8 @@ function DashboardPageContent() {
 
         <section className="mb-8">
           <div className="mb-3">
-            <h3 className="text-lg font-semibold text-gray-900">{t('platformActivity')}</h3>
-            <p className="text-sm text-gray-600">{t('platformActivityHint')}</p>
+            <h3 className="text-lg font-semibold text-slate-900">{t('platformActivity')}</h3>
+            <p className="text-sm text-slate-600">{t('platformActivityHint')}</p>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
             <StatsCard
@@ -1210,46 +1210,46 @@ function DashboardPageContent() {
               icon={<CreditCard className="w-5 h-5" />}
             />
           </div>
-          <p className="mt-3 text-sm text-gray-500">{t('conferenceTurnoverHint')}</p>
+          <p className="mt-3 text-sm text-slate-500">{t('conferenceTurnoverHint')}</p>
         </section>
 
         {/* Quick Actions – one primary + calm secondary links */}
-        <div className="mb-6 overflow-hidden rounded-lg border border-gray-200 bg-white">
-          <div className="border-b border-gray-200 bg-gray-50/80 px-4 py-2.5">
-            <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+        <div className="mb-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <div className="border-b border-slate-200 bg-slate-50/80 px-4 py-2.5">
+            <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
               {t('quickActions')}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2 p-3">
             <Link
               href="/admin/conferences/new"
-              className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+              className="inline-flex items-center gap-2 rounded-[10px] bg-indigo-700 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-indigo-800"
             >
               <Plus className="w-4 h-4" />
               {t('createConference')}
             </Link>
             <Link
               href="/admin/users"
-              className="inline-flex items-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+              className="inline-flex items-center gap-2 rounded-[10px] border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
             >
               <UsersIcon className="w-4 h-4" />
               {t('manageUsers')}
             </Link>
             <Link
               href="/admin/inquiries"
-              className="inline-flex items-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+              className="inline-flex items-center gap-2 rounded-[10px] border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
             >
               <Mail className="w-4 h-4" />
               {t('viewInquiries')}
               {inquiryStats.newInquiries > 0 && (
-                <span className="rounded bg-blue-100 px-1.5 py-0.5 text-xs font-semibold text-blue-800">
+                <span className="rounded bg-indigo-100 px-1.5 py-0.5 text-xs font-semibold text-indigo-800">
                   {inquiryStats.newInquiries}
                 </span>
               )}
             </Link>
             <Link
               href="/admin/conferences"
-              className="inline-flex items-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+              className="inline-flex items-center gap-2 rounded-[10px] border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
             >
               <BarChart3 className="w-4 h-4" />
               {t('allConferencesLink')}
@@ -1261,49 +1261,49 @@ function DashboardPageContent() {
         {inquiryStats.totalInquiries > 0 && (
           <div className="mb-8">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xl font-bold text-gray-900">{t('salesLeads')}</h3>
+              <h3 className="text-xl font-bold text-slate-900">{t('salesLeads')}</h3>
               <Link
                 href="/admin/inquiries"
-                className="text-sm text-blue-600 hover:text-blue-700 font-medium flex items-center gap-1"
+                className="text-sm text-indigo-700 hover:text-indigo-800 font-medium flex items-center gap-1"
               >
                 {t('viewAllInquiries')}
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-6 text-white shadow-lg">
+              <div className="rounded-xl bg-[#080d1c] p-6 text-white">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-blue-100 text-sm font-medium">{t('newInquiries')}</span>
-                  <Mail className="w-8 h-8 text-blue-200" />
+                  <span className="text-slate-300 text-sm font-medium">{t('newInquiries')}</span>
+                  <Mail className="w-8 h-8 text-sky-300" />
                 </div>
                 <p className="text-4xl font-bold mb-1">{inquiryStats.newInquiries}</p>
-                <p className="text-blue-100 text-sm">{t('awaitingResponse')}</p>
+                <p className="text-slate-300 text-sm">{t('awaitingResponse')}</p>
               </div>
 
-              <div className="bg-white rounded-lg p-6 border-2 border-gray-200 shadow-sm">
+              <div className="rounded-xl border border-slate-200 bg-white p-6">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-gray-600 text-sm font-medium">{t('totalInquiries')}</span>
-                  <FileText className="w-8 h-8 text-gray-400" />
+                  <span className="text-slate-600 text-sm font-medium">{t('totalInquiries')}</span>
+                  <FileText className="w-8 h-8 text-slate-400" />
                 </div>
-                <p className="text-4xl font-bold text-gray-900 mb-1">{inquiryStats.totalInquiries}</p>
-                <p className="text-gray-600 text-sm">{t('allTime')}</p>
+                <p className="text-4xl font-bold text-slate-900 mb-1">{inquiryStats.totalInquiries}</p>
+                <p className="text-slate-600 text-sm">{t('allTime')}</p>
               </div>
 
-              <div className="bg-white rounded-lg p-6 border-2 border-gray-200 shadow-sm">
+              <div className="rounded-xl border border-slate-200 bg-white p-6">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-gray-600 text-sm font-medium">{t('conversionRate')}</span>
-                  <TrendingUp className="w-8 h-8 text-gray-400" />
+                  <span className="text-slate-600 text-sm font-medium">{t('conversionRate')}</span>
+                  <TrendingUp className="w-8 h-8 text-slate-400" />
                 </div>
                 <p className="text-4xl font-bold text-green-600 mb-1">{inquiryStats.conversionRate.toFixed(1)}%</p>
-                <p className="text-gray-600 text-sm">{t('leadToCustomer')}</p>
+                <p className="text-slate-600 text-sm">{t('leadToCustomer')}</p>
               </div>
 
-              <div className="bg-white rounded-lg p-6 border-2 border-gray-200 shadow-sm">
+              <div className="rounded-xl border border-slate-200 bg-white p-6">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-gray-600 text-sm font-medium">{t('last7Days')}</span>
-                  <Calendar className="w-8 h-8 text-gray-400" />
+                  <span className="text-slate-600 text-sm font-medium">{t('last7Days')}</span>
+                  <Calendar className="w-8 h-8 text-slate-400" />
                 </div>
-                <p className="text-4xl font-bold text-purple-600 mb-1">{inquiryStats.inquiriesLast7Days}</p>
-                <p className="text-gray-600 text-sm">{t('recentLeads')}</p>
+                <p className="text-4xl font-bold text-indigo-700 mb-1">{inquiryStats.inquiriesLast7Days}</p>
+                <p className="text-slate-600 text-sm">{t('recentLeads')}</p>
               </div>
             </div>
           </div>
@@ -1311,40 +1311,40 @@ function DashboardPageContent() {
 
         {/* Team (Conference Admins) – table with Avatar – Platform Overview */}
         {isSuperAdmin && !isImpersonating && (
-          <div className="mb-8 bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-            <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+          <div className="mb-8 rounded-xl border border-slate-200 bg-white overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <UserCog className="w-5 h-5 text-purple-600" />
-                <h3 className="text-lg font-semibold text-gray-900">{t('team')}</h3>
-                <span className="text-sm text-gray-500">
+                <UserCog className="w-5 h-5 text-indigo-700" />
+                <h3 className="text-lg font-semibold text-slate-900">{t('team')}</h3>
+                <span className="text-sm text-slate-500">
                   ({loadingAdmins ? t('loadingTeam') : conferenceAdmins.length})
                 </span>
               </div>
               <Link
                 href="/admin/users"
-                className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+                className="text-sm text-indigo-700 hover:text-indigo-800 font-medium"
               >
                 {t('manageAll')}
               </Link>
             </div>
             <div className="p-6">
-              <p className="text-sm text-gray-600 mb-4">
+              <p className="text-sm text-slate-600 mb-4">
                 {t('viewDashboardAsAdmin')}
               </p>
               {loadingAdmins ? (
                 <div className="text-center py-8">
-                  <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
-                  <p className="text-sm text-gray-500">{t('loadingTeam')}</p>
+                  <div className="w-8 h-8 border-4 border-indigo-700 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+                  <p className="text-sm text-slate-500">{t('loadingTeam')}</p>
                 </div>
               ) : conferenceAdmins.length === 0 ? (
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-lg border border-dashed border-gray-300 bg-gray-50 p-4">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-4">
                   <div>
-                    <p className="font-medium text-gray-900">{t('noConferenceAdminsFound')}</p>
-                    <p className="text-sm text-gray-600 mt-1">{t('createConferenceAdminsHint')}</p>
+                    <p className="font-medium text-slate-900">{t('noConferenceAdminsFound')}</p>
+                    <p className="text-sm text-slate-600 mt-1">{t('createConferenceAdminsHint')}</p>
                   </div>
                   <Link
                     href="/admin/users/new"
-                    className="inline-flex shrink-0 items-center justify-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium text-sm"
+                    className="inline-flex shrink-0 items-center justify-center gap-2 px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white rounded-[10px] font-medium text-sm"
                   >
                     <Plus className="w-4 h-4" />
                     {t('createConferenceAdmin')}
@@ -1352,29 +1352,29 @@ function DashboardPageContent() {
                 </div>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="min-w-full divide-y divide-gray-200">
-                    <thead className="bg-gray-50">
+                  <table className="min-w-full divide-y divide-slate-200">
+                    <thead className="bg-slate-50">
                       <tr>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
                           {t('member')}
                         </th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
                           {t('email')}
                         </th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
                           {t('organization')}
                         </th>
-                        <th className="px-4 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                        <th className="px-4 py-3 text-center text-xs font-semibold text-slate-700 uppercase tracking-wider">
                           {t('conferences')}
                         </th>
-                        <th className="px-4 py-3 text-right text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                        <th className="px-4 py-3 text-right text-xs font-semibold text-slate-700 uppercase tracking-wider">
                           {t('action')}
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="bg-white divide-y divide-gray-200">
+                    <tbody className="bg-white divide-y divide-slate-200">
                       {conferenceAdmins.slice(0, 10).map((admin) => (
-                        <tr key={admin.id} className="hover:bg-gray-50 transition-colors">
+                        <tr key={admin.id} className="hover:bg-slate-50 transition-colors">
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-3">
                               <Avatar
@@ -1382,23 +1382,23 @@ function DashboardPageContent() {
                                 email={admin.email}
                                 size="md"
                               />
-                              <span className="font-medium text-gray-900">
+                              <span className="font-medium text-slate-900">
                                 {admin.full_name || t('noName')}
                               </span>
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-sm text-gray-600">{admin.email}</td>
-                          <td className="px-4 py-3 text-sm text-gray-500">
+                          <td className="px-4 py-3 text-sm text-slate-600">{admin.email}</td>
+                          <td className="px-4 py-3 text-sm text-slate-500">
                             {admin.organization || c('none')}
                           </td>
-                          <td className="px-4 py-3 text-center text-sm text-gray-600">
+                          <td className="px-4 py-3 text-center text-sm text-slate-600">
                             {admin.assigned_conferences_count || 0}
                           </td>
                           <td className="px-4 py-3 text-right">
                             <button
                               onClick={() => handleImpersonate(admin.id)}
                               disabled={impersonatingUserId === admin.id}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-[10px] text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                               {impersonatingUserId === admin.id ? (
                                 <>
@@ -1421,7 +1421,7 @@ function DashboardPageContent() {
                     <div className="mt-4 text-center">
                       <Link
                         href="/admin/users"
-                        className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+                        className="text-sm text-indigo-700 hover:text-indigo-800 font-medium"
                       >
                         {t('viewAllCount', { count: conferenceAdmins.length })}
                       </Link>
@@ -1434,12 +1434,12 @@ function DashboardPageContent() {
         )}
 
         {/* All Conferences List */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
-          <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-gray-900">{t('allConferences')}</h3>
+        <div className="rounded-xl border border-slate-200 bg-white">
+          <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+            <h3 className="text-lg font-semibold text-slate-900">{t('allConferences')}</h3>
             <Link
               href="/admin/conferences"
-              className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+              className="text-sm text-indigo-700 hover:text-indigo-800 font-medium"
             >
               {t('manageAll')}
             </Link>
@@ -1447,27 +1447,27 @@ function DashboardPageContent() {
           <div className="p-6">
             {conferences.length === 0 ? (
               <div className="text-center py-12">
-                <Building2 className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                <p className="text-gray-500 mb-4">{t('noConferencesYet')}</p>
+                <Building2 className="w-16 h-16 text-slate-300 mx-auto mb-4" />
+                <p className="text-slate-500 mb-4">{t('noConferencesYet')}</p>
                 <Link
                   href="/admin/conferences/new"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-700 text-white rounded-[10px] font-semibold hover:bg-indigo-800 transition-colors"
                 >
                   <Plus className="w-5 h-5" />
                   {t('createFirstConference')}
                 </Link>
               </div>
             ) : (
-              <div className="divide-y divide-gray-100">
+              <div className="divide-y divide-slate-100">
                 {conferences.slice(0, 5).map((conf) => (
                   <Link
                     key={conf.id}
                     href={`/admin/conferences/${conf.id}/settings`}
-                    className="flex items-center justify-between gap-3 px-1 py-3 transition-colors hover:bg-gray-50/80"
+                    className="flex items-center justify-between gap-3 px-1 py-3 transition-colors hover:bg-slate-50/80"
                   >
                     <div className="min-w-0 flex-1">
-                      <h4 className="truncate text-sm font-medium text-gray-900">{conf.name}</h4>
-                      <p className="mt-0.5 text-xs text-gray-500">
+                      <h4 className="truncate text-sm font-medium text-slate-900">{conf.name}</h4>
+                      <p className="mt-0.5 text-xs text-slate-500">
                         {conf.location || t('noLocationSet')}
                       </p>
                     </div>
@@ -1475,7 +1475,7 @@ function DashboardPageContent() {
                       <StatusBadge tone={conf.published ? 'success' : 'neutral'}>
                         {conf.published ? t('published') : t('draft')}
                       </StatusBadge>
-                      <Eye className="h-4 w-4 text-gray-400" />
+                      <Eye className="h-4 w-4 text-slate-400" />
                     </div>
                   </Link>
                 ))}
@@ -1547,14 +1547,14 @@ function DashboardPageContent() {
       <div className="mb-8">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h2 className="text-3xl font-bold text-gray-900">
+            <h2 className="text-3xl font-bold text-slate-900">
               {shouldShowOverview
                 ? t('allConferencesOverview')
                 : currentConference
                   ? `${currentConference.name} – ${t('title')}`
                   : t('dashboardOverview')}
             </h2>
-            <p className="mt-2 text-gray-600">
+            <p className="mt-2 text-slate-600">
               {shouldShowOverview
                 ? t('manageConferencesCount', { count: conferences.length })
                 : t('welcomeDashboard')}
@@ -1563,7 +1563,7 @@ function DashboardPageContent() {
           <div className="flex items-center gap-3">
             {/* View Mode Toggle - multiple conferences or super admin (platform view) */}
             {(conferences.length > 1 || (isSuperAdmin && !isImpersonating)) && (
-              <div className="flex items-center gap-2 bg-gray-100 rounded-lg p-1">
+              <div className="flex items-center gap-2 bg-slate-100 rounded-lg p-1">
                 {isSuperAdmin && !isImpersonating && (
                   <button
                     onClick={() => {
@@ -1572,8 +1572,8 @@ function DashboardPageContent() {
                     }}
                     className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                       viewMode === 'platform'
-                        ? 'bg-white text-gray-900 shadow-sm'
-                        : 'text-gray-600 hover:text-gray-900'
+                        ? 'bg-white text-slate-900 shadow-none'
+                        : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     <Globe className="w-4 h-4 inline mr-2" />
@@ -1587,8 +1587,8 @@ function DashboardPageContent() {
                   }}
                   className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                     shouldShowOverview
-                      ? 'bg-white text-gray-900 shadow-sm'
-                      : 'text-gray-600 hover:text-gray-900'
+                      ? 'bg-white text-slate-900 shadow-none'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   <BarChart3 className="w-4 h-4 inline mr-2" />
@@ -1603,8 +1603,8 @@ function DashboardPageContent() {
                   }}
                   className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                     !shouldShowOverview
-                      ? 'bg-white text-gray-900 shadow-sm'
-                      : 'text-gray-600 hover:text-gray-900'
+                      ? 'bg-white text-slate-900 shadow-none'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   <Building2 className="w-4 h-4 inline mr-2" />
@@ -1619,7 +1619,7 @@ function DashboardPageContent() {
                     href={`/conferences/${currentConference.slug}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2 bg-white border border-blue-300 rounded-lg hover:bg-blue-50 transition-colors text-blue-600 hover:text-blue-700"
+                    className="flex items-center gap-2 px-4 py-2 bg-white border border-indigo-300 rounded-[10px] hover:bg-indigo-50 transition-colors text-indigo-700 hover:text-indigo-800"
                   >
                     <Eye className="w-4 h-4" />
                     View Conference Site
@@ -1628,7 +1628,7 @@ function DashboardPageContent() {
                 )}
                 <Link
                   href={`/admin/conferences/${currentConference.id}/settings`}
-                  className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
                 >
                   <Settings className="w-4 h-4" />
                   {t('settings')}
@@ -1642,21 +1642,21 @@ function DashboardPageContent() {
       {/* Overview Mode - All Conferences Table */}
       {shouldShowOverview && (
         <>
-          <div className="mb-4 overflow-hidden rounded-lg border border-gray-200 bg-white p-3">
+          <div className="mb-4 overflow-hidden rounded-xl border border-slate-200 bg-white p-3">
             <div className="grid gap-3 md:grid-cols-2">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   placeholder={t('searchConferencesPlaceholder')}
                   value={conferenceSearchTerm}
                   onChange={(e) => setConferenceSearchTerm(e.target.value)}
-                  className="w-full rounded-md border border-gray-300 py-2 pl-9 pr-9 text-sm outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                  className="w-full rounded-md border border-slate-300 py-2 pl-9 pr-9 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
                 />
                 {conferenceSearchTerm && (
                   <button
                     onClick={() => setConferenceSearchTerm('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 transition-colors hover:text-gray-600"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-slate-600"
                     aria-label="Clear search"
                   >
                     <X className="h-4 w-4" />
@@ -1665,11 +1665,11 @@ function DashboardPageContent() {
               </div>
 
               <div className="relative">
-                <Filter className="pointer-events-none absolute left-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <Filter className="pointer-events-none absolute left-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <select
                   value={eventTypeFilter}
                   onChange={(e) => setEventTypeFilter(e.target.value)}
-                  className="w-full cursor-pointer appearance-none rounded-md border border-gray-300 bg-white py-2 pl-9 pr-4 text-sm outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                  className="w-full cursor-pointer appearance-none rounded-md border border-slate-300 bg-white py-2 pl-9 pr-4 text-sm outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
                 >
                   <option value="all">{t('eventTypeAll')}</option>
                   <option value="conference">{t('eventTypeConference')}</option>
@@ -1683,34 +1683,34 @@ function DashboardPageContent() {
             </div>
           </div>
 
-          <div className="mb-6 overflow-hidden rounded-lg border border-gray-200 bg-white">
-            <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
+          <div className="mb-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
               <div>
-                <h3 className="text-sm font-semibold text-gray-900">
+                <h3 className="text-sm font-semibold text-slate-900">
                   {t('allEventsCount', { count: filteredConferences.length })}
                 </h3>
                 {eventTypeFilter !== 'all' && (
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-slate-500">
                     {t('filteredBy', { type: eventTypeFilter })}
                   </p>
                 )}
               </div>
               <Link
                 href="/admin/conferences"
-                className="text-sm font-medium text-blue-600 hover:text-blue-700"
+                className="text-sm font-medium text-indigo-700 hover:text-indigo-800"
               >
                 {t('manageAll')}
               </Link>
             </div>
             {loadingConferenceStats ? (
               <div className="px-4 py-10 text-center">
-                <div className="mx-auto mb-2 h-7 w-7 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
-                <p className="text-sm text-gray-500">{t('loadingStatistics')}</p>
+                <div className="mx-auto mb-2 h-7 w-7 animate-spin rounded-full border-2 border-indigo-700 border-t-transparent" />
+                <p className="text-sm text-slate-500">{t('loadingStatistics')}</p>
               </div>
             ) : filteredConferences.length === 0 ? (
               <div className="px-4 py-10 text-center">
-                <Building2 className="mx-auto mb-2 h-8 w-8 text-gray-300" />
-                <p className="text-sm text-gray-500">
+                <Building2 className="mx-auto mb-2 h-8 w-8 text-slate-300" />
+                <p className="text-sm text-slate-500">
                   {eventTypeFilter !== 'all' || conferenceSearchTerm
                     ? t('noEventsMatch')
                     : t('noEventsFound')}
@@ -1718,36 +1718,36 @@ function DashboardPageContent() {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200 text-sm">
-                  <thead className="bg-gray-50">
+                <table className="min-w-full divide-y divide-slate-200 text-sm">
+                  <thead className="bg-slate-50">
                     <tr>
-                      <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                      <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                         {t('eventHeader')}
                       </th>
-                      <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                      <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                         {t('typeHeader')}
                       </th>
-                      <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                      <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                         {c('status')}
                       </th>
-                      <th className="px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wide text-gray-500">
+                      <th className="px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wide text-slate-500">
                         {t('registrationsHeader')}
                       </th>
-                      <th className="px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wide text-gray-500">
+                      <th className="px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wide text-slate-500">
                         {t('paid')}
                       </th>
-                      <th className="px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wide text-gray-500">
+                      <th className="px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wide text-slate-500">
                         {t('statusPending')}
                       </th>
-                      <th className="px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wide text-gray-500">
+                      <th className="px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wide text-slate-500">
                         {t('checkedIn')}
                       </th>
-                      <th className="px-4 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">
+                      <th className="px-4 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">
                         {t('actionsHeader')}
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100 bg-white">
+                  <tbody className="divide-y divide-slate-100 bg-white">
                     {filteredConferences.map((conf) => {
                       const confStats = conferenceStats[conf.id] || {
                         totalRegistrations: 0,
@@ -1758,7 +1758,7 @@ function DashboardPageContent() {
                       return (
                         <tr
                           key={conf.id}
-                          className="cursor-pointer hover:bg-gray-50/80"
+                          className="cursor-pointer hover:bg-slate-50/80"
                           onClick={() => {
                             setCurrentConference(conf)
                             setViewMode('single')
@@ -1766,10 +1766,10 @@ function DashboardPageContent() {
                         >
                           <td className="px-4 py-2.5">
                             <div className="min-w-0">
-                              <div className="truncate font-medium text-gray-900">
+                              <div className="truncate font-medium text-slate-900">
                                 {conf.name}
                               </div>
-                              <div className="mt-0.5 flex items-center gap-1 text-xs text-gray-500">
+                              <div className="mt-0.5 flex items-center gap-1 text-xs text-slate-500">
                                 <MapPin className="h-3 w-3" />
                                 {conf.location || t('noLocationSet')}
                               </div>
@@ -1785,7 +1785,7 @@ function DashboardPageContent() {
                               {conf.published ? t('published') : t('draft')}
                             </StatusBadge>
                           </td>
-                          <td className="whitespace-nowrap px-4 py-2.5 text-center font-medium text-gray-900">
+                          <td className="whitespace-nowrap px-4 py-2.5 text-center font-medium text-slate-900">
                             {confStats.totalRegistrations}
                           </td>
                           <td className="whitespace-nowrap px-4 py-2.5 text-center text-emerald-700">
@@ -1794,7 +1794,7 @@ function DashboardPageContent() {
                           <td className="whitespace-nowrap px-4 py-2.5 text-center text-amber-700">
                             {confStats.pendingPayments}
                           </td>
-                          <td className="whitespace-nowrap px-4 py-2.5 text-center text-blue-700">
+                          <td className="whitespace-nowrap px-4 py-2.5 text-center text-indigo-800">
                             {confStats.checkedIn}
                           </td>
                           <td className="whitespace-nowrap px-4 py-2.5 text-right">
@@ -1804,14 +1804,14 @@ function DashboardPageContent() {
                                 setCurrentConference(conf)
                                 setViewMode('single')
                               }}
-                              className="mr-3 font-medium text-blue-600 hover:text-blue-700"
+                              className="mr-3 font-medium text-indigo-700 hover:text-indigo-800"
                             >
                               {t('viewDetails')}
                             </button>
                             <Link
                               href={`/admin/conferences/${conf.id}/settings`}
                               onClick={(e) => e.stopPropagation()}
-                              className="text-gray-500 hover:text-gray-800"
+                              className="text-slate-500 hover:text-slate-800"
                             >
                               <Settings className="inline h-4 w-4" />
                             </Link>
@@ -1829,30 +1829,30 @@ function DashboardPageContent() {
 
       {/* Quick Actions – compact operational toolbar */}
       {currentConference && !shouldShowOverview && (
-        <div className="mb-6 overflow-hidden rounded-lg border border-gray-200 bg-white">
-          <div className="border-b border-gray-200 bg-gray-50/80 px-4 py-2.5">
-            <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+        <div className="mb-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <div className="border-b border-slate-200 bg-slate-50/80 px-4 py-2.5">
+            <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
               {t('quickActions')}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2 p-3">
             <Link
               href="/admin/registrations"
-              className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+              className="inline-flex items-center gap-2 rounded-[10px] bg-indigo-700 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-indigo-800"
             >
               <UsersIcon className="w-4 h-4" />
               {t('registrationsLabel')}
             </Link>
             <Link
               href="/admin/abstracts"
-              className="inline-flex items-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+              className="inline-flex items-center gap-2 rounded-[10px] border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
             >
               <FileText className="w-4 h-4" />
               {t('abstractsLabel')}
             </Link>
             <Link
               href="/admin/payments"
-              className="inline-flex items-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+              className="inline-flex items-center gap-2 rounded-[10px] border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
             >
               <CreditCard className="w-4 h-4" />
               {t('paymentsLabel')}
@@ -1864,14 +1864,14 @@ function DashboardPageContent() {
             </Link>
             <Link
               href={`/admin/conferences/${currentConference.id}/settings`}
-              className="inline-flex items-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+              className="inline-flex items-center gap-2 rounded-[10px] border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
             >
               <Settings className="w-4 h-4" />
               {t('settings')}
             </Link>
             <Link
               href="/admin/tickets"
-              className="inline-flex items-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+              className="inline-flex items-center gap-2 rounded-[10px] border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
             >
               <Ticket className="w-4 h-4" />
               {t('ticketsLabel')}
@@ -1883,41 +1883,41 @@ function DashboardPageContent() {
 
       {/* Team (Conference Admins) – table with Avatar (Telerik-style) */}
       {isSuperAdmin && !isImpersonating && !currentConference && (
-        <div className="mb-8 bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-          <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+        <div className="mb-8 rounded-xl border border-slate-200 bg-white overflow-hidden">
+          <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <UserCog className="w-5 h-5 text-purple-600" />
-              <h3 className="text-lg font-semibold text-gray-900">{t('team')}</h3>
-                <span className="text-sm text-gray-500">
+              <UserCog className="w-5 h-5 text-indigo-700" />
+              <h3 className="text-lg font-semibold text-slate-900">{t('team')}</h3>
+                <span className="text-sm text-slate-500">
                   ({loadingAdmins ? t('loadingTeam') : conferenceAdmins.length})
               </span>
             </div>
             <Link
               href="/admin/users"
-              className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+              className="text-sm text-indigo-700 hover:text-indigo-800 font-medium"
             >
               {t('manageAll')}
             </Link>
           </div>
           <div className="p-6">
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-slate-600 mb-4">
               {t('viewDashboardAsAdmin')}
             </p>
             {loadingAdmins ? (
               <div className="text-center py-8">
-                <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
-                <p className="text-sm text-gray-500">{t('loadingTeam')}</p>
+                <div className="w-8 h-8 border-4 border-indigo-700 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+                <p className="text-sm text-slate-500">{t('loadingTeam')}</p>
               </div>
             ) : conferenceAdmins.length === 0 ? (
               <div className="text-center py-8">
-                <UserCog className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                <p className="text-gray-600 mb-2">{t('noConferenceAdminsFound')}</p>
-                <p className="text-sm text-gray-500 mb-4">
+                <UserCog className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+                <p className="text-slate-600 mb-2">{t('noConferenceAdminsFound')}</p>
+                <p className="text-sm text-slate-500 mb-4">
                   {t('createConferenceAdminsHint')}
                 </p>
                 <Link
                   href="/admin/users/new"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium text-sm"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white rounded-[10px] font-medium text-sm"
                 >
                   <Plus className="w-4 h-4" />
                   {t('createConferenceAdmin')}
@@ -1925,29 +1925,29 @@ function DashboardPageContent() {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200">
-                  <thead className="bg-gray-50">
+                <table className="min-w-full divide-y divide-slate-200">
+                  <thead className="bg-slate-50">
                     <tr>
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
                         {t('member')}
                       </th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
                         {t('email')}
                       </th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
                         {t('organization')}
                       </th>
-                      <th className="px-4 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                      <th className="px-4 py-3 text-center text-xs font-semibold text-slate-700 uppercase tracking-wider">
                         {t('conferences')}
                       </th>
-                      <th className="px-4 py-3 text-right text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                      <th className="px-4 py-3 text-right text-xs font-semibold text-slate-700 uppercase tracking-wider">
                         {t('action')}
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="bg-white divide-y divide-gray-200">
+                  <tbody className="bg-white divide-y divide-slate-200">
                     {conferenceAdmins.slice(0, 10).map((admin) => (
-                      <tr key={admin.id} className="hover:bg-gray-50 transition-colors">
+                      <tr key={admin.id} className="hover:bg-slate-50 transition-colors">
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-3">
                             <Avatar
@@ -1955,23 +1955,23 @@ function DashboardPageContent() {
                               email={admin.email}
                               size="md"
                             />
-                            <span className="font-medium text-gray-900">
+                            <span className="font-medium text-slate-900">
                               {admin.full_name || t('noName')}
                             </span>
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-sm text-gray-600">{admin.email}</td>
-                        <td className="px-4 py-3 text-sm text-gray-500">
+                        <td className="px-4 py-3 text-sm text-slate-600">{admin.email}</td>
+                        <td className="px-4 py-3 text-sm text-slate-500">
                           {admin.organization || c('none')}
                         </td>
-                        <td className="px-4 py-3 text-center text-sm text-gray-600">
+                        <td className="px-4 py-3 text-center text-sm text-slate-600">
                           {admin.assigned_conferences_count || 0}
                         </td>
                         <td className="px-4 py-3 text-right">
                           <button
                             onClick={() => handleImpersonate(admin.id)}
                             disabled={impersonatingUserId === admin.id}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-[10px] text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             {impersonatingUserId === admin.id ? (
                               <>
@@ -1994,7 +1994,7 @@ function DashboardPageContent() {
                   <div className="mt-4 text-center">
                     <Link
                       href="/admin/users"
-                      className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+                      className="text-sm text-indigo-700 hover:text-indigo-800 font-medium"
                     >
                       {t('viewAllCount', { count: conferenceAdmins.length })}
                     </Link>
@@ -2009,8 +2009,8 @@ function DashboardPageContent() {
       {currentConference && !shouldShowOverview && (
       <>
       <div className="mb-3">
-        <h3 className="text-base font-semibold text-gray-900">{t('conferenceSnapshot')}</h3>
-        <p className="mt-1 text-sm text-gray-500">{t('conferenceSnapshotHint')}</p>
+        <h3 className="text-base font-semibold text-slate-900">{t('conferenceSnapshot')}</h3>
+        <p className="mt-1 text-sm text-slate-500">{t('conferenceSnapshotHint')}</p>
       </div>
 
       {/* Stats Grid */}
@@ -2079,46 +2079,46 @@ function DashboardPageContent() {
       </div>
 
       {/* Operational table first — same pattern as real admin panels */}
-      <div className="mb-6 overflow-hidden rounded-lg border border-gray-200 bg-white">
-        <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
+      <div className="mb-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
           <div>
-            <h3 className="text-sm font-semibold text-gray-900">{t('recentRegistrations')}</h3>
-            <p className="text-xs text-gray-500">{t('recentRegistrationsHint')}</p>
+            <h3 className="text-sm font-semibold text-slate-900">{t('recentRegistrations')}</h3>
+            <p className="text-xs text-slate-500">{t('recentRegistrationsHint')}</p>
           </div>
           <Link
             href="/admin/registrations"
-            className="text-sm font-medium text-blue-600 hover:text-blue-700"
+            className="text-sm font-medium text-indigo-700 hover:text-indigo-800"
           >
             {t('viewAllLink')}
           </Link>
         </div>
         {stats.recentRegistrations.length === 0 ? (
-          <div className="px-4 py-10 text-center text-sm text-gray-500">
+          <div className="px-4 py-10 text-center text-sm text-slate-500">
             {t('noRegistrationsYet')}
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200 text-sm">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-slate-200 text-sm">
+              <thead className="bg-slate-50">
                 <tr>
-                  <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                     {t('member')}
                   </th>
-                  <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                     {t('email')}
                   </th>
-                  <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                     {c('status')}
                   </th>
-                  <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                     {t('paidBy')}
                   </th>
-                  <th className="px-4 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  <th className="px-4 py-2.5 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">
                     {t('dateHeader')}
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 bg-white">
+              <tbody className="divide-y divide-slate-100 bg-white">
                 {stats.recentRegistrations.map((reg) => {
                   const contact = extractContact(reg)
                   const displayName =
@@ -2126,14 +2126,14 @@ function DashboardPageContent() {
                     reg.registration_number ||
                     t('noName')
                   return (
-                    <tr key={reg.id} className="hover:bg-gray-50/80">
+                    <tr key={reg.id} className="hover:bg-slate-50/80">
                       <td className="whitespace-nowrap px-4 py-2.5">
                         <div className="flex items-center gap-2.5">
                           <Avatar name={displayName} email={contact.email} size="sm" />
-                          <span className="font-medium text-gray-900">{displayName}</span>
+                          <span className="font-medium text-slate-900">{displayName}</span>
                         </div>
                       </td>
-                      <td className="max-w-[220px] truncate px-4 py-2.5 text-gray-600">
+                      <td className="max-w-[220px] truncate px-4 py-2.5 text-slate-600">
                         {contact.email || '—'}
                       </td>
                       <td className="whitespace-nowrap px-4 py-2.5">
@@ -2158,7 +2158,7 @@ function DashboardPageContent() {
                           }}
                         />
                       </td>
-                      <td className="whitespace-nowrap px-4 py-2.5 text-right text-gray-500">
+                      <td className="whitespace-nowrap px-4 py-2.5 text-right text-slate-500">
                         {new Date(reg.created_at).toLocaleDateString('hr-HR')}
                       </td>
                     </tr>
@@ -2182,24 +2182,24 @@ function DashboardPageContent() {
       )}
 
       {/* Analytics & Insights – secondary, collapsed by default */}
-      <div className="mb-6 overflow-hidden rounded-lg border border-gray-200 bg-white">
+      <div className="mb-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
         <button
           type="button"
           onClick={() => setAnalyticsExpanded(!analyticsExpanded)}
-          className="flex w-full items-center justify-between bg-gray-50/80 px-4 py-3 text-left transition-colors hover:bg-gray-100"
+          className="flex w-full items-center justify-between bg-slate-50/80 px-4 py-3 text-left transition-colors hover:bg-slate-100"
         >
           <div>
-            <h3 className="text-sm font-semibold text-gray-900">{t('analyticsInsights')}</h3>
-            <p className="text-xs text-gray-500">{t('analyticsInsightsHint')}</p>
+            <h3 className="text-sm font-semibold text-slate-900">{t('analyticsInsights')}</h3>
+            <p className="text-xs text-slate-500">{t('analyticsInsightsHint')}</p>
           </div>
           {analyticsExpanded ? (
-            <ChevronUp className="h-5 w-5 text-gray-500" />
+            <ChevronUp className="h-5 w-5 text-slate-500" />
           ) : (
-            <ChevronDown className="h-5 w-5 text-gray-500" />
+            <ChevronDown className="h-5 w-5 text-slate-500" />
           )}
         </button>
         {analyticsExpanded && (
-          <div className="space-y-6 border-t border-gray-200 p-4">
+          <div className="space-y-6 border-t border-slate-200 p-4">
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               {chartData.registrationsByDay.length > 0 && (
                 <RegistrationsByDayChart data={chartData.registrationsByDay} />
@@ -2254,7 +2254,7 @@ export default function DashboardPage() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center h-64">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-700"></div>
         </div>
       }
     >

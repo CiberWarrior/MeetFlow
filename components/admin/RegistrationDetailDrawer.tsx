@@ -43,10 +43,10 @@ function Section({
   children: React.ReactNode
 }) {
   return (
-    <section className="border border-gray-200 rounded-xl overflow-hidden">
-      <div className="flex items-center gap-2 px-4 py-3 bg-gray-50 border-b border-gray-200">
-        <span className="text-gray-500">{icon}</span>
-        <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
+    <section className="border border-slate-200 rounded-xl overflow-hidden">
+      <div className="flex items-center gap-2 px-4 py-3 bg-slate-50 border-b border-slate-200">
+        <span className="text-slate-500">{icon}</span>
+        <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
       </div>
       <div className="px-4 py-3 space-y-2">{children}</div>
     </section>
@@ -56,8 +56,8 @@ function Section({
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex justify-between gap-4 text-sm">
-      <dt className="text-gray-500 shrink-0">{label}</dt>
-      <dd className="font-medium text-gray-900 text-right break-words">{value || '—'}</dd>
+      <dt className="text-slate-500 shrink-0">{label}</dt>
+      <dd className="font-medium text-slate-900 text-right break-words">{value || '—'}</dd>
     </div>
   )
 }
@@ -143,20 +143,20 @@ export default function RegistrationDetailDrawer({
         aria-modal="true"
         aria-labelledby="registration-detail-title"
       >
-        <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-gray-200 bg-white shrink-0">
+        <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-slate-200 bg-white shrink-0">
           <div className="min-w-0">
-            <p className="text-xs font-medium text-blue-600 uppercase tracking-wide">
+            <p className="text-xs font-medium text-indigo-700 uppercase tracking-wide">
               {registration.registration_number || t('detailsNoRegNumber')}
             </p>
-            <h2 id="registration-detail-title" className="text-lg font-bold text-gray-900 truncate">
+            <h2 id="registration-detail-title" className="text-lg font-bold text-slate-900 truncate">
               {[registration.firstName, registration.lastName].filter(Boolean).join(' ') || t('detailsUnnamed')}
             </h2>
-            <p className="text-sm text-gray-500 truncate">{registration.email || '—'}</p>
+            <p className="text-sm text-slate-500 truncate">{registration.email || '—'}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+            className="p-2 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
             aria-label={t('close')}
           >
             <X className="w-5 h-5" />
@@ -199,16 +199,16 @@ export default function RegistrationDetailDrawer({
                 <Row label={t('departure')} value={formatAdminDate(acc.departureDate, locale)} />
               </>
             ) : (
-              <p className="text-sm text-gray-500">{t('detailsNoAccommodation')}</p>
+              <p className="text-sm text-slate-500">{t('detailsNoAccommodation')}</p>
             )}
           </Section>
 
           {addonLabels.length > 0 && (
             <Section title={t('detailsAddons')} icon={<Package className="w-4 h-4" />}>
-              <ul className="text-sm text-gray-900 space-y-1">
+              <ul className="text-sm text-slate-900 space-y-1">
                 {addonLabels.map((label) => (
                   <li key={label} className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
                     {label}
                   </li>
                 ))}
@@ -218,11 +218,11 @@ export default function RegistrationDetailDrawer({
 
           <Section title={t('detailsPayment')} icon={<CreditCard className="w-4 h-4" />}>
             <div className="flex justify-between items-center gap-4 text-sm">
-              <span className="text-gray-500">{t('status')}</span>
+              <span className="text-slate-500">{t('status')}</span>
               <PaymentStatusBadge status={registration.paymentStatus || 'pending'} labels={statusLabels} />
             </div>
             <div className="flex justify-between items-center gap-4 text-sm">
-              <span className="text-gray-500">{t('paymentMethod')}</span>
+              <span className="text-slate-500">{t('paymentMethod')}</span>
               <PaymentMethodBadge method={registration.paymentMethod} labels={paymentLabels} />
             </div>
             <Row label={t('payment')} value={registration.paymentRequired ? t('yes') : t('no')} />
@@ -255,7 +255,7 @@ export default function RegistrationDetailDrawer({
                     showError(error instanceof Error ? error.message : t('viewProof'))
                   })
                 }}
-                className="inline-flex items-center gap-1.5 text-sm text-blue-600 hover:text-blue-800"
+                className="inline-flex items-center gap-1.5 text-sm text-indigo-700 hover:text-indigo-800"
               >
                 <ExternalLink className="w-4 h-4" />
                 {t('viewProof')}
@@ -265,7 +265,7 @@ export default function RegistrationDetailDrawer({
               <button
                 type="button"
                 onClick={() => void downloadProforma()}
-                className="inline-flex items-center gap-1.5 text-sm text-blue-600 hover:text-blue-800"
+                className="inline-flex items-center gap-1.5 text-sm text-indigo-700 hover:text-indigo-800"
               >
                 <Download className="w-4 h-4" />
                 {t('downloadProforma')}
@@ -285,7 +285,7 @@ export default function RegistrationDetailDrawer({
 
           <Section title={t('checkIn')} icon={<QrCode className="w-4 h-4" />}>
             <div className="flex justify-between items-center gap-4 text-sm">
-              <span className="text-gray-500">{t('checkIn')}</span>
+              <span className="text-slate-500">{t('checkIn')}</span>
               <StatusBadge tone={registration.checkedIn ? 'success' : 'neutral'}>
                 {registration.checkedIn ? t('checkedIn') : t('notCheckedIn')}
               </StatusBadge>
@@ -300,7 +300,7 @@ export default function RegistrationDetailDrawer({
 
           {(registration.participants?.length || 0) > 1 && (
             <Section title={t('detailsParticipants')} icon={<Users className="w-4 h-4" />}>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-slate-600">
                 {t('detailsParticipantCount', { count: registration.participants?.length || 0 })}
               </p>
             </Section>
@@ -321,7 +321,7 @@ export default function RegistrationDetailDrawer({
                             showError(error instanceof Error ? error.message : t('viewProof'))
                           })
                         }}
-                        className="text-blue-600 hover:text-blue-800 underline"
+                        className="text-indigo-700 hover:text-indigo-800 underline"
                       >
                         {t('viewProof')}
                       </button>
@@ -335,12 +335,12 @@ export default function RegistrationDetailDrawer({
           )}
         </div>
 
-        <div className="shrink-0 px-5 py-4 border-t border-gray-200 bg-gray-50 flex flex-wrap gap-2">
+        <div className="shrink-0 px-5 py-4 border-t border-slate-200 bg-slate-50 flex flex-wrap gap-2">
           {onCopyRegNumber && registration.registration_number && (
             <button
               type="button"
               onClick={() => onCopyRegNumber(registration.registration_number!)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
             >
               <Copy className="w-4 h-4" />
               {t('copyRegNumber')}
@@ -350,7 +350,7 @@ export default function RegistrationDetailDrawer({
             <button
               type="button"
               onClick={() => onCopyId(registration.id)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
               title={t('copyIdHint')}
             >
               <Copy className="w-4 h-4" />
@@ -361,7 +361,7 @@ export default function RegistrationDetailDrawer({
             <button
               type="button"
               onClick={() => onShowQr(registration)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-700 rounded-lg hover:bg-indigo-800"
             >
               <QrCode className="w-4 h-4" />
               {t('viewQrCode')}
@@ -370,7 +370,7 @@ export default function RegistrationDetailDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 ml-auto"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 ml-auto"
           >
             {t('close')}
           </button>

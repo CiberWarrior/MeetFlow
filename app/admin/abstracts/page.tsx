@@ -522,8 +522,8 @@ function AbstractsPageContent() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600">{t('loading')}</p>
+          <div className="w-16 h-16 border-4 border-indigo-700 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-slate-600">{t('loading')}</p>
         </div>
       </div>
     )
@@ -534,15 +534,15 @@ function AbstractsPageContent() {
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">{t('title')}</h1>
-          <p className="text-gray-600 mt-2">{t('subtitle')}</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">{t('title')}</h1>
+          <p className="text-slate-600 mt-2">{t('subtitle')}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={exportToExcel}
             disabled={filteredAbstracts.length === 0}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 disabled:opacity-50"
           >
             <FileSpreadsheet className="w-4 h-4" />
             {t('exportExcel')}
@@ -551,7 +551,7 @@ function AbstractsPageContent() {
             type="button"
             onClick={() => remindReviewers()}
             disabled={reminding || !reviewConferenceId || stats.pendingReviews === 0}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 disabled:opacity-50"
           >
             <BellRing className="w-4 h-4" />
             {reminding ? t('sendingReminders') : t('remindAllReviewers')}
@@ -592,21 +592,21 @@ function AbstractsPageContent() {
       </div>
 
       {/* Filters and Search */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 space-y-4">
+      <div className="bg-white rounded-lg shadow-none border border-slate-200 p-4 sm:p-6 space-y-4">
         <div className="grid md:grid-cols-2 gap-4">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5 pointer-events-none" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5 pointer-events-none" />
             <input
               type="text"
               placeholder={t('searchPlaceholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none"
+              className="w-full pl-10 pr-10 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all outline-none"
             />
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
                 aria-label={t('clearSearch')}
               >
                 <X className="w-4 h-4" />
@@ -615,11 +615,11 @@ function AbstractsPageContent() {
           </div>
 
           <div className="relative">
-            <Filter className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5 pointer-events-none z-10" />
+            <Filter className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5 pointer-events-none z-10" />
             <select
               value={selectedConferenceId}
               onChange={(e) => setSelectedConferenceId(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none bg-white cursor-pointer outline-none"
+              className="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 appearance-none bg-white cursor-pointer outline-none"
             >
               <option value="all">{t('allConferences')}</option>
               {conferences.map((conf) => (
@@ -635,7 +635,7 @@ function AbstractsPageContent() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white sm:w-52"
+            className="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white sm:w-52"
           >
             <option value="all">{t('statusAll')}</option>
             <option value="pending">{t('statusPending')}</option>
@@ -651,7 +651,7 @@ function AbstractsPageContent() {
               value={reviewerEmail}
               onChange={(e) => setReviewerEmail(e.target.value)}
               placeholder={t('inviteReviewerEmail')}
-              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm"
+              className="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm"
             />
             <button
               type="button"
@@ -665,7 +665,7 @@ function AbstractsPageContent() {
         </div>
 
         {reviewers.length > 0 && (
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-slate-500">
             {t('reviewersConfigured', { count: reviewers.length })}
           </p>
         )}
@@ -673,47 +673,47 @@ function AbstractsPageContent() {
 
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+        <div className="bg-white rounded-lg shadow-none border border-slate-200 p-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center shrink-0">
-              <FileText className="w-5 h-5 text-blue-600" />
+            <div className="w-10 h-10 bg-indigo-50 rounded-lg flex items-center justify-center shrink-0">
+              <FileText className="w-5 h-5 text-indigo-700" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-medium text-gray-500">{t('totalAbstracts')}</p>
-              <p className="text-2xl font-bold text-gray-900">{stats.total}</p>
+              <p className="text-xs font-medium text-slate-500">{t('totalAbstracts')}</p>
+              <p className="text-2xl font-bold text-slate-900">{stats.total}</p>
             </div>
           </div>
         </div>
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+        <div className="bg-white rounded-lg shadow-none border border-slate-200 p-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-amber-50 rounded-lg flex items-center justify-center shrink-0">
               <Clock className="w-5 h-5 text-amber-600" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-medium text-gray-500">{t('awaitingDecision')}</p>
-              <p className="text-2xl font-bold text-gray-900">{stats.awaiting}</p>
+              <p className="text-xs font-medium text-slate-500">{t('awaitingDecision')}</p>
+              <p className="text-2xl font-bold text-slate-900">{stats.awaiting}</p>
             </div>
           </div>
         </div>
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+        <div className="bg-white rounded-lg shadow-none border border-slate-200 p-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center shrink-0">
               <CheckCircle className="w-5 h-5 text-emerald-600" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-medium text-gray-500">{t('statusAccepted')}</p>
-              <p className="text-2xl font-bold text-gray-900">{stats.accepted}</p>
+              <p className="text-xs font-medium text-slate-500">{t('statusAccepted')}</p>
+              <p className="text-2xl font-bold text-slate-900">{stats.accepted}</p>
             </div>
           </div>
         </div>
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+        <div className="bg-white rounded-lg shadow-none border border-slate-200 p-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-violet-50 rounded-lg flex items-center justify-center shrink-0">
-              <ClipboardList className="w-5 h-5 text-violet-600" />
+            <div className="w-10 h-10 bg-indigo-50 rounded-lg flex items-center justify-center shrink-0">
+              <ClipboardList className="w-5 h-5 text-indigo-700" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-medium text-gray-500">{t('reviewsOutstanding')}</p>
-              <p className="text-2xl font-bold text-gray-900">{stats.pendingReviews}</p>
+              <p className="text-xs font-medium text-slate-500">{t('reviewsOutstanding')}</p>
+              <p className="text-2xl font-bold text-slate-900">{stats.pendingReviews}</p>
             </div>
           </div>
         </div>
@@ -728,44 +728,44 @@ function AbstractsPageContent() {
 
       {/* Abstracts List */}
       {filteredAbstracts.length === 0 ? (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-12 sm:p-16 text-center">
-          <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <FileText className="w-10 h-10 text-gray-400" />
+        <div className="bg-white rounded-lg shadow-none border border-slate-200 p-12 sm:p-16 text-center">
+          <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <FileText className="w-10 h-10 text-slate-400" />
           </div>
-          <h3 className="text-xl font-semibold text-gray-900 mb-2">{t('noAbstracts')}</h3>
-          <p className="text-gray-600 max-w-md mx-auto">
+          <h3 className="text-xl font-semibold text-slate-900 mb-2">{t('noAbstracts')}</h3>
+          <p className="text-slate-600 max-w-md mx-auto">
             {searchTerm || statusFilter !== 'all'
               ? t('noResultsFilter')
               : t('noAbstracts')}
           </p>
         </div>
       ) : (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+        <div className="bg-white rounded-lg shadow-none border border-slate-200 overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-slate-200">
+              <thead className="bg-slate-50">
                 <tr>
-                  <th className="px-4 sm:px-6 py-3.5 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                  <th className="px-4 sm:px-6 py-3.5 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
                     {t('abstract')}
                   </th>
-                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
                     {t('authors')}
                   </th>
-                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
                     {t('statusLabel')}
                   </th>
-                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
                     {t('reviewsColumn')}
                   </th>
-                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
                     {t('email')}
                   </th>
-                  <th className="px-4 sm:px-6 py-3.5 text-right text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                  <th className="px-4 sm:px-6 py-3.5 text-right text-xs font-semibold text-slate-700 uppercase tracking-wider">
                     {t('actions')}
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-white divide-y divide-slate-200">
                 {filteredAbstracts.map((abstract) => {
                   const status = (abstract.status || 'pending') as AbstractStatus
                   const abstractReviews = reviewsByAbstract[abstract.id] || []
@@ -773,17 +773,17 @@ function AbstractsPageContent() {
                   const type = getAbstractType(abstract)
 
                   return (
-                    <tr key={abstract.id} className="hover:bg-blue-50/50 transition-colors">
+                    <tr key={abstract.id} className="hover:bg-indigo-50/50 transition-colors">
                       <td className="px-4 sm:px-6 py-4 max-w-xs">
                         <button
                           type="button"
                           onClick={() => setDetailAbstract(abstract)}
                           className="text-left w-full group"
                         >
-                          <span className="block text-sm font-semibold text-gray-900 group-hover:text-blue-700 line-clamp-2">
+                          <span className="block text-sm font-semibold text-slate-900 group-hover:text-indigo-700 line-clamp-2">
                             {getAbstractTitle(abstract, t('untitled'))}
                           </span>
-                          <span className="block text-xs text-gray-500 truncate mt-0.5">
+                          <span className="block text-xs text-slate-500 truncate mt-0.5">
                             {abstract.file_name && abstract.file_size
                               ? `${abstract.file_name} · ${formatFileSize(abstract.file_size)}`
                               : abstract.email || t('formSubmission')}
@@ -807,7 +807,7 @@ function AbstractsPageContent() {
                               href={`/conferences/${abstract.conference.slug}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-xs text-blue-600 hover:underline"
+                              className="inline-flex items-center gap-1 text-xs text-indigo-700 hover:underline"
                             >
                               {abstract.conference.name}
                               <ExternalLink className="w-3 h-3" />
@@ -817,16 +817,16 @@ function AbstractsPageContent() {
                       </td>
                       <td className="px-4 py-4 max-w-[200px]">
                         {abstract.authors?.length ? (
-                          <div className="text-sm text-gray-900">
+                          <div className="text-sm text-slate-900">
                             <div className="flex items-start gap-1.5">
-                              <User className="w-3.5 h-3.5 text-gray-400 shrink-0 mt-0.5" />
+                              <User className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
                               <span className="line-clamp-2">
                                 {formatAuthorList(abstract.authors)}
                               </span>
                             </div>
                           </div>
                         ) : (
-                          <span className="text-sm text-gray-400 italic">—</span>
+                          <span className="text-sm text-slate-400 italic">—</span>
                         )}
                       </td>
                       <td className="px-4 py-4 whitespace-nowrap">
@@ -836,19 +836,19 @@ function AbstractsPageContent() {
                       </td>
                       <td className="px-4 py-4 whitespace-nowrap text-sm">
                         {summary.total === 0 ? (
-                          <span className="text-gray-400">—</span>
+                          <span className="text-slate-400">—</span>
                         ) : (
                           <div className="space-y-0.5">
-                            <p className="text-gray-900 font-medium">
+                            <p className="text-slate-900 font-medium">
                               {summary.submitted}/{summary.total}
                               {summary.averageScore != null && (
-                                <span className="ml-1.5 text-gray-500 font-normal">
+                                <span className="ml-1.5 text-slate-500 font-normal">
                                   ø {summary.averageScore}
                                 </span>
                               )}
                             </p>
                             {summary.submitted > 0 && (
-                              <p className="text-xs text-gray-500">
+                              <p className="text-xs text-slate-500">
                                 +{summary.accept} / ~{summary.revise} / −{summary.reject}
                               </p>
                             )}
@@ -856,8 +856,8 @@ function AbstractsPageContent() {
                         )}
                       </td>
                       <td className="px-4 py-4 max-w-[180px]">
-                        <div className="flex items-center gap-1.5 text-sm text-gray-900">
-                          <Mail className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                        <div className="flex items-center gap-1.5 text-sm text-slate-900">
+                          <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                           <span className="truncate">{abstract.email || '—'}</span>
                         </div>
                         {abstract.registration_id && (
@@ -871,7 +871,7 @@ function AbstractsPageContent() {
                           <button
                             type="button"
                             onClick={() => setDetailAbstract(abstract)}
-                            className="px-3 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 rounded-lg hover:bg-blue-100"
+                            className="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 rounded-lg hover:bg-indigo-100"
                           >
                             {t('viewDetails')}
                           </button>
@@ -880,7 +880,7 @@ function AbstractsPageContent() {
                               type="button"
                               onClick={() => downloadAbstract(abstract)}
                               disabled={downloadingId === abstract.id}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 disabled:opacity-50"
                             >
                               <Download className="w-3.5 h-3.5" />
                               {downloadingId === abstract.id ? '…' : t('download')}
@@ -923,7 +923,7 @@ export default function AbstractsPage() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center h-64">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-700"></div>
         </div>
       }
     >

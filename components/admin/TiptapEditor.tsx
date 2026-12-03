@@ -166,7 +166,7 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
     Link.configure({
       openOnClick: false,
       HTMLAttributes: {
-        class: 'text-blue-600 hover:text-blue-700 underline',
+        class: 'text-indigo-700 hover:text-indigo-700 underline',
       },
     }),
     Underline,
@@ -189,18 +189,18 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
         Table.configure({
           resizable: true,
           HTMLAttributes: {
-            class: 'border-collapse border border-gray-300 my-4',
+            class: 'border-collapse border border-slate-300 my-4',
           },
         }),
         TableRow,
         TableHeader.configure({
           HTMLAttributes: {
-            class: 'border border-gray-300 px-4 py-2 bg-gray-100 font-semibold',
+            class: 'border border-slate-300 px-4 py-2 bg-slate-100 font-semibold',
           },
         }),
         TableCell.configure({
           HTMLAttributes: {
-            class: 'border border-gray-300 px-4 py-2',
+            class: 'border border-slate-300 px-4 py-2',
           },
         })
       )
@@ -216,7 +216,7 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
         CodeBlockLowlight.configure({
           lowlight,
           HTMLAttributes: {
-            class: 'bg-gray-900 text-gray-100 rounded-lg p-4 my-4 font-mono text-sm overflow-x-auto',
+            class: 'bg-slate-900 text-slate-100 rounded-lg p-4 my-4 font-mono text-sm overflow-x-auto',
           },
         })
       )
@@ -258,8 +258,8 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
   // Don't render editor until mounted (client-side only)
   if (!mounted || !editor) {
     return (
-      <div className="border border-gray-300 rounded-lg p-4 min-h-[300px] bg-gray-50 flex items-center justify-center">
-        <p className="text-gray-500">Loading editor...</p>
+      <div className="border border-slate-300 rounded-lg p-4 min-h-[300px] bg-slate-50 flex items-center justify-center">
+        <p className="text-slate-500">Loading editor...</p>
       </div>
     )
   }
@@ -327,8 +327,8 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
     const url = window.prompt('Enter CTA button URL:', '#')
     if (text && url && editor) {
       editor.chain().focus().insertContent(`
-        <div class="my-8 p-6 bg-blue-600 text-white rounded-lg text-center">
-          <a href="${url}" class="inline-block px-6 py-3 bg-white text-blue-600 rounded-lg font-semibold hover:bg-gray-100 transition">
+        <div class="my-8 p-6 bg-indigo-700 text-white rounded-lg text-center">
+          <a href="${url}" class="inline-block px-6 py-3 bg-white text-indigo-700 rounded-lg font-semibold hover:bg-slate-100 transition">
             ${text}
           </a>
         </div>
@@ -342,8 +342,8 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
       let galleryHTML = '<div class="my-8 grid grid-cols-1 md:grid-cols-3 gap-4">'
       for (let i = 0; i < count; i++) {
         galleryHTML += `
-          <div class="aspect-square bg-gray-200 rounded-lg flex items-center justify-center">
-            <span class="text-gray-500">Image ${i + 1}</span>
+          <div class="aspect-square bg-slate-200 rounded-lg flex items-center justify-center">
+            <span class="text-slate-500">Image ${i + 1}</span>
           </div>
         `
       }
@@ -361,33 +361,33 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
     if (cols === 1) {
       editor.chain().focus().insertContent(`
         <div class="my-8">
-          <div class="w-full p-4 bg-gray-50 rounded-lg border border-gray-200">
-            <p class="text-gray-600">Single column content area</p>
+          <div class="w-full p-4 bg-slate-50 rounded-lg border border-slate-200">
+            <p class="text-slate-600">Single column content area</p>
           </div>
         </div>
       `).run()
     } else if (cols === 2) {
       editor.chain().focus().insertContent(`
         <div class="my-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
-            <p class="text-gray-600">Left column content</p>
+          <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+            <p class="text-slate-600">Left column content</p>
           </div>
-          <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
-            <p class="text-gray-600">Right column content</p>
+          <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+            <p class="text-slate-600">Right column content</p>
           </div>
         </div>
       `).run()
     } else if (cols === 3) {
       editor.chain().focus().insertContent(`
         <div class="my-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
-            <p class="text-gray-600">Column 1</p>
+          <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+            <p class="text-slate-600">Column 1</p>
           </div>
-          <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
-            <p class="text-gray-600">Column 2</p>
+          <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+            <p class="text-slate-600">Column 2</p>
           </div>
-          <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
-            <p class="text-gray-600">Column 3</p>
+          <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+            <p class="text-slate-600">Column 3</p>
           </div>
         </div>
       `).run()
@@ -416,15 +416,15 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
           chain.insertTable({ rows, cols, withHeaderRow: true }).run()
         } else {
           // Fallback: insert HTML table
-          let tableHTML = '<table class="border-collapse border border-gray-300 my-4"><thead><tr>'
+          let tableHTML = '<table class="border-collapse border border-slate-300 my-4"><thead><tr>'
           for (let i = 0; i < cols; i++) {
-            tableHTML += '<th class="border border-gray-300 px-4 py-2 bg-gray-100 font-semibold">Header</th>'
+            tableHTML += '<th class="border border-slate-300 px-4 py-2 bg-slate-100 font-semibold">Header</th>'
           }
           tableHTML += '</tr></thead><tbody>'
           for (let i = 0; i < rows - 1; i++) {
             tableHTML += '<tr>'
             for (let j = 0; j < cols; j++) {
-              tableHTML += '<td class="border border-gray-300 px-4 py-2">Cell</td>'
+              tableHTML += '<td class="border border-slate-300 px-4 py-2">Cell</td>'
             }
             tableHTML += '</tr>'
           }
@@ -439,16 +439,16 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
   }
 
   return (
-    <div className="border border-gray-300 rounded-lg overflow-hidden">
+    <div className="border border-slate-300 rounded-lg overflow-hidden">
       {/* Toolbar */}
-      <div className="border-b border-gray-300 bg-gray-50 p-2">
+      <div className="border-b border-slate-300 bg-slate-50 p-2">
         {/* First row - Main formatting */}
         <div className="flex flex-wrap gap-2 mb-2">
           {/* Undo/Redo */}
           <button
             onClick={() => editor.chain().focus().undo().run()}
             disabled={!editor.can().undo()}
-            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-gray-700 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed"
             type="button"
             title="Undo"
           >
@@ -457,22 +457,22 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
           <button
             onClick={() => editor.chain().focus().redo().run()}
             disabled={!editor.can().redo()}
-            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-gray-700 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed"
             type="button"
             title="Redo"
           >
             ↷ Redo
           </button>
 
-          <div className="w-px h-6 bg-gray-300 mx-1" />
+          <div className="w-px h-6 bg-slate-300 mx-1" />
 
           {/* Headings */}
           <button
             onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
             className={`px-3 py-1.5 rounded text-sm font-semibold ${
               editor.isActive('heading', { level: 1 })
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Heading 1"
@@ -483,8 +483,8 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
             onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
             className={`px-3 py-1.5 rounded text-sm font-semibold ${
               editor.isActive('heading', { level: 2 })
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Heading 2"
@@ -495,8 +495,8 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
             onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
             className={`px-3 py-1.5 rounded text-sm font-semibold ${
               editor.isActive('heading', { level: 3 })
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Heading 3"
@@ -504,15 +504,15 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
             H3
           </button>
 
-          <div className="w-px h-6 bg-gray-300 mx-1" />
+          <div className="w-px h-6 bg-slate-300 mx-1" />
 
           {/* Text formatting */}
           <button
             onClick={() => editor.chain().focus().toggleBold().run()}
             className={`px-3 py-1.5 rounded text-sm font-semibold ${
               editor.isActive('bold')
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Bold"
@@ -523,8 +523,8 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
             onClick={() => editor.chain().focus().toggleItalic().run()}
             className={`px-3 py-1.5 rounded text-sm font-semibold ${
               editor.isActive('italic')
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Italic"
@@ -535,8 +535,8 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
             onClick={() => editor.chain().focus().toggleUnderline().run()}
             className={`px-3 py-1.5 rounded text-sm font-semibold ${
               editor.isActive('underline')
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Underline"
@@ -547,8 +547,8 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
             onClick={() => editor.chain().focus().toggleStrike().run()}
             className={`px-3 py-1.5 rounded text-sm font-semibold ${
               editor.isActive('strike')
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Strikethrough"
@@ -559,8 +559,8 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
             onClick={() => editor.chain().focus().toggleCode().run()}
             className={`px-3 py-1.5 rounded text-sm font-semibold font-mono ${
               editor.isActive('code')
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Inline code"
@@ -568,15 +568,15 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
             {'</>'}
           </button>
 
-          <div className="w-px h-6 bg-gray-300 mx-1" />
+          <div className="w-px h-6 bg-slate-300 mx-1" />
 
           {/* Lists */}
           <button
             onClick={() => editor.chain().focus().toggleBulletList().run()}
             className={`px-3 py-1.5 rounded text-sm font-semibold ${
               editor.isActive('bulletList')
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Bullet list"
@@ -587,8 +587,8 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
             onClick={() => editor.chain().focus().toggleOrderedList().run()}
             className={`px-3 py-1.5 rounded text-sm font-semibold ${
               editor.isActive('orderedList')
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Numbered list"
@@ -596,15 +596,15 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
             1. List
           </button>
 
-          <div className="w-px h-6 bg-gray-300 mx-1" />
+          <div className="w-px h-6 bg-slate-300 mx-1" />
 
           {/* Block elements */}
           <button
             onClick={() => editor.chain().focus().toggleBlockquote().run()}
             className={`px-3 py-1.5 rounded text-sm font-semibold ${
               editor.isActive('blockquote')
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Blockquote"
@@ -615,8 +615,8 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
             onClick={() => editor.chain().focus().toggleCodeBlock().run()}
             className={`px-3 py-1.5 rounded text-sm font-semibold font-mono ${
               editor.isActive('codeBlock')
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Code block"
@@ -625,14 +625,14 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
           </button>
           <button
             onClick={() => editor.chain().focus().setHorizontalRule().run()}
-            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-gray-700 hover:bg-gray-100"
+            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100"
             type="button"
             title="Horizontal rule"
           >
             ───
           </button>
 
-          <div className="w-px h-6 bg-gray-300 mx-1" />
+          <div className="w-px h-6 bg-slate-300 mx-1" />
 
           {/* Image - Upload or URL */}
           {conferenceId ? (
@@ -650,7 +650,7 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
                   fileInputRef.current?.click()
                 }}
                 disabled={uploading}
-                className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-gray-700 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed"
                 type="button"
                 title="Upload image"
               >
@@ -670,7 +670,7 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
                 }
               }
             }}
-            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-gray-700 hover:bg-gray-100"
+            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100"
             type="button"
             title="Insert image from URL"
           >
@@ -687,8 +687,8 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
             }}
             className={`px-3 py-1.5 rounded text-sm font-semibold ${
               editor.isActive('link')
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Add link"
@@ -698,13 +698,13 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
         </div>
 
         {/* Second row - Advanced features */}
-        <div className="flex flex-wrap gap-2 pt-2 border-t border-gray-200">
-          <span className="text-xs text-gray-500 self-center px-2">Insert:</span>
+        <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200">
+          <span className="text-xs text-slate-500 self-center px-2">Insert:</span>
           
           {/* Table */}
           <button
             onClick={insertTable}
-            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-gray-700 hover:bg-gray-100"
+            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100"
             type="button"
             title="Insert table"
           >
@@ -714,7 +714,7 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
           {/* Video */}
           <button
             onClick={insertVideo}
-            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-gray-700 hover:bg-gray-100"
+            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100"
             type="button"
             title="Insert video (YouTube/Vimeo)"
           >
@@ -724,7 +724,7 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
           {/* Gallery */}
           <button
             onClick={insertGallery}
-            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-gray-700 hover:bg-gray-100"
+            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100"
             type="button"
             title="Insert image gallery"
           >
@@ -734,7 +734,7 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
           {/* Layout */}
           <button
             onClick={insertLayout}
-            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-gray-700 hover:bg-gray-100"
+            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100"
             type="button"
             title="Insert layout (1/2/3 columns)"
           >
@@ -744,7 +744,7 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
           {/* CTA */}
           <button
             onClick={insertCTA}
-            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-gray-700 hover:bg-gray-100"
+            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100"
             type="button"
             title="Insert call-to-action"
           >
@@ -754,7 +754,7 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
           {/* Spacer */}
           <button
             onClick={insertSpacer}
-            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-gray-700 hover:bg-gray-100"
+            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100"
             type="button"
             title="Insert spacer"
           >
@@ -764,7 +764,7 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
           {/* Custom HTML */}
           <button
             onClick={insertCustomHTML}
-            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-gray-700 hover:bg-gray-100"
+            className="px-3 py-1.5 rounded text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100"
             type="button"
             title="Insert custom HTML"
           >
@@ -773,14 +773,14 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
         </div>
 
         {/* Third row - Text alignment */}
-        <div className="flex flex-wrap gap-2 pt-2 border-t border-gray-200">
-          <span className="text-xs text-gray-500 self-center px-2">Align:</span>
+        <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200">
+          <span className="text-xs text-slate-500 self-center px-2">Align:</span>
           <button
             onClick={() => editor.chain().focus().setTextAlign('left').run()}
             className={`px-3 py-1.5 rounded text-sm font-semibold ${
               editor.isActive({ textAlign: 'left' })
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Align left"
@@ -791,8 +791,8 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
             onClick={() => editor.chain().focus().setTextAlign('center').run()}
             className={`px-3 py-1.5 rounded text-sm font-semibold ${
               editor.isActive({ textAlign: 'center' })
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Align center"
@@ -803,8 +803,8 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
             onClick={() => editor.chain().focus().setTextAlign('right').run()}
             className={`px-3 py-1.5 rounded text-sm font-semibold ${
               editor.isActive({ textAlign: 'right' })
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Align right"
@@ -815,8 +815,8 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
             onClick={() => editor.chain().focus().setTextAlign('justify').run()}
             className={`px-3 py-1.5 rounded text-sm font-semibold ${
               editor.isActive({ textAlign: 'justify' })
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
+                ? 'bg-indigo-700 text-white'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
             type="button"
             title="Justify"

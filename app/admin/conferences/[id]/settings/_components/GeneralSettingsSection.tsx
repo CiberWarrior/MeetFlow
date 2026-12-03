@@ -14,17 +14,17 @@ export default function GeneralSettingsSection({ formData, onChange, section }: 
 
   if (section === 'abstracts') {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">{t('abstractSubmissionEnabled')}</h2>
+      <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
+        <h2 className="text-lg font-semibold text-slate-900 mb-4">{t('abstractSubmissionEnabled')}</h2>
         <div className="space-y-5">
           <label className="flex items-center gap-3 cursor-pointer group">
             <input
               type="checkbox"
               checked={formData.abstract_submission_enabled}
               onChange={(e) => onChange({ abstract_submission_enabled: e.target.checked })}
-              className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 size-4"
+              className="rounded border-slate-300 text-indigo-700 focus:ring-indigo-500 size-4"
             />
-            <span className="text-sm font-medium text-gray-800 group-hover:text-gray-900">
+            <span className="text-sm font-medium text-slate-800 group-hover:text-slate-900">
               {t('abstractSubmissionEnabled')}
             </span>
           </label>
@@ -32,7 +32,7 @@ export default function GeneralSettingsSection({ formData, onChange, section }: 
             <div className="pl-7 space-y-4">
               <div>
                 <label
-                  className="block text-sm font-medium text-gray-800 mb-1.5"
+                  className="block text-sm font-medium text-slate-800 mb-1.5"
                   htmlFor="abstract-submission-deadline"
                 >
                   {t('abstractSubmissionDeadline')}
@@ -42,9 +42,9 @@ export default function GeneralSettingsSection({ formData, onChange, section }: 
                   type="date"
                   value={formData.abstract_submission_deadline}
                   onChange={(e) => onChange({ abstract_submission_deadline: e.target.value })}
-                  className="w-full max-w-xs px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                  className="w-full max-w-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900"
                 />
-                <p className="text-xs text-gray-500 mt-1.5">
+                <p className="text-xs text-slate-500 mt-1.5">
                   {t('abstractSubmissionDeadlineHint')}
                 </p>
               </div>
@@ -56,17 +56,17 @@ export default function GeneralSettingsSection({ formData, onChange, section }: 
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-      <h2 className="text-lg font-semibold text-gray-900 mb-4">{t('conferenceSettings')}</h2>
+    <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
+      <h2 className="text-lg font-semibold text-slate-900 mb-4">{t('conferenceSettings')}</h2>
       <div className="space-y-5">
         <label className="flex items-center gap-3 cursor-pointer group">
           <input
             type="checkbox"
             checked={formData.registration_enabled}
             onChange={(e) => onChange({ registration_enabled: e.target.checked })}
-            className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 size-4"
+            className="rounded border-slate-300 text-indigo-700 focus:ring-indigo-500 size-4"
           />
-          <span className="text-sm font-medium text-gray-800 group-hover:text-gray-900">
+          <span className="text-sm font-medium text-slate-800 group-hover:text-slate-900">
             {t('registrationEnabled')}
           </span>
         </label>
@@ -75,14 +75,14 @@ export default function GeneralSettingsSection({ formData, onChange, section }: 
             type="checkbox"
             checked={formData.payment_required}
             onChange={(e) => onChange({ payment_required: e.target.checked })}
-            className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 size-4"
+            className="rounded border-slate-300 text-indigo-700 focus:ring-indigo-500 size-4"
           />
-          <span className="text-sm font-medium text-gray-800 group-hover:text-gray-900">
+          <span className="text-sm font-medium text-slate-800 group-hover:text-slate-900">
             {t('paymentRequired')}
           </span>
         </label>
         <div>
-          <label className="block text-sm font-medium text-gray-800 mb-1.5" htmlFor="max-registrations">
+          <label className="block text-sm font-medium text-slate-800 mb-1.5" htmlFor="max-registrations">
             {t('maxRegistrations')}
           </label>
           <input
@@ -92,11 +92,11 @@ export default function GeneralSettingsSection({ formData, onChange, section }: 
             value={formData.max_registrations}
             onChange={(e) => onChange({ max_registrations: e.target.value })}
             placeholder={t('maxRegistrationsPlaceholder')}
-            className="w-full max-w-xs px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900 placeholder-gray-400"
+            className="w-full max-w-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900 placeholder-slate-400"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-800 mb-1.5" htmlFor="timezone">
+          <label className="block text-sm font-medium text-slate-800 mb-1.5" htmlFor="timezone">
             {t('timezone')}
           </label>
           <input
@@ -105,7 +105,7 @@ export default function GeneralSettingsSection({ formData, onChange, section }: 
             value={formData.timezone}
             onChange={(e) => onChange({ timezone: e.target.value })}
             placeholder="Europe/Zagreb"
-            className="w-full max-w-xs px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900 placeholder-gray-400"
+            className="w-full max-w-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900 placeholder-slate-400"
           />
         </div>
       </div>
