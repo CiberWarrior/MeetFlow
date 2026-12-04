@@ -1,6 +1,6 @@
 # Politika privatnosti platforme MeetFlow
 
-Nacrt, 4. prosinca 2026. Ovo nije pravni savjet. Podaci o obrtu preuzeti su s [politike na renatahorvat.com](https://renatahorvat.com/hr/privacy-policy). Prije objave još treba odrediti rokove čuvanja za MeetFlow.
+Javna stranica je [/privacy](/privacy), od 4. prosinca 2026. Ovo nije pravni savjet. Podaci o obrtu preuzeti su s [politike na renatahorvat.com](https://renatahorvat.com/hr/privacy-policy).
 
 Ova politika vrijedi za platformu MeetFlow: naslovnicu, upit za ponudu, račune organizatora i pretplatu. Ne vrijedi za prijave sudionika pojedine konferencije. Tu obavijest daje agencija ili organizator tog događaja, jer ovisi o vrsti konferencije i o tome koje podatke oni traže.
 
@@ -61,11 +61,7 @@ Kopiju primijenjenih klauzula može se zatražiti na screatives.info@gmail.com.
 
 Računi koji su knjigovodstvene isprave čuvaju se najmanje 11 godina od zadnjeg dana poslovne godine na koju se odnose, prema članku 10. Zakona o računovodstvu (Narodne novine 85/2024). Fiskalizirani eRačun čuva se u izvornom obliku šest godina od isteka godine izdavanja, prema članku 35. Zakona o fiskalizaciji (Narodne novine 89/2025), ako je fiskalizacija provedena.
 
-Za ostale zapise aplikacija još nema automatski rok. Prije objave treba odlučiti:
-
-- upiti za ponudu: **[rok]**
-- račun organizatora nakon zatvaranja: **[rok]**
-- sigurnosni zapisi: **[rok]**
+Upit za ponudu čuva se dok traje dopisivanje i dok je potreban za pripremu ili izvršenje ponude. Račun organizatora čuva se dok je otvoren, a nakon zatvaranja dok je potreban za ugovor, račun ili sigurnost računa. Sigurnosni zapisi čuvaju se dok su potrebni za zaštitu obrasca i računa. Za ta tri zapisa aplikacija nema kraći automatski rok brisanja.
 
 Konferencijske podatke MeetFlow briše prema uputi agencije ili kad se konferencija ukloni. Izvoz koji je agencija već preuzela MeetFlow ne može obrisati.
 
@@ -95,6 +91,6 @@ Uvjeti korištenja MeetFlowa su zaseban dokument. I oni dobivaju nadopunu po zem
 
 ## Objava
 
-Na obrascu za ponudu, prije slanja, stoji kratka rečenica i poveznica na ovu politiku. Na obrascu konferencije stoji poveznica na politiku i uvjete te agencije.
+Poveznica je u podnožju platforme MeetFlow i vodi na `/privacy`. Obrazac konferencije i dalje vodi na politiku i uvjete te agencije. Na obrascu za ponudu poveznica još nije dodana.
 
-Datum primjene: **[datum objave]**.
+Datum primjene: **4. prosinca 2026.**

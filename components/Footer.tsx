@@ -95,6 +95,11 @@ export default function Footer() {
           <p>
             &copy; {new Date().getFullYear()} MeetFlow. {t('copyright')}
           </p>
+          <p className="mt-1">
+            <Link href="/privacy" className={LINK_CLASS}>
+              {t('privacy')}
+            </Link>
+          </p>
         </div>
       </div>
     </footer>
