@@ -3,8 +3,13 @@
 import { useEffect, useState, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import Footer from '@/components/Footer'
+import {
+  getPlanDisplayDescription,
+  getPlanDisplayFeatures,
+  getPlanDisplayName,
+} from '@/lib/plan-labels'
 import '../home-typography.css'
 import {
   ArrowLeft,
@@ -41,6 +46,7 @@ interface BankInstructions {
 
 function SubscribeContent() {
   const t = useTranslations('subscribe')
+  const locale = useLocale()
   const searchParams = useSearchParams()
   const planSlug = searchParams.get('plan') || ''
   const cycleParam = searchParams.get('cycle') === 'yearly' ? 'yearly' : 'monthly'
@@ -86,6 +92,23 @@ function SubscribeContent() {
   }, [])
 
   const plan = plans.find((p) => p.slug === planSlug) || null
+  const displayPlanName = plan
+    ? getPlanDisplayName(locale, { slug: plan.slug, name: plan.name })
+    : ''
+  const displayPlanDescription = plan
+    ? getPlanDisplayDescription(locale, {
+        slug: plan.slug,
+        name: plan.name,
+        description: plan.description,
+      })
+    : ''
+  const displayPlanFeatures = plan
+    ? getPlanDisplayFeatures(locale, {
+        slug: plan.slug,
+        name: plan.name,
+        features: plan.features,
+      })
+    : []
   const price = plan
     ? billingCycle === 'monthly'
       ? Number(plan.price_monthly)
@@ -131,7 +154,7 @@ function SubscribeContent() {
       }
 
       if (data.paymentMethod === 'bank_transfer' && data.bankInstructions) {
-        setSelectedPlanName(data.plan?.name || plan.name)
+        setSelectedPlanName(displayPlanName)
         setBankInstructions(data.bankInstructions)
       }
     } catch (err) {
@@ -257,9 +280,9 @@ function SubscribeContent() {
           <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-2">
             {t('selectedPlan')}
           </p>
-          <h2 className="text-2xl font-bold text-gray-900">{plan.name}</h2>
-          {plan.description && (
-            <p className="mt-2 text-sm text-gray-500">{plan.description}</p>
+          <h2 className="text-2xl font-bold text-gray-900">{displayPlanName}</h2>
+          {displayPlanDescription && (
+            <p className="mt-2 text-sm text-gray-500">{displayPlanDescription}</p>
           )}
           <div className="mt-6">
             <span className="text-3xl font-bold text-gray-900">
@@ -269,9 +292,9 @@ function SubscribeContent() {
               {billingCycle === 'monthly' ? t('perMonth') : t('perYear')}
             </span>
           </div>
-          {Array.isArray(plan.features) && plan.features.length > 0 && (
+          {displayPlanFeatures.length > 0 && (
             <ul className="mt-6 space-y-2">
-              {plan.features.slice(0, 6).map((f, i) => (
+              {displayPlanFeatures.slice(0, 6).map((f, i) => (
                 <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
                   <CheckCircle className="w-4 h-4 text-indigo-700 mt-0.5 flex-shrink-0" />
                   <span>{f}</span>

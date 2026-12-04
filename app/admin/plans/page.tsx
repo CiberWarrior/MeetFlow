@@ -1,11 +1,16 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useAuth } from '@/contexts/AuthContext'
 import { Save, Loader2, Tag } from 'lucide-react'
 import type { SubscriptionPlan } from '@/types/subscription'
+import {
+  getPlanDisplayDescription,
+  getPlanDisplayFeatures,
+  getPlanDisplayName,
+} from '@/lib/plan-labels'
 
 export const dynamic = 'force-dynamic'
 
@@ -24,10 +29,14 @@ interface EditablePlan {
   display_order: number
 }
 
-const toEditable = (p: SubscriptionPlan): EditablePlan => ({
+const toEditable = (p: SubscriptionPlan, locale: string): EditablePlan => ({
   id: p.id,
-  name: p.name,
-  description: p.description || '',
+  name: getPlanDisplayName(locale, { slug: p.slug, name: p.name }),
+  description: getPlanDisplayDescription(locale, {
+    slug: p.slug,
+    name: p.name,
+    description: p.description,
+  }),
   price_monthly: Number(p.price_monthly) || 0,
   price_yearly: Number(p.price_yearly) || 0,
   currency: p.currency || 'EUR',
@@ -37,13 +46,18 @@ const toEditable = (p: SubscriptionPlan): EditablePlan => ({
       ? null
       : Number(p.max_registrations_per_conference),
   max_storage_gb: p.max_storage_gb == null ? null : Number(p.max_storage_gb),
-  features: Array.isArray(p.features) ? p.features : [],
+  features: getPlanDisplayFeatures(locale, {
+    slug: p.slug,
+    name: p.name,
+    features: Array.isArray(p.features) ? p.features : [],
+  }),
   active: !!p.active,
   display_order: Number(p.display_order) || 0,
 })
 
 export default function PlansPage() {
   const t = useTranslations('admin.plans')
+  const locale = useLocale()
   const router = useRouter()
   const { isSuperAdmin, loading: authLoading } = useAuth()
   const [plans, setPlans] = useState<EditablePlan[]>([])
@@ -53,29 +67,28 @@ export default function PlansPage() {
     { id: string; type: 'success' | 'error'; text: string } | null
   >(null)
 
-  useEffect(() => {
-    if (!authLoading && !isSuperAdmin) {
-      router.push('/admin')
-    } else if (isSuperAdmin) {
-      loadPlans()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isSuperAdmin, authLoading])
-
-  const loadPlans = async () => {
+  const loadPlans = useCallback(async () => {
     try {
       setLoading(true)
       const response = await fetch('/api/admin/subscription-plans?all=true')
       const json = await response.json()
       if (response.ok && Array.isArray(json.plans)) {
-        setPlans(json.plans.map(toEditable))
+        setPlans(json.plans.map((plan: SubscriptionPlan) => toEditable(plan, locale)))
       }
     } catch (error) {
       console.error('Failed to load plans:', error)
     } finally {
       setLoading(false)
     }
-  }
+  }, [locale])
+
+  useEffect(() => {
+    if (!authLoading && !isSuperAdmin) {
+      router.push('/admin')
+    } else if (isSuperAdmin) {
+      loadPlans()
+    }
+  }, [isSuperAdmin, authLoading, locale, loadPlans, router])
 
   const updateField = <K extends keyof EditablePlan>(
     id: string,
@@ -157,11 +170,14 @@ export default function PlansPage() {
               <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
                 <Tag className="w-5 h-5 text-slate-400" />
                 <h2 className="text-base font-semibold text-slate-900">
-                  {plan.name}
+                  {getPlanDisplayName(locale, {
+                    slug: plan.slug,
+                    name: plan.name,
+                  })}
                 </h2>
                 {!plan.active && (
                   <span className="ml-2 text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">
-                    {t('active')}: —
+                    {t('inactive')}
                   </span>
                 )}
               </div>

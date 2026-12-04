@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useAuth } from '@/contexts/AuthContext'
+import { getPlanDisplayName } from '@/lib/plan-labels'
 import {
   TrendingUp,
   Repeat,
@@ -64,7 +65,7 @@ interface RevenueData {
 }
 
 const statusStyles: Record<string, string> = {
-  active: 'bg-green-100 text-green-800',
+  active: 'bg-emerald-50 text-emerald-800',
   trialing: 'bg-indigo-100 text-indigo-800',
   past_due: 'bg-amber-100 text-amber-800',
   canceled: 'bg-slate-100 text-slate-700',
@@ -95,6 +96,8 @@ const emptySettings: PlatformSettings = {
 
 export default function SubscriptionsPage() {
   const t = useTranslations('admin.subscriptions')
+  const locale = useLocale()
+  const formatLocale = locale === 'hr' ? 'hr-HR' : 'en-GB'
   const router = useRouter()
   const { isSuperAdmin, loading: authLoading } = useAuth()
   const [data, setData] = useState<RevenueData | null>(null)
@@ -180,14 +183,14 @@ export default function SubscriptionsPage() {
   }
 
   const formatCurrency = (amount: number, currency: string) =>
-    new Intl.NumberFormat('hr-HR', {
+    new Intl.NumberFormat(formatLocale, {
       style: 'currency',
       currency: currency || 'EUR',
       maximumFractionDigits: 2,
     }).format(amount)
 
   const formatDate = (value: string | null) =>
-    value ? new Date(value).toLocaleDateString('hr-HR') : '—'
+    value ? new Date(value).toLocaleDateString(formatLocale) : '—'
 
   const confirmBankOrder = async (orderId: string) => {
     if (!window.confirm(t('confirmBankOrderPrompt'))) return
@@ -223,7 +226,7 @@ export default function SubscriptionsPage() {
   if (authLoading || (loading && !data)) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-8 h-8 border-2 border-slate-300 border-t-gray-600 rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-slate-300 border-t-indigo-700 rounded-full animate-spin" />
       </div>
     )
   }
@@ -250,14 +253,14 @@ export default function SubscriptionsPage() {
       value: String(data?.activeCount || 0),
       hint: t('activeSubscriptionsHint', { total: data?.totalCount || 0 }),
       icon: <Users className="w-5 h-5" />,
-      accent: 'from-sky-500 to-sky-600',
+      accent: 'from-indigo-500 to-indigo-600',
     },
     {
       label: t('paidOffers'),
       value: formatCurrency(data?.paidOffersTotal || 0, currency),
       hint: t('paidOffersHint', { count: data?.paidOffersCount || 0 }),
       icon: <CreditCard className="w-5 h-5" />,
-      accent: 'from-fuchsia-500 to-fuchsia-600',
+      accent: 'from-emerald-500 to-emerald-600',
     },
   ]
 
@@ -470,7 +473,7 @@ export default function SubscriptionsPage() {
                       <div className="text-xs text-slate-400">{o.email}</div>
                     </td>
                     <td className="px-5 py-3 text-slate-700">
-                      {o.planName || '—'} (
+                      {getPlanDisplayName(locale, { name: o.planName }) || '—'} (
                       {o.billingCycle === 'yearly' ? t('yearly') : t('monthly')})
                     </td>
                     <td className="px-5 py-3 text-right font-medium text-slate-900">
@@ -538,7 +541,9 @@ export default function SubscriptionsPage() {
               return (
                 <div key={p.plan} className="px-5 py-4">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="font-medium text-slate-900">{p.plan}</span>
+                    <span className="font-medium text-slate-900">
+                      {getPlanDisplayName(locale, { name: p.plan })}
+                    </span>
                     <span className="text-slate-500">
                       {t('subscriptionsCount', { count: p.count })} ·{' '}
                       <span className="font-semibold text-slate-900">
@@ -608,7 +613,7 @@ export default function SubscriptionsPage() {
                       )}
                     </td>
                     <td className="px-5 py-3 text-slate-700">
-                      {s.planName || '—'}
+                      {getPlanDisplayName(locale, { name: s.planName }) || '—'}
                     </td>
                     <td className="px-5 py-3 text-slate-700">
                       {s.billingCycle === 'yearly'

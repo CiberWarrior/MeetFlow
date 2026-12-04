@@ -2,10 +2,15 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import Footer from '@/components/Footer'
 import { showSuccess, showError } from '@/utils/toast'
 import { getMobilePhoneIssue, normalizeMobilePhone } from '@/lib/mobile-phone'
+import {
+  getPlanDisplayDescription,
+  getPlanDisplayFeatures,
+  getPlanDisplayName,
+} from '@/lib/plan-labels'
 import './home-typography.css'
 import './home-hero.css'
 import './quote-form.css'
@@ -137,7 +142,7 @@ function ContactForm() {
         <p className="text-slate-600">{t('fillForm')}</p>
       </div>
       <form onSubmit={handleSubmit} className="quote-form space-y-6">
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid gap-6">
           <div>
             <label
               htmlFor="name"
@@ -229,29 +234,9 @@ function ContactForm() {
             )}
           </div>
 
-          <div>
-            <label
-              htmlFor="conferenceType"
-              className="block text-sm font-semibold text-gray-700 mb-2"
-            >
-              {t('conferenceType')}
-            </label>
-            <select
-              id="conferenceType"
-              name="conferenceType"
-              value={formData.conferenceType}
-              onChange={handleChange}
-              className={fieldClassName}
-            >
-              <option value="">{t('selectType')}</option>
-              <option value="virtual">{t('typeVirtual')}</option>
-              <option value="hybrid">{t('typeHybrid')}</option>
-              <option value="onsite">{t('typeOnsite')}</option>
-            </select>
-          </div>
         </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid gap-6 md:grid-cols-2">
             <div>
             <label
               htmlFor="expectedAttendees"
@@ -379,9 +364,9 @@ interface PublicPlan {
 
 function PricingSection() {
   const t = useTranslations('home.pricing')
+  const locale = useLocale()
   const [plans, setPlans] = useState<PublicPlan[]>([])
   const [loading, setLoading] = useState(true)
-  const [cycle, setCycle] = useState<'monthly' | 'yearly'>('monthly')
 
   useEffect(() => {
     let cancelled = false
@@ -401,13 +386,6 @@ function PricingSection() {
     }
   }, [])
 
-  const formatPrice = (amount: number, currency: string) =>
-    new Intl.NumberFormat('hr-HR', {
-      style: 'currency',
-      currency: currency || 'EUR',
-      maximumFractionDigits: 0,
-    }).format(amount)
-
   return (
     <section id="pricing" aria-labelledby="home-pricing-heading" className="scroll-mt-16 bg-white py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -415,24 +393,7 @@ function PricingSection() {
           {t('title')}
         </h2>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">{t('subtitle')}</p>
-
-        <div role="group" aria-label={`${t('monthly')} / ${t('yearly')}`} className="mt-6 inline-flex rounded-lg bg-slate-100 p-1">
-          {(['monthly', 'yearly'] as const).map((option) => (
-            <button
-              key={option}
-              type="button"
-              aria-pressed={cycle === option}
-              onClick={() => setCycle(option)}
-              className={`min-h-11 rounded-md px-5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 ${
-                cycle === option
-                  ? 'bg-white text-slate-900 ring-1 ring-slate-300'
-                  : 'text-slate-700 hover:text-slate-900'
-              }`}
-            >
-              {t(option)}
-            </button>
-          ))}
-        </div>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-500 sm:text-base">{t('note')}</p>
 
         {loading ? (
           <p className="mt-10 text-slate-600">{t('loading')}</p>
@@ -442,12 +403,20 @@ function PricingSection() {
           <div className="mt-10 grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
             {plans.map((plan, index) => {
               const highlighted = index === 1
-              const price =
-                cycle === 'monthly' ? plan.price_monthly : plan.price_yearly
               const unlimitedConf = plan.max_conferences >= 999
               const unlimitedReg =
                 plan.max_registrations_per_conference == null ||
                 plan.max_registrations_per_conference >= 999999
+              const displayDescription = getPlanDisplayDescription(locale, {
+                slug: plan.slug,
+                name: plan.name,
+                description: plan.description,
+              })
+              const displayFeatures = getPlanDisplayFeatures(locale, {
+                slug: plan.slug,
+                name: plan.name,
+                features: plan.features,
+              })
               return (
                 <div
                   key={plan.id}
@@ -460,21 +429,17 @@ function PricingSection() {
                       {t('mostPopular')}
                     </span>
                   )}
-                  <h3 className="text-xl text-slate-900">{plan.name}</h3>
-                  {plan.description && (
-                    <p className="mt-2 text-sm text-slate-600">{plan.description}</p>
+                  <h3 className="text-xl text-slate-900">
+                    {getPlanDisplayName(locale, { slug: plan.slug, name: plan.name })}
+                  </h3>
+                  {displayDescription && (
+                    <p className="mt-2 text-sm text-slate-600">{displayDescription}</p>
                   )}
                   <div className="mt-6">
-                    <span className="text-4xl font-bold tabular-nums tracking-tight text-slate-900">
-                      {formatPrice(price, plan.currency)}
-                    </span>
-                    <span className="text-sm text-slate-600">
-                      {cycle === 'monthly' ? t('perMonth') : t('perYear')}
-                    </span>
+                    <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">
+                      {t('priceOnRequest')}
+                    </p>
                   </div>
-                  {cycle === 'yearly' && (
-                    <p className="mt-1 text-xs text-slate-600">{t('billedYearly')}</p>
-                  )}
 
                   <ul className="mt-6 flex-1 space-y-3">
                     <li className="flex items-start gap-2 text-sm text-slate-700">
@@ -493,13 +458,7 @@ function PricingSection() {
                           : `${plan.max_registrations_per_conference} ${t('registrationsPerConference')}`}
                       </span>
                     </li>
-                    {plan.max_storage_gb != null && (
-                      <li className="flex items-start gap-2 text-sm text-slate-700">
-                        <CheckCircle className="h-5 w-5 flex-shrink-0 text-indigo-700" aria-hidden="true" />
-                        <span>{t('storage', { gb: plan.max_storage_gb })}</span>
-                      </li>
-                    )}
-                    {plan.features.map((feature, i) => (
+                    {displayFeatures.map((feature, i) => (
                       <li key={i} className="flex items-start gap-2 text-sm text-slate-700">
                         <CheckCircle className="h-5 w-5 flex-shrink-0 text-indigo-700" aria-hidden="true" />
                         <span>{feature}</span>
@@ -508,14 +467,14 @@ function PricingSection() {
                   </ul>
 
                   <Link
-                    href={`/subscribe?plan=${plan.slug}&cycle=${cycle}`}
+                    href="#contact"
                     className={`mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 ${
                       highlighted
                         ? 'bg-indigo-700 text-white hover:bg-indigo-800'
                         : 'bg-slate-900 text-white hover:bg-slate-800'
                     }`}
                   >
-                    {t('choosePlan')}
+                    {t('requestOffer')}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
@@ -683,35 +642,33 @@ export default function Home() {
   return (
     <main className="home-page min-h-screen bg-white overflow-x-hidden">
       {/* Hero Section */}
-      <section aria-labelledby="home-hero-heading" className="relative flex min-h-[min(640px,100svh)] items-center overflow-hidden bg-[#080d1c] text-white">
+      <section aria-labelledby="home-hero-heading" className="relative flex min-h-[min(560px,100svh)] items-center overflow-hidden bg-[#080d1c] text-white">
         <div aria-hidden="true" className="home-hero-glow absolute inset-0" style={{ background: 'radial-gradient(60% 80% at 78% 50%, rgba(99, 102, 241, 0.22), transparent 70%)' }} />
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-10 md:py-14 lg:px-8">
           <div>
-            <h1 id="home-hero-heading" className="home-hero-reveal text-balance text-[2.5rem] leading-[1.04] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+            <p
+              className="home-hero-reveal mb-6 inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium uppercase tracking-[0.14em] text-slate-300"
+              style={{ '--reveal-delay': '40ms' } as React.CSSProperties}
+            >
+              {tHero('badge')}
+            </p>
+            <h1 id="home-hero-heading" className="home-hero-reveal text-balance text-[2.45rem] leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
               {tHero('titleLine1')} {tHero('titleLine2')}
             </h1>
             <p
-              className="home-hero-reveal mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
+              className="home-hero-reveal mt-7 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg"
               style={{ '--reveal-delay': '120ms' } as React.CSSProperties}
             >
               {tHero('subtitle')}
             </p>
-            <a
-              href="#contact"
-              style={{ '--reveal-delay': '240ms' } as React.CSSProperties}
-              className="home-hero-reveal mt-7 inline-flex min-h-12 items-center rounded-[10px] bg-indigo-100 px-6 font-semibold text-indigo-950 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              {tHero('cta')}
-            </a>
             <ul
-              className="home-hero-reveal mt-10 flex flex-wrap gap-x-7 gap-y-2.5 text-[15px] text-slate-200"
-              style={{ '--reveal-delay': '360ms' } as React.CSSProperties}
+              className="home-hero-reveal mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[15px] text-slate-400"
+              style={{ '--reveal-delay': '180ms' } as React.CSSProperties}
             >
               {[
                 tHero('easyRegistration'),
                 tHero('securePayments'),
                 tHero('abstractHub'),
-                tHero('realTimeAnalytics'),
                 tHero('customWebsites'),
               ].map((label) => (
                 <li key={label} className="flex items-center gap-2.5">
@@ -728,6 +685,9 @@ export default function Home() {
       {/* Features Section */}
       <section aria-labelledby="home-features-heading" className="bg-slate-50 py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-700">
+            {tFeatures('powerfulFeatures')}
+          </p>
           <h2 id="home-features-heading" className="max-w-2xl text-balance text-3xl tracking-tight text-slate-900 md:text-4xl">
             {tFeatures('everythingYouNeed')} {tFeatures('allInOnePlace')}
           </h2>
@@ -766,11 +726,25 @@ export default function Home() {
             <p className="mt-4 max-w-md text-base leading-relaxed text-slate-300 sm:text-lg">
               {tContact('contactIntro')}
             </p>
-            <div className="mt-8 max-w-md border-t border-slate-700 pt-6">
+            <div className="mt-8 max-w-md rounded-2xl border border-slate-800 bg-white/5 p-6 backdrop-blur-sm">
               <h3 className="text-xl">{tContact('talkAboutProject')}</h3>
               <p className="mt-2 text-base leading-relaxed text-slate-300">
                 {tContact('talkAboutProjectIntro')}
               </p>
+              <ul className="mt-5 space-y-3 text-sm text-slate-200">
+                {[
+                  { icon: Clock, label: tContact('contactPointResponse') },
+                  { icon: Mail, label: tContact('contactPointOffer') },
+                  { icon: Phone, label: tContact('contactPointCall') },
+                ].map(({ icon: Icon, label }) => (
+                  <li key={label} className="flex items-start gap-3">
+                    <span className="mt-0.5 inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-indigo-500/15 text-indigo-200">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="leading-6">{label}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
@@ -781,6 +755,9 @@ export default function Home() {
       {/* Conference Types Section */}
       <section aria-labelledby="home-formats-heading" className="bg-white py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-700">
+            {tFormats('flexibleFormats')}
+          </p>
           <h2 id="home-formats-heading" className="max-w-2xl text-balance text-3xl tracking-tight text-slate-900 md:text-4xl">
             {tFormats('supportAnyPrefix')} {tFormats('supportAnyFormat')}
           </h2>
@@ -809,6 +786,9 @@ export default function Home() {
       {/* FAQ Section */}
       <section aria-labelledby="home-faq-heading" className="bg-slate-50 py-14 md:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-700">
+            {tFaq('faqTitle')}
+          </p>
           <h2 id="home-faq-heading" className="text-balance text-3xl tracking-tight text-slate-900 md:text-4xl">
             {tFaq('gotQuestions')} {tFaq('weGotAnswers')}
           </h2>

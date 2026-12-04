@@ -1,12 +1,16 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/contexts/AuthContext'
 import Link from 'next/link'
 import { showSuccess, showError } from '@/utils/toast'
+import {
+  getPlanDisplayFeatures,
+  getPlanDisplayName,
+} from '@/lib/plan-labels'
 import {
   Mail,
   Phone,
@@ -73,6 +77,7 @@ interface InquiryStats {
 
 export default function InquiriesPage() {
   const t = useTranslations('admin.inquiries')
+  const locale = useLocale()
   const router = useRouter()
   const { isSuperAdmin, loading: authLoading } = useAuth()
   const [inquiries, setInquiries] = useState<ContactInquiry[]>([])
@@ -359,19 +364,19 @@ export default function InquiriesPage() {
 
   const prepareExportData = () => {
     return filteredInquiries.map((inquiry) => ({
-      'Date': new Date(inquiry.created_at).toLocaleDateString(),
-      'Time': new Date(inquiry.created_at).toLocaleTimeString(),
-      'Name': inquiry.name,
-      'Email': inquiry.email,
-      'Organization': inquiry.organization,
-      'Phone': inquiry.phone || '',
-      'Conference Type': formatConferenceType(inquiry.conference_type),
-      'Expected Attendees': inquiry.expected_attendees || '',
-      'Message': inquiry.message,
-      'Status': inquiry.status.replace('_', ' ').toUpperCase(),
-      'Priority': inquiry.priority.toUpperCase(),
-      'Converted': inquiry.converted ? 'Yes' : 'No',
-      'Notes': inquiry.notes || '',
+      [t('date')]: new Date(inquiry.created_at).toLocaleDateString(),
+      [t('time')]: new Date(inquiry.created_at).toLocaleTimeString(),
+      [t('name')]: inquiry.name,
+      [t('email')]: inquiry.email,
+      [t('organization')]: inquiry.organization,
+      [t('phone')]: inquiry.phone || '',
+      [t('conferenceType')]: formatConferenceType(inquiry.conference_type, t),
+      [t('expectedAttendees')]: inquiry.expected_attendees || '',
+      [t('message')]: inquiry.message,
+      [t('status')]: getStatusLabel(inquiry.status),
+      [t('priority')]: getPriorityLabel(inquiry.priority),
+      [t('converted')]: inquiry.converted ? t('yes') : t('no'),
+      [t('internalNotes')]: inquiry.notes || '',
     }))
   }
 
@@ -565,7 +570,7 @@ export default function InquiriesPage() {
           <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-slate-600">Total Inquiries</p>
+                <p className="text-sm font-medium text-slate-600">{t('totalInquiries')}</p>
                 <p className="text-3xl font-bold text-slate-900 mt-2">{stats.total_inquiries}</p>
               </div>
               <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
@@ -573,28 +578,28 @@ export default function InquiriesPage() {
               </div>
             </div>
             <p className="text-sm text-slate-500 mt-4">
-              {stats.inquiries_last_7_days} in last 7 days
+              {t('last7Days', { count: stats.inquiries_last_7_days })}
             </p>
           </div>
 
           <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-slate-600">New Inquiries</p>
+                <p className="text-sm font-medium text-slate-600">{t('newInquiries')}</p>
                 <p className="text-3xl font-bold text-indigo-700 mt-2">{stats.new_inquiries}</p>
               </div>
               <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
                 <Clock className="w-6 h-6 text-yellow-600" />
               </div>
             </div>
-            <p className="text-sm text-slate-500 mt-4">Awaiting response</p>
+            <p className="text-sm text-slate-500 mt-4">{t('awaitingResponse')}</p>
           </div>
 
           <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-slate-600">Conversion Rate</p>
-                <p className="text-3xl font-bold text-green-600 mt-2">
+                <p className="text-sm font-medium text-slate-600">{t('conversionRate')}</p>
+                <p className="text-3xl font-bold text-emerald-800 mt-2">
                   {stats.conversion_rate_percent || 0}%
                 </p>
               </div>
@@ -603,14 +608,14 @@ export default function InquiriesPage() {
               </div>
             </div>
             <p className="text-sm text-slate-500 mt-4">
-              {stats.converted_inquiries} converted
+              {t('convertedCount', { count: stats.converted_inquiries })}
             </p>
           </div>
 
           <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-slate-600">Avg Response Time</p>
+                <p className="text-sm font-medium text-slate-600">{t('avgResponseTime')}</p>
                 <p className="text-3xl font-bold text-indigo-700 mt-2">
                   {stats.avg_response_time_hours?.toFixed(1) || 0}h
                 </p>
@@ -619,7 +624,7 @@ export default function InquiriesPage() {
                 <Clock className="w-6 h-6 text-indigo-700" />
               </div>
             </div>
-            <p className="text-sm text-slate-500 mt-4">Average response</p>
+            <p className="text-sm text-slate-500 mt-4">{t('averageResponse')}</p>
           </div>
         </div>
       )}
@@ -809,7 +814,7 @@ export default function InquiriesPage() {
                     <td className="px-6 py-4">
                       <div className="text-sm text-slate-600">
                         {inquiry.conference_type && (
-                          <p>{formatConferenceType(inquiry.conference_type)}</p>
+                          <p>{formatConferenceType(inquiry.conference_type, t)}</p>
                         )}
                         {inquiry.expected_attendees && (
                           <p>{inquiry.expected_attendees}</p>
@@ -922,7 +927,7 @@ export default function InquiriesPage() {
                     {t('conferenceType')}
                   </label>
                   <p className="text-slate-900">
-                    {formatConferenceType(selectedInquiry.conference_type)}
+                    {formatConferenceType(selectedInquiry.conference_type, t)}
                   </p>
                 </div>
               )}
@@ -952,7 +957,7 @@ export default function InquiriesPage() {
               )}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold text-slate-700 mb-1">Status</label>
+                  <label className="block text-sm font-semibold text-slate-700 mb-1">{t('status')}</label>
                   <span
                     className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold border ${getStatusColor(
                       selectedInquiry.status
@@ -964,7 +969,7 @@ export default function InquiriesPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-slate-700 mb-1">
-                    Priority
+                    {t('priority')}
                   </label>
                   <span
                     className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${getPriorityColor(
@@ -999,7 +1004,7 @@ export default function InquiriesPage() {
                       handleOpenOffer(selectedInquiry)
                     }}
                     className="inline-flex items-center gap-2 px-6 py-2 bg-gradient-to-r bg-emerald-700 text-white rounded-lg hover:bg-emerald-800 transition-colors font-medium"
-                    title={stripeConfigured === null ? 'Checking Stripe configuration...' : undefined}
+                    title={stripeConfigured === null ? t('checkingStripe') : undefined}
                     disabled={stripeConfigured === null}
                   >
                     <CreditCard className="w-4 h-4" />
@@ -1007,10 +1012,10 @@ export default function InquiriesPage() {
                   </button>
                 )}
                 {selectedInquiry.status !== 'converted' && stripeConfigured === false && (
-                  <div className="inline-flex items-center gap-2 px-6 py-2 bg-slate-300 text-slate-600 rounded-lg cursor-not-allowed font-medium" title="Stripe payment processing is not yet configured">
+                  <div className="inline-flex items-center gap-2 px-6 py-2 bg-slate-300 text-slate-600 rounded-lg cursor-not-allowed font-medium" title={t('stripeNotConfigured')}>
                     <CreditCard className="w-4 h-4" />
                     {t('sendPaymentOffer')}
-                    <span className="text-xs">(Stripe not configured)</span>
+                    <span className="text-xs">({t('stripeNotConfigured')})</span>
                   </div>
                 )}
                 <button
@@ -1034,7 +1039,7 @@ export default function InquiriesPage() {
           <div className="bg-white rounded-lg max-w-lg w-full">
             <div className="p-6 border-b border-slate-200">
               <div className="flex items-center justify-between">
-                <h3 className="text-2xl font-bold text-slate-900">Update Inquiry</h3>
+                <h3 className="text-2xl font-bold text-slate-900">{t('updateInquiry')}</h3>
                 <button
                   onClick={() => setUpdateModalOpen(false)}
                   className="text-slate-400 hover:text-slate-600"
@@ -1088,7 +1093,7 @@ export default function InquiriesPage() {
               </div>
               <div>
                 <label className="block text-sm font-semibold text-slate-700 mb-2">
-                  Internal Notes
+                  {t('internalNotes')}
                 </label>
                 <textarea
                   value={updateData.notes}
@@ -1105,7 +1110,7 @@ export default function InquiriesPage() {
                 disabled={processing}
                 className="px-6 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors font-medium disabled:opacity-50"
               >
-                Cancel
+                {t('cancel')}
               </button>
               <button
                 onClick={handleUpdateInquiry}
@@ -1115,12 +1120,12 @@ export default function InquiriesPage() {
                 {processing ? (
                   <>
                     <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                    Updating...
+                    {t('updating')}
                   </>
                 ) : (
                   <>
                     <CheckCircle className="w-4 h-4" />
-                    Update Inquiry
+                    {t('updateInquiry')}
                   </>
                 )}
               </button>
@@ -1138,7 +1143,7 @@ export default function InquiriesPage() {
                 <div>
                   <h3 className="text-2xl font-bold text-slate-900">{t('sendPaymentOffer')}</h3>
                   <p className="text-slate-600 mt-1">
-                    Create and send a payment link to {selectedInquiry.name}
+                    {t('offerIntro', { name: selectedInquiry.name })}
                   </p>
                 </div>
                 <button
@@ -1165,18 +1170,18 @@ export default function InquiriesPage() {
               {/* Plan Selection */}
               <div>
                 <label className="block text-sm font-semibold text-slate-700 mb-2">
-                  Subscription Plan *
+                  {t('subscriptionPlan')} *
                 </label>
                 <select
                   value={offerData.planId}
                   onChange={(e) => setOfferData({ ...offerData, planId: e.target.value })}
                   className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
-                  <option value="">Select a plan...</option>
+                  <option value="">{t('selectPlan')}</option>
                   {subscriptionPlans.map((plan) => (
                     <option key={plan.id} value={plan.id}>
-                      {plan.name} - €{offerData.billingCycle === 'monthly' ? plan.price_monthly : plan.price_yearly}
-                      {offerData.billingCycle === 'monthly' ? '/month' : '/year'}
+                      {getPlanDisplayName(locale, { slug: plan.slug, name: plan.name })} - €{offerData.billingCycle === 'monthly' ? plan.price_monthly : plan.price_yearly}
+                      {offerData.billingCycle === 'monthly' ? t('perMonth') : t('perYear')}
                     </option>
                   ))}
                 </select>
@@ -1186,9 +1191,13 @@ export default function InquiriesPage() {
                       const selectedPlan = subscriptionPlans.find(p => p.id === offerData.planId)
                       return selectedPlan ? (
                         <>
-                          <h4 className="font-semibold text-slate-900 mb-2">{selectedPlan.name} Features:</h4>
+                          <h4 className="font-semibold text-slate-900 mb-2">{t('planFeatures', { name: getPlanDisplayName(locale, { slug: selectedPlan.slug, name: selectedPlan.name }) })}</h4>
                           <ul className="space-y-1 text-sm text-slate-700">
-                            {selectedPlan.features.map((feature, idx) => (
+                            {getPlanDisplayFeatures(locale, {
+                              slug: selectedPlan.slug,
+                              name: selectedPlan.name,
+                              features: selectedPlan.features,
+                            }).map((feature, idx) => (
                               <li key={idx} className="flex items-start gap-2">
                                 <CheckCircle className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
                                 <span>{feature}</span>
@@ -1205,7 +1214,7 @@ export default function InquiriesPage() {
               {/* Billing Cycle */}
               <div>
                 <label className="block text-sm font-semibold text-slate-700 mb-2">
-                  Billing Cycle *
+                  {t('billingCycle')} *
                 </label>
                 <div className="grid grid-cols-2 gap-4">
                   <button
@@ -1216,8 +1225,8 @@ export default function InquiriesPage() {
                         : 'border-slate-300 hover:border-slate-400'
                     }`}
                   >
-                    <div className="font-semibold">Monthly</div>
-                    <div className="text-sm text-slate-600 mt-1">Billed every month</div>
+                    <div className="font-semibold">{t('monthly')}</div>
+                    <div className="text-sm text-slate-600 mt-1">{t('billedMonthly')}</div>
                   </button>
                   <button
                     onClick={() => setOfferData({ ...offerData, billingCycle: 'yearly' })}
@@ -1227,11 +1236,11 @@ export default function InquiriesPage() {
                         : 'border-slate-300 hover:border-slate-400'
                     }`}
                   >
-                    <div className="font-semibold">Yearly</div>
+                    <div className="font-semibold">{t('yearly')}</div>
                     <div className="text-sm text-slate-600 mt-1">
-                      Save up to 17%
-                      <span className="ml-1 px-2 py-0.5 bg-green-600 text-white text-xs rounded-full">
-                        Best Value
+                      {t('saveUpTo')}
+                      <span className="ml-1 px-2 py-0.5 bg-emerald-700 text-white text-xs rounded-full">
+                        {t('bestValue')}
                       </span>
                     </div>
                   </button>
@@ -1241,7 +1250,7 @@ export default function InquiriesPage() {
               {/* Custom Price (optional) */}
               <div>
                 <label className="block text-sm font-semibold text-slate-700 mb-2">
-                  Custom Price (Optional)
+                  {t('customPrice')}
                 </label>
                 <div className="relative">
                   <DollarSign className="absolute left-3 top-3 w-5 h-5 text-slate-400" />
@@ -1250,18 +1259,20 @@ export default function InquiriesPage() {
                     value={offerData.customPrice}
                     onChange={(e) => setOfferData({ ...offerData, customPrice: e.target.value })}
                     className="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-                    placeholder={`Default: ${subscriptionPlans.find(p => p.id === offerData.planId)?.[offerData.billingCycle === 'monthly' ? 'price_monthly' : 'price_yearly'] || 0}`}
+                    placeholder={t('defaultPrice', {
+                      price: subscriptionPlans.find(p => p.id === offerData.planId)?.[offerData.billingCycle === 'monthly' ? 'price_monthly' : 'price_yearly'] || 0,
+                    })}
                   />
                 </div>
                 <p className="text-sm text-slate-500 mt-1">
-                  Leave empty to use the default plan price
+                  {t('customPriceHint')}
                 </p>
               </div>
 
               {/* Discount Percentage */}
               <div>
                 <label className="block text-sm font-semibold text-slate-700 mb-2">
-                  Discount % (Optional)
+                  {t('discountOptional')}
                 </label>
                 <input
                   type="number"
@@ -1273,14 +1284,14 @@ export default function InquiriesPage() {
                   placeholder="0"
                 />
                 <p className="text-sm text-slate-500 mt-1">
-                  Applied on top of custom price if set
+                  {t('discountHint')}
                 </p>
               </div>
 
               {/* Price Summary */}
               {offerData.planId && (
                 <div className="p-4 bg-emerald-50 rounded-lg border border-green-200">
-                  <h4 className="font-semibold text-slate-900 mb-2">Price Summary</h4>
+                  <h4 className="font-semibold text-slate-900 mb-2">{t('priceSummary')}</h4>
                   {(() => {
                     const selectedPlan = subscriptionPlans.find(p => p.id === offerData.planId)
                     if (!selectedPlan) return null
@@ -1291,25 +1302,25 @@ export default function InquiriesPage() {
                     return (
                       <div className="space-y-1 text-sm">
                         <div className="flex justify-between">
-                          <span>Base Price:</span>
+                          <span>{t('basePrice')}</span>
                           <span className={offerData.customPrice ? 'line-through text-slate-500' : 'font-semibold'}>
                             €{basePrice.toFixed(2)}
                           </span>
                         </div>
                         {offerData.customPrice && (
                           <div className="flex justify-between">
-                            <span>Custom Price:</span>
+                            <span>{t('customPriceLabel')}</span>
                             <span className="font-semibold">€{price.toFixed(2)}</span>
                           </div>
                         )}
                         {offerData.discountPercent > 0 && (
                           <div className="flex justify-between text-green-700">
-                            <span>Discount ({offerData.discountPercent}%):</span>
+                            <span>{t('discountLine', { percent: offerData.discountPercent })}</span>
                             <span>-€{discount.toFixed(2)}</span>
                           </div>
                         )}
                         <div className="flex justify-between text-lg font-bold text-green-800 pt-2 border-t border-green-200">
-                          <span>Final Price:</span>
+                          <span>{t('finalPrice')}</span>
                           <span>€{finalPrice.toFixed(2)}</span>
                         </div>
                       </div>
@@ -1324,7 +1335,7 @@ export default function InquiriesPage() {
                 disabled={sendingOffer}
                 className="px-6 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors font-medium disabled:opacity-50"
               >
-                Cancel
+                {t('cancel')}
               </button>
               <button
                 onClick={handleSendOffer}
@@ -1334,12 +1345,12 @@ export default function InquiriesPage() {
                 {sendingOffer ? (
                   <>
                     <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                    Generating Link...
+                    {t('generatingLink')}
                   </>
                 ) : (
                   <>
                     <Send className="w-4 h-4" />
-                    Generate & Send Offer
+                    {t('generateAndSend')}
                   </>
                 )}
               </button>
@@ -1351,14 +1362,18 @@ export default function InquiriesPage() {
   )
 }
 
-function formatConferenceType(type: string | null): string {
+function formatConferenceType(
+  type: string | null,
+  label: (key: 'conferenceVirtual' | 'conferenceHybrid' | 'conferenceOnsite' | 'conferenceOther') => string
+): string {
   if (!type) return ''
-  const types: Record<string, string> = {
-    virtual: 'Virtual Conference',
-    hybrid: 'Hybrid Conference',
-    onsite: 'On-site Conference',
-    other: 'Other',
+  const types: Record<string, 'conferenceVirtual' | 'conferenceHybrid' | 'conferenceOnsite' | 'conferenceOther'> = {
+    virtual: 'conferenceVirtual',
+    hybrid: 'conferenceHybrid',
+    onsite: 'conferenceOnsite',
+    other: 'conferenceOther',
   }
-  return types[type] || type
+  const key = types[type]
+  return key ? label(key) : type
 }
 
