@@ -10,6 +10,7 @@ import {
   getSubmissionMethod,
 } from '@/lib/abstract-display'
 import { validateAbstractTextFields } from '@/lib/abstract-submission-validation'
+import { withoutAdminEdit } from '@/lib/abstract-admin-edit'
 import { validateAbstractFile } from '@/lib/abstract-file'
 import {
   AbstractFileError,
@@ -177,7 +178,7 @@ export async function POST(
       }
 
       const custom_data: Record<string, unknown> = {
-        ...existingCustom,
+        ...withoutAdminEdit(existingCustom),
         abstractTitle,
         submissionMethod: 'document_upload',
         ...(abstractType ? { abstractType } : {}),
@@ -231,7 +232,7 @@ export async function POST(
     }
 
     const custom_data = {
-      ...existingCustom,
+      ...withoutAdminEdit(existingCustom),
       abstractTitle: abstractTitle?.trim(),
       abstractContent: abstractContent?.trim(),
       abstractKeywords: abstractKeywords?.trim(),

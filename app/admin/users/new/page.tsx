@@ -36,11 +36,12 @@ export default function NewUserPage() {
   // Conferences and permissions
   const [conferences, setConferences] = useState<Conference[]>([])
   const [selectedConferences, setSelectedConferences] = useState<string[]>([])
+  const [abstractAccess, setAbstractAccess] = useState<Record<string, boolean>>({})
   const [permissions, setPermissions] = useState({
     can_view_registrations: true,
     can_export_data: true,
     can_manage_payments: true,
-    can_manage_abstracts: true,
+    can_manage_abstracts: false,
     can_check_in: true,
     can_generate_certificates: true,
     can_edit_conference: false,
@@ -111,6 +112,10 @@ export default function NewUserPage() {
           organization: organization || undefined,
           role: 'conference_admin',
           conference_ids: selectedConferences,
+          conference_access: selectedConferences.map((conferenceId) => ({
+            conference_id: conferenceId,
+            can_manage_abstracts: abstractAccess[conferenceId] === true,
+          })),
           permissions
         }),
       })
@@ -144,6 +149,9 @@ export default function NewUserPage() {
       prev.includes(conferenceId)
         ? prev.filter(id => id !== conferenceId)
         : [...prev, conferenceId]
+    )
+    setAbstractAccess((prev) =>
+      conferenceId in prev ? prev : { ...prev, [conferenceId]: false }
     )
   }
 
@@ -296,9 +304,10 @@ export default function NewUserPage() {
           <h2 className="text-lg font-semibold text-slate-900 mb-2">
             {t('assignConferences')} <span className="text-red-500">*</span>
           </h2>
-          <p className="text-sm text-slate-600 mb-4">
+          <p className="text-sm text-slate-600 mb-1">
             {t('assignConferencesHint')}
           </p>
+          <p className="text-sm text-slate-600 mb-4">{t('abstractAccessHint')}</p>
 
           {conferences.length === 0 ? (
             <div className="text-center py-8 bg-slate-50 rounded-lg border border-slate-200">
@@ -307,24 +316,45 @@ export default function NewUserPage() {
             </div>
           ) : (
             <div className="space-y-2">
-              {conferences.map((conference) => (
-                <label
-                  key={conference.id}
-                  className={`flex items-center gap-3 p-4 rounded-lg border-2 cursor-pointer transition-all ${
-                    selectedConferences.includes(conference.id)
-                      ? 'border-indigo-500 bg-indigo-50'
-                      : 'border-slate-200 hover:border-slate-300 bg-white'
-                  }`}
-                >
-                  <input
-                    type="checkbox"
-                    checked={selectedConferences.includes(conference.id)}
-                    onChange={() => toggleConference(conference.id)}
-                    className="w-5 h-5 text-indigo-700 rounded border-slate-300 focus:ring-2 focus:ring-indigo-500"
-                  />
-                  <span className="font-medium text-slate-900">{conference.name}</span>
-                </label>
-              ))}
+              {conferences.map((conference) => {
+                const selected = selectedConferences.includes(conference.id)
+                return (
+                  <div
+                    key={conference.id}
+                    className={`p-4 rounded-lg border-2 transition-all ${
+                      selected
+                        ? 'border-indigo-500 bg-indigo-50'
+                        : 'border-slate-200 hover:border-slate-300 bg-white'
+                    }`}
+                  >
+                    <label className="flex items-center gap-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={selected}
+                        onChange={() => toggleConference(conference.id)}
+                        className="w-5 h-5 text-indigo-700 rounded border-slate-300 focus:ring-2 focus:ring-indigo-500"
+                      />
+                      <span className="font-medium text-slate-900">{conference.name}</span>
+                    </label>
+                    {selected && (
+                      <label className="mt-3 ml-8 flex items-center gap-3 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={abstractAccess[conference.id] === true}
+                          onChange={() =>
+                            setAbstractAccess((prev) => ({
+                              ...prev,
+                              [conference.id]: prev[conference.id] !== true,
+                            }))
+                          }
+                          className="w-4 h-4 text-indigo-700 rounded border-slate-300 focus:ring-2 focus:ring-indigo-500"
+                        />
+                        <span className="text-sm text-slate-800">{t('abstractAccess')}</span>
+                      </label>
+                    )}
+                  </div>
+                )
+              })}
             </div>
           )}
         </div>
@@ -341,7 +371,6 @@ export default function NewUserPage() {
               { key: 'can_view_registrations', labelKey: 'permViewRegistrations', descKey: 'permViewRegistrationsDesc' },
               { key: 'can_export_data', labelKey: 'permExportData', descKey: 'permExportDataDesc' },
               { key: 'can_manage_payments', labelKey: 'permManagePayments', descKey: 'permManagePaymentsDesc' },
-              { key: 'can_manage_abstracts', labelKey: 'permManageAbstracts', descKey: 'permManageAbstractsDesc' },
               { key: 'can_check_in', labelKey: 'permCheckIn', descKey: 'permCheckInDesc' },
               { key: 'can_generate_certificates', labelKey: 'permGenerateCertificates', descKey: 'permGenerateCertificatesDesc' },
               { key: 'can_manage_registration_form', labelKey: 'permManageRegistrationForm', descKey: 'permManageRegistrationFormDesc' },

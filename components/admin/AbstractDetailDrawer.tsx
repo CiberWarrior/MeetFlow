@@ -11,8 +11,12 @@ import {
   MessageSquare,
   Trash2,
   Mail,
+  Pencil,
 } from 'lucide-react'
 import StatusBadge, { type StatusBadgeTone } from '@/components/admin/StatusBadge'
+import AuthorManager from '@/components/admin/AuthorManager'
+import { readAdminContentEdit } from '@/lib/abstract-admin-edit'
+import type { Author } from '@/types/author'
 import {
   getAbstractContent,
   getAbstractKeywords,
@@ -110,6 +114,11 @@ interface AbstractDetailDrawerProps {
   onAssignReviewer: (abstract: AbstractRecord, reviewerId: string) => void
   onUnassignReviewer: (abstract: AbstractRecord, reviewId: string) => void
   onRemindReviewer: (reviewerId: string) => void
+  savingContent?: boolean
+  onSaveContent: (
+    abstract: AbstractRecord,
+    value: { title: string; content: string; keywords: string; authors: Author[] }
+  ) => Promise<boolean>
 }
 
 const DECISION_STATUSES: AbstractStatus[] = [
@@ -156,15 +165,23 @@ export default function AbstractDetailDrawer({
   onAssignReviewer,
   onUnassignReviewer,
   onRemindReviewer,
+  savingContent = false,
+  onSaveContent,
 }: AbstractDetailDrawerProps) {
   const t = useTranslations('admin.abstracts')
   const locale = useLocale()
   const [notes, setNotes] = useState('')
   const [notify, setNotify] = useState(true)
+  const [editing, setEditing] = useState(false)
+  const [title, setTitle] = useState('')
+  const [contentDraft, setContentDraft] = useState('')
+  const [keywordsDraft, setKeywordsDraft] = useState('')
+  const [authorsDraft, setAuthorsDraft] = useState<Author[]>([])
 
   useEffect(() => {
     setNotes(abstract?.decision_notes || '')
     setNotify(true)
+    setEditing(false)
   }, [abstract?.id, abstract?.decision_notes])
 
   if (!open || !abstract) return null
@@ -178,6 +195,34 @@ export default function AbstractDetailDrawer({
   const dateLocale = locale === 'hr' ? 'hr-HR' : 'en-US'
   const assignedReviewerIds = new Set(reviews.map((r) => r.reviewer?.id).filter(Boolean))
   const availableReviewers = reviewers.filter((r) => !assignedReviewerIds.has(r.id))
+  const adminEdit = readAdminContentEdit(abstract.custom_data)
+  const editedLabel =
+    adminEdit && !Number.isNaN(new Date(adminEdit.at).getTime())
+      ? adminEdit.email
+        ? t('editedBy', {
+            date: new Date(adminEdit.at).toLocaleString(dateLocale),
+            email: adminEdit.email,
+          })
+        : t('editedAt', { date: new Date(adminEdit.at).toLocaleString(dateLocale) })
+      : null
+
+  const startEdit = () => {
+    setTitle(getAbstractTitle(abstract, ''))
+    setContentDraft(content || '')
+    setKeywordsDraft(keywords || '')
+    setAuthorsDraft(abstract.authors || [])
+    setEditing(true)
+  }
+
+  const saveEdit = async () => {
+    const saved = await onSaveContent(abstract, {
+      title,
+      content: contentDraft,
+      keywords: keywordsDraft,
+      authors: authorsDraft,
+    })
+    if (saved) setEditing(false)
+  }
 
   const extraFields = Object.entries(abstract.custom_data || {}).filter(
     ([key, value]) =>
@@ -187,6 +232,7 @@ export default function AbstractDetailDrawer({
         'abstractKeywords',
         'abstractType',
         'submissionMethod',
+        'adminEdit',
       ].includes(key) &&
       value !== null &&
       value !== undefined &&
@@ -217,7 +263,7 @@ export default function AbstractDetailDrawer({
               id="abstract-detail-title"
               className="text-lg font-bold text-slate-900 break-words"
             >
-              {getAbstractTitle(abstract, t('untitled'))}
+              {editing && title.trim() ? title : getAbstractTitle(abstract, t('untitled'))}
             </h2>
             <p className="text-sm text-slate-500 truncate">{abstract.email || '—'}</p>
           </div>
@@ -236,19 +282,31 @@ export default function AbstractDetailDrawer({
             title={t('detailsAbstract')}
             icon={<FileText className="w-4 h-4" />}
             action={
-              abstract.file_path && !isDocument ? (
-                <button
-                  type="button"
-                  onClick={() => onDownload(abstract)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-indigo-700 bg-white border border-indigo-200 rounded-lg hover:bg-indigo-50"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  {t('download')}
-                </button>
-              ) : undefined
+              editing ? undefined : (
+                <div className="flex items-center gap-2">
+                  {abstract.file_path && !isDocument && (
+                    <button
+                      type="button"
+                      onClick={() => onDownload(abstract)}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-indigo-700 bg-white border border-indigo-200 rounded-lg hover:bg-indigo-50"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      {t('download')}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={startEdit}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                  >
+                    <Pencil className="w-3.5 h-3.5" />
+                    {t('editAbstract')}
+                  </button>
+                </div>
+              )
             }
           >
-            {isDocument ? (
+            {isDocument && (
               <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 bg-indigo-50 border border-violet-200 rounded-lg">
                 <FileText className="w-5 h-5 text-indigo-700 shrink-0" />
                 <div className="flex-1 min-w-0">
@@ -272,6 +330,40 @@ export default function AbstractDetailDrawer({
                   <span className="text-xs text-red-600">{t('documentMissing')}</span>
                 )}
               </div>
+            )}
+            {editing ? (
+              <div className="space-y-3">
+                <label className="block text-sm">
+                  <span className="text-slate-600">{t('editTitle')}</span>
+                  <input
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    className="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+                  />
+                </label>
+                <label className="block text-sm">
+                  <span className="text-slate-600">{t('editContent')}</span>
+                  <textarea
+                    rows={10}
+                    value={contentDraft}
+                    onChange={(e) => setContentDraft(e.target.value)}
+                    className="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2 text-sm leading-relaxed focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+                  />
+                </label>
+                <p className="text-xs text-slate-500">
+                  {t('characterCount', { count: contentDraft.trim().length })}
+                </p>
+                <label className="block text-sm">
+                  <span className="text-slate-600">{t('editKeywords')}</span>
+                  <input
+                    value={keywordsDraft}
+                    onChange={(e) => setKeywordsDraft(e.target.value)}
+                    className="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+                  />
+                </label>
+                <p className="text-xs text-slate-500">{t('editContentHint')}</p>
+                <p className="text-xs text-slate-500">{t('editRevisionHint')}</p>
+              </div>
             ) : content ? (
               <p className="text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
                 {content}
@@ -279,7 +371,7 @@ export default function AbstractDetailDrawer({
             ) : (
               <p className="text-sm text-slate-500">{t('noAbstractText')}</p>
             )}
-            {keywords && (
+            {!editing && keywords && (
               <p className="text-sm text-slate-600">
                 <span className="text-slate-500">{t('keywords')}: </span>
                 {keywords}
@@ -288,6 +380,7 @@ export default function AbstractDetailDrawer({
             <p className="text-xs text-slate-500">
               {abstract.file_name ? `${abstract.file_name} · ` : ''}
               {new Date(abstract.uploaded_at).toLocaleString(dateLocale)}
+              {editedLabel ? ` · ${editedLabel}` : ''}
             </p>
             {extraFields.length > 0 && (
               <dl className="grid sm:grid-cols-2 gap-x-4 gap-y-2 text-sm border-t border-slate-100 pt-3">
@@ -303,8 +396,30 @@ export default function AbstractDetailDrawer({
             )}
           </Section>
 
-          {abstract.authors && abstract.authors.length > 0 && (
-            <Section title={t('authors')} icon={<Users className="w-4 h-4" />}>
+          <Section title={t('authors')} icon={<Users className="w-4 h-4" />}>
+            {editing ? (
+              <div className="space-y-3">
+                <AuthorManager authors={authorsDraft} onChange={setAuthorsDraft} maxAuthors={30} />
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    disabled={savingContent || !title.trim()}
+                    onClick={saveEdit}
+                    className="px-3 py-1.5 text-sm font-medium text-white bg-indigo-700 rounded-lg hover:bg-indigo-800 disabled:opacity-50"
+                  >
+                    {savingContent ? t('savingAbstract') : t('saveAbstract')}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={savingContent}
+                    onClick={() => setEditing(false)}
+                    className="px-3 py-1.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 disabled:opacity-50"
+                  >
+                    {t('cancelEdit')}
+                  </button>
+                </div>
+              </div>
+            ) : abstract.authors && abstract.authors.length > 0 ? (
               <ol className="space-y-2">
                 {abstract.authors.map((author, idx) => (
                   <li key={idx} className="text-sm">
@@ -332,8 +447,10 @@ export default function AbstractDetailDrawer({
                   </li>
                 ))}
               </ol>
-            </Section>
-          )}
+            ) : (
+              <p className="text-sm text-slate-500">{t('noAuthorsYet')}</p>
+            )}
+          </Section>
 
           <Section
             title={t('detailsReviews')}

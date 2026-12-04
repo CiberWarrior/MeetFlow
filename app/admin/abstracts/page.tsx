@@ -81,6 +81,7 @@ function AbstractsPageContent() {
   const [downloadingId, setDownloadingId] = useState<string | null>(null)
   const [statusFilter, setStatusFilter] = useState<string>('all')
   const [savingStatus, setSavingStatus] = useState(false)
+  const [savingContent, setSavingContent] = useState(false)
   const [reviewerEmail, setReviewerEmail] = useState('')
   const [inviting, setInviting] = useState(false)
   const [reviewers, setReviewers] = useState<
@@ -228,6 +229,49 @@ function AbstractsPageContent() {
     const sizes = ['Bytes', 'KB', 'MB', 'GB']
     const i = Math.floor(Math.log(bytes) / Math.log(1024))
     return `${Math.round((bytes / Math.pow(1024, i)) * 100) / 100} ${sizes[i]}`
+  }
+
+  const saveContent = async (
+    abstract: AbstractRecord,
+    value: { title: string; content: string; keywords: string; authors: AbstractRecord['authors'] }
+  ): Promise<boolean> => {
+    if (!abstract.conference_id) {
+      showError(t('missingConference'))
+      return false
+    }
+    setSavingContent(true)
+    try {
+      const res = await fetch(`/api/admin/abstracts/${abstract.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          conferenceId: abstract.conference_id,
+          title: value.title,
+          content: value.content,
+          keywords: value.keywords,
+          authors: value.authors || [],
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.abstract) {
+        const message = data?.error?.message || t('abstractSaveFailed')
+        throw new Error(typeof message === 'string' ? message : t('abstractSaveFailed'))
+      }
+      const patch = {
+        title: data.abstract.title as string,
+        custom_data: data.abstract.custom_data || {},
+        authors: parseAuthors(data.abstract.authors) || [],
+      }
+      setAbstracts((prev) => prev.map((a) => (a.id === abstract.id ? { ...a, ...patch } : a)))
+      setDetailAbstract((prev) => (prev?.id === abstract.id ? { ...prev, ...patch } : prev))
+      showSuccess(t('abstractSaved'))
+      return true
+    } catch (e) {
+      showError(e instanceof Error ? e.message : t('abstractSaveFailed'))
+      return false
+    } finally {
+      setSavingContent(false)
+    }
   }
 
   const patchStatus = async (
@@ -912,6 +956,8 @@ function AbstractsPageContent() {
         onAssignReviewer={assignReviewer}
         onUnassignReviewer={unassignReviewer}
         onRemindReviewer={(reviewerId) => remindReviewers(reviewerId)}
+        savingContent={savingContent}
+        onSaveContent={saveContent}
       />
     </div>
   )

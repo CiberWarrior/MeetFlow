@@ -8,6 +8,7 @@ import {
   normalizeOrganizerEmail,
   resolveOrganizerAccount,
 } from '@/lib/organizer-activation'
+import { resolveConferenceAbstractGrants } from '@/lib/conference-abstract-access'
 
 export const dynamic = 'force-dynamic'
 
@@ -90,6 +91,7 @@ export async function POST(request: NextRequest) {
       organization,
       role = 'conference_admin',
       conference_ids = [],
+      conference_access,
       permissions = {},
     } = body
 
@@ -188,14 +190,20 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Failed to create user profile' }, { status: 500 })
     }
 
-    if (role === 'conference_admin' && conference_ids.length > 0) {
-      const conferencePermissions = conference_ids.map((conferenceId: string) => ({
+    const abstractGrants = resolveConferenceAbstractGrants(
+      conference_ids,
+      conference_access,
+      permissions.can_manage_abstracts ?? true
+    )
+
+    if (role === 'conference_admin' && abstractGrants.length > 0) {
+      const conferencePermissions = abstractGrants.map((grant) => ({
         user_id: account.userId,
-        conference_id: conferenceId,
+        conference_id: grant.conferenceId,
         can_view_registrations: permissions.can_view_registrations ?? true,
         can_export_data: permissions.can_export_data ?? true,
         can_manage_payments: permissions.can_manage_payments ?? true,
-        can_manage_abstracts: permissions.can_manage_abstracts ?? true,
+        can_manage_abstracts: grant.canManageAbstracts,
         can_check_in: permissions.can_check_in ?? true,
         can_generate_certificates: permissions.can_generate_certificates ?? true,
         can_edit_conference: permissions.can_edit_conference ?? false,

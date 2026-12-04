@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase-admin'
 import { requireSuperAdmin } from '@/lib/api-auth'
+import { resolveConferenceAbstractGrants } from '@/lib/conference-abstract-access'
 import { handleApiError, ApiError } from '@/lib/api-error'
 import { log } from '@/lib/logger'
 
@@ -71,6 +72,7 @@ export async function PATCH(
       active,
       password,
       conference_ids,
+      conference_access,
       permissions,
       bank_account_number,
       bank_account_holder,
@@ -166,14 +168,20 @@ export async function PATCH(
         .eq('user_id', id)
 
       // Insert new permissions
-      if (conference_ids.length > 0) {
-        const conferencePermissions = conference_ids.map((conferenceId: string) => ({
+      const abstractGrants = resolveConferenceAbstractGrants(
+        conference_ids,
+        conference_access,
+        permissions?.can_manage_abstracts ?? true
+      )
+
+      if (abstractGrants.length > 0) {
+        const conferencePermissions = abstractGrants.map((grant) => ({
           user_id: id,
-          conference_id: conferenceId,
+          conference_id: grant.conferenceId,
           can_view_registrations: permissions?.can_view_registrations ?? true,
           can_export_data: permissions?.can_export_data ?? true,
           can_manage_payments: permissions?.can_manage_payments ?? true,
-          can_manage_abstracts: permissions?.can_manage_abstracts ?? true,
+          can_manage_abstracts: grant.canManageAbstracts,
           can_check_in: permissions?.can_check_in ?? true,
           can_generate_certificates: permissions?.can_generate_certificates ?? true,
           can_edit_conference: permissions?.can_edit_conference ?? false,

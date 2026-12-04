@@ -146,6 +146,34 @@ describe('POST /api/admin/users activation', () => {
     })
   })
 
+  it('stores abstract access separately for each assigned conference', async () => {
+    const db = database()
+    createAdminClientMock.mockReturnValue(db.client)
+    requireSuperAdminMock.mockResolvedValue({
+      user: { id: 'super-1' },
+      profile: { id: 'super-1' },
+      supabase: db.client,
+    })
+
+    const response = await POST(
+      request({
+        ...validBody,
+        conference_ids: ['ist', 'committee'],
+        conference_access: [
+          { conference_id: 'ist', can_manage_abstracts: true },
+          { conference_id: 'committee', can_manage_abstracts: false },
+        ],
+        permissions: { can_manage_abstracts: true, can_edit_conference: true },
+      })
+    )
+
+    expect(response.status).toBe(201)
+    expect(db.writes[1].payload).toEqual([
+      expect.objectContaining({ conference_id: 'ist', can_manage_abstracts: true }),
+      expect.objectContaining({ conference_id: 'committee', can_manage_abstracts: false }),
+    ])
+  })
+
   it('does not duplicate a confirmed account or change its password', async () => {
     const db = database()
     db.state.profile = { data: { id: 'user-existing' }, error: null }

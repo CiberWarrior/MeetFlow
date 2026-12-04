@@ -62,6 +62,7 @@ export default function EditUserPage() {
   // Conferences and permissions
   const [conferences, setConferences] = useState<Conference[]>([])
   const [selectedConferences, setSelectedConferences] = useState<string[]>([])
+  const [abstractAccess, setAbstractAccess] = useState<Record<string, boolean>>({})
   const [permissions, setPermissions] = useState({
     can_view_registrations: true,
     can_export_data: true,
@@ -106,6 +107,14 @@ export default function EditUserPage() {
         // Load assigned conferences
         const assignedConferences = user.conference_permissions?.map(p => p.conference_id) || []
         setSelectedConferences(assignedConferences)
+        setAbstractAccess(
+          Object.fromEntries(
+            (user.conference_permissions || []).map((permission) => [
+              permission.conference_id,
+              permission.can_manage_abstracts === true,
+            ])
+          )
+        )
 
         // Load permissions (use first permission set if multiple conferences)
         if (user.conference_permissions && user.conference_permissions.length > 0) {
@@ -179,6 +188,10 @@ export default function EditUserPage() {
         organization: organization || undefined,
         active,
         conference_ids: selectedConferences,
+        conference_access: selectedConferences.map((conferenceId) => ({
+          conference_id: conferenceId,
+          can_manage_abstracts: abstractAccess[conferenceId] === true,
+        })),
         permissions
       }
 
@@ -216,6 +229,9 @@ export default function EditUserPage() {
       prev.includes(conferenceId)
         ? prev.filter(id => id !== conferenceId)
         : [...prev, conferenceId]
+    )
+    setAbstractAccess((prev) =>
+      conferenceId in prev ? prev : { ...prev, [conferenceId]: false }
     )
   }
 
@@ -388,27 +404,49 @@ export default function EditUserPage() {
           <h2 className="text-lg font-semibold text-slate-900 mb-2">
             {t('assignConferences')} <span className="text-red-500">*</span>
           </h2>
-          <p className="text-sm text-slate-600 mb-4">{t('assignConferencesHint')}</p>
+          <p className="text-sm text-slate-600 mb-1">{t('assignConferencesHint')}</p>
+          <p className="text-sm text-slate-600 mb-4">{t('abstractAccessHint')}</p>
           
           <div className="space-y-2">
-            {conferences.map((conference) => (
-              <label
-                key={conference.id}
-                className={`flex items-center gap-3 p-4 rounded-lg border-2 cursor-pointer transition-all ${
-                  selectedConferences.includes(conference.id)
-                    ? 'border-indigo-500 bg-indigo-50'
-                    : 'border-slate-200 hover:border-slate-300'
-                }`}
-              >
-                <input
-                  type="checkbox"
-                  checked={selectedConferences.includes(conference.id)}
-                  onChange={() => toggleConference(conference.id)}
-                  className="w-4 h-4 text-indigo-700 border-slate-300 rounded focus:ring-indigo-500"
-                />
-                <span className="text-sm font-medium text-slate-900">{conference.name}</span>
-              </label>
-            ))}
+            {conferences.map((conference) => {
+              const selected = selectedConferences.includes(conference.id)
+              return (
+                <div
+                  key={conference.id}
+                  className={`p-4 rounded-lg border-2 transition-all ${
+                    selected
+                      ? 'border-indigo-500 bg-indigo-50'
+                      : 'border-slate-200 hover:border-slate-300'
+                  }`}
+                >
+                  <label className="flex items-center gap-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={selected}
+                      onChange={() => toggleConference(conference.id)}
+                      className="w-4 h-4 text-indigo-700 border-slate-300 rounded focus:ring-indigo-500"
+                    />
+                    <span className="text-sm font-medium text-slate-900">{conference.name}</span>
+                  </label>
+                  {selected && (
+                    <label className="mt-3 ml-7 flex items-start gap-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={abstractAccess[conference.id] === true}
+                        onChange={() =>
+                          setAbstractAccess((prev) => ({
+                            ...prev,
+                            [conference.id]: prev[conference.id] !== true,
+                          }))
+                        }
+                        className="mt-0.5 w-4 h-4 text-indigo-700 border-slate-300 rounded focus:ring-indigo-500"
+                      />
+                      <span className="text-sm text-slate-800">{t('abstractAccess')}</span>
+                    </label>
+                  )}
+                </div>
+              )
+            })}
           </div>
         </div>
 
@@ -435,12 +473,6 @@ export default function EditUserPage() {
               onChange={() => togglePermission('can_manage_payments')}
               label={t('permManagePayments')}
               description={t('permManagePaymentsDesc')}
-            />
-            <PermissionCheckbox
-              checked={permissions.can_manage_abstracts}
-              onChange={() => togglePermission('can_manage_abstracts')}
-              label={t('permManageAbstracts')}
-              description={t('permManageAbstractsDesc')}
             />
             <PermissionCheckbox
               checked={permissions.can_check_in}
