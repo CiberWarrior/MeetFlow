@@ -524,6 +524,20 @@ export default function RegistrationForm({
                   customFieldsPerParticipant={true}
                   conferenceSlug={conferenceSlug}
                 />
+                {conferenceSlug === 'ist-2027' && (
+                  <p className="mt-6 text-sm leading-relaxed text-slate-600">
+                    {t('platformPrivacyBefore')}{' '}
+                    <Link
+                      href="/privacy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-indigo-700 underline underline-offset-2 hover:text-indigo-800"
+                    >
+                      {t('platformPrivacyLink')}
+                    </Link>
+                    {t('platformPrivacyAfter')}
+                  </p>
+                )}
               </div>
             </div>
           )}

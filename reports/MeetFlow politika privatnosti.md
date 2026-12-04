@@ -91,6 +91,6 @@ Uvjeti korištenja MeetFlowa su zaseban dokument. I oni dobivaju nadopunu po zem
 
 ## Objava
 
-Poveznica je u podnožju platforme MeetFlow i vodi na `/privacy`. Obrazac konferencije i dalje vodi na politiku i uvjete te agencije. Na obrascu za ponudu poveznica još nije dodana.
+Poveznica je u podnožju platforme MeetFlow i vodi na `/privacy`. Na testnom obrascu IST 2027 ista poveznica stoji ispod kućice, odvojeno od uvjeta e-Toursa. Ostale konferencije i dalje vode samo na politiku i uvjete agencije. Na obrascu za ponudu poveznica još nije dodana.
 
 Datum primjene: **4. prosinca 2026.**
