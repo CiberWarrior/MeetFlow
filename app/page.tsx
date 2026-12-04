@@ -326,6 +326,19 @@ function ContactForm() {
           </div>
         )}
 
+        <p className="text-sm leading-relaxed text-slate-600">
+          {t('privacyBefore')}{' '}
+          <Link
+            href="/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-indigo-700 underline underline-offset-2 hover:text-indigo-800"
+          >
+            {t('privacyLink')}
+          </Link>
+          {t('privacyAfter')}
+        </p>
+
         <button
           type="submit"
           disabled={isSubmitting}

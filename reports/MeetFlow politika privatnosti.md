@@ -8,13 +8,11 @@ Ova politika vrijedi za platformu MeetFlow: naslovnicu, upit za ponudu, račune 
 
 Za upite, račune i pretplatu MeetFlowa voditelj obrade je:
 
-**CreativeStar, obrt za računalne usluge, vl. Renata Horvat**  
+**CreativeStar, obrt za računalne usluge**  
 Josipa Pupačića 4, 10090 Zagreb, Hrvatska  
 OIB: 04904111520  
 Matični broj obrta: 99173433  
 E-pošta: screatives.info@gmail.com
-
-Službenik za zaštitu podataka nije imenovan.
 
 ## Dvije odvojene obavijesti
 
@@ -69,7 +67,7 @@ Konferencijske podatke MeetFlow briše prema uputi agencije ili kad se konferenc
 
 Možete tražiti pristup, ispravak, brisanje, ograničenje obrade i kopiju podataka. Na obradu radi sigurnosti i odgovora na upit možete uložiti prigovor. Odgovor stiže u roku od mjeseca.
 
-Za podatke s prijave na konferenciju obratite se agenciji tog događaja. Za upit, račun ili pretplatu pišite na screatives.info@gmail.com, CreativeStar, obrt za računalne usluge, vl. Renata Horvat, Josipa Pupačića 4, 10090 Zagreb.
+Za podatke s prijave na konferenciju obratite se agenciji tog događaja. Za upit, račun ili pretplatu pišite na screatives.info@gmail.com, CreativeStar, obrt za računalne usluge, Josipa Pupačića 4, 10090 Zagreb.
 
 Pritužbu možete podnijeti Agenciji za zaštitu osobnih podataka, Ulica Metela Ožegovića 16, 10 000 Zagreb, azop@azop.hr, ili putem [zahtjeva na azop.hr](https://azop.hr/zahtjev-za-utvrdivanje-povrede-prava/).
 
@@ -91,6 +89,6 @@ Uvjeti korištenja MeetFlowa su zaseban dokument. I oni dobivaju nadopunu po zem
 
 ## Objava
 
-Poveznica je u podnožju platforme MeetFlow i vodi na `/privacy`. Na testnom obrascu IST 2027 ista poveznica stoji ispod kućice, odvojeno od uvjeta e-Toursa. Ostale konferencije i dalje vode samo na politiku i uvjete agencije. Na obrascu za ponudu poveznica još nije dodana.
+Poveznica je u podnožju platforme MeetFlow i vodi na `/privacy`. Na testnom obrascu IST 2027 ista poveznica stoji ispod kućice, odvojeno od uvjeta e-Toursa. Ostale konferencije i dalje vode samo na politiku i uvjete agencije. Na obrascu za ponudu na naslovnici ista MeetFlow poveznica stoji iznad gumba Pošalji, bez kućice.
 
 Datum primjene: **4. prosinca 2026.**

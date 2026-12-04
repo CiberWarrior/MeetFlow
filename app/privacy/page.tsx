@@ -87,7 +87,7 @@ function PrivacyHr() {
         <h2>Tko je odgovoran</h2>
         <p>Za upite, račune i pretplatu MeetFlowa voditelj obrade je:</p>
         <p>
-          <strong className="text-slate-900">CreativeStar, obrt za računalne usluge, vl. Renata Horvat</strong>
+          <strong className="text-slate-900">CreativeStar, obrt za računalne usluge</strong>
           <br />
           Josipa Pupačića 4, 10090 Zagreb, Hrvatska
           <br />
@@ -100,7 +100,6 @@ function PrivacyHr() {
             screatives.info@gmail.com
           </a>
         </p>
-        <p>Službenik za zaštitu podataka nije imenovan.</p>
       </section>
 
       <section className="space-y-3">
@@ -258,8 +257,8 @@ function PrivacyHr() {
         </p>
         <p>
           Za podatke s prijave na konferenciju obratite se agenciji tog događaja. Za upit, račun ili
-          pretplatu pišite na screatives.info@gmail.com, CreativeStar, obrt za računalne usluge, vl.
-          Renata Horvat, Josipa Pupačića 4, 10090 Zagreb.
+          pretplatu pišite na screatives.info@gmail.com, CreativeStar, obrt za računalne usluge,
+          Josipa Pupačića 4, 10090 Zagreb.
         </p>
         <p>
           Pritužbu možete podnijeti Agenciji za zaštitu osobnih podataka, Ulica Metela Ožegovića 16,
@@ -322,7 +321,7 @@ function PrivacyEn() {
         <h2>Who is responsible</h2>
         <p>For MeetFlow inquiries, accounts, and subscriptions, the controller is:</p>
         <p>
-          <strong className="text-slate-900">CreativeStar, obrt za računalne usluge, vl. Renata Horvat</strong>
+          <strong className="text-slate-900">CreativeStar, obrt za računalne usluge</strong>
           <br />
           Josipa Pupačića 4, 10090 Zagreb, Croatia
           <br />
@@ -335,7 +334,6 @@ function PrivacyEn() {
             screatives.info@gmail.com
           </a>
         </p>
-        <p>No data protection officer has been appointed.</p>
       </section>
 
       <section className="space-y-3">
@@ -500,7 +498,7 @@ function PrivacyEn() {
         <p>
           For data from a conference registration, contact the agency of that event. For an inquiry, an
           account, or a subscription, write to screatives.info@gmail.com, CreativeStar, obrt za
-          računalne usluge, vl. Renata Horvat, Josipa Pupačića 4, 10090 Zagreb.
+          računalne usluge, Josipa Pupačića 4, 10090 Zagreb.
         </p>
         <p>
           You can complain to the Croatian Personal Data Protection Agency, Ulica Metela Ožegovića 16,
