@@ -151,6 +151,13 @@ body {
   background: #555;
 }
 
+[data-registration-guide-active='true'] {
+  outline: 3px solid #2563eb;
+  outline-offset: 4px;
+  border-radius: 16px;
+  scroll-margin: 96px 0 320px;
+}
+
 /* Focus styles */
 *:focus-visible {
   outline: 2px solid #3b82f6;

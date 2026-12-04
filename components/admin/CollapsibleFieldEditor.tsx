@@ -32,7 +32,7 @@ export default function CollapsibleFieldEditor({
   return (
     <div
       className={`bg-slate-50 rounded-lg border transition-all ${
-        isExpanded ? 'border-indigo-500 shadow-none' : 'border-slate-200'
+        isExpanded ? 'border-indigo-300 shadow-none' : 'border-slate-200'
       }`}
     >
       {/* Collapsed Header */}
@@ -70,7 +70,7 @@ export default function CollapsibleFieldEditor({
             {(field.type as string) === 'separator' && t('fieldTypeSeparator')}
           </span>
           {field.required && (field.type as string) !== 'separator' && (
-            <span className="text-xs px-2 py-1 bg-red-100 text-red-700 rounded">{t('required')}</span>
+            <span className="text-xs px-2 py-1 bg-slate-100 text-slate-800 rounded">{t('required')}</span>
           )}
         </div>
         <div className="flex items-center gap-2">
@@ -104,7 +104,7 @@ export default function CollapsibleFieldEditor({
           {(field.type as string) === 'separator' ? (
             // Separator-specific fields (simplified)
             <>
-              <div className="bg-indigo-50 border-2 border-indigo-200 rounded-lg p-4 mb-4">
+              <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-4 mb-4">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-2 h-2 bg-indigo-700 rounded-full"></div>
                   <span className="text-sm font-semibold text-indigo-900">{t('sectionSeparator')}</span>
@@ -301,7 +301,7 @@ export default function CollapsibleFieldEditor({
                   className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
                 {field.type === 'checkbox' && (
-                  <p className="mt-2 text-xs text-slate-600 bg-indigo-50 border border-indigo-200 rounded-lg p-3">
+                  <p className="mt-2 text-xs text-indigo-900 bg-indigo-50 border border-indigo-200 rounded-lg p-3">
                     <span className="font-semibold text-indigo-900">💡 {t('tipAddClickableLinks')}</span><br />
                     <code className="text-indigo-800 bg-white px-2 py-1 rounded mt-1 inline-block text-xs">
                       I accept [Terms](https://example.com/terms) and [Privacy Policy](https://example.com/privacy)
@@ -325,10 +325,10 @@ export default function CollapsibleFieldEditor({
 
               {/* File Upload Options */}
               {field.type === 'file' && (
-                <div className="bg-green-50 border-2 border-green-200 rounded-lg p-4 space-y-4">
+                <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-4 space-y-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <div className="w-2 h-2 bg-green-600 rounded-full"></div>
-                    <span className="text-sm font-semibold text-green-900">{t('fileUploadSettings')}</span>
+                    <div className="w-2 h-2 bg-indigo-700 rounded-full"></div>
+                    <span className="text-sm font-semibold text-indigo-900">{t('fileUploadSettings')}</span>
                   </div>
                   
                   <div>
@@ -348,7 +348,7 @@ export default function CollapsibleFieldEditor({
                                 : current.filter(fileType => fileType !== type)
                               onUpdate(field.id, { fileTypes: updated })
                             }}
-                            className="w-4 h-4 text-green-600 rounded"
+                            className="w-4 h-4 text-indigo-700 rounded"
                           />
                           <span className="text-sm text-slate-700">{type}</span>
                         </label>
@@ -375,7 +375,7 @@ export default function CollapsibleFieldEditor({
 
               {/* Long Text Options */}
               {field.type === 'longtext' && (
-                <div className="bg-indigo-50 border-2 border-indigo-200 rounded-lg p-4 space-y-4">
+                <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-4 space-y-4">
                   <div className="flex items-center gap-2 mb-2">
                     <div className="w-2 h-2 bg-indigo-700 rounded-full"></div>
                     <span className="text-sm font-semibold text-indigo-900">{t('longTextSettings')}</span>

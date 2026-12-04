@@ -1,10 +1,13 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import { useTranslations, useLocale } from 'next-intl'
 import RegistrationForm from '@/components/RegistrationForm'
+import RegistrationGuide from '@/components/registration/RegistrationGuide'
+import { registrationGuideSteps } from '@/lib/registration-guide'
+import { isPublishedHotel } from '@/lib/hotel-options'
 import { ArrowLeft, Users, CheckCircle } from 'lucide-react'
 import type { Conference } from '@/types/conference'
 import type { RegistrationFeeOption } from '@/types/custom-registration-fee'
@@ -24,6 +27,7 @@ export default function ConferenceRegisterPage() {
     fees: RegistrationFeeOption[]
     currency: string
   } | null>(null)
+  const [feesReady, setFeesReady] = useState(false)
 
   useEffect(() => {
     if (!slug) return
@@ -79,10 +83,25 @@ export default function ConferenceRegisterPage() {
         }
       } catch {
         setRegistrationFees(null)
+      } finally {
+        setFeesReady(true)
       }
     }
     loadRegistrationFees()
   }, [slug])
+
+  const guideSteps = useMemo(
+    () =>
+      registrationGuideSteps({
+        enabled: conference?.settings?.registration_guide?.enabled === true,
+        hasFees: (registrationFees?.fees.length ?? 0) > 0,
+        paymentEnabled: conference?.settings?.payment_settings
+          ? conference.settings.payment_settings.enabled !== false
+          : true,
+        hasPublishedHotels: (conference?.settings?.hotel_options || []).some(isPublishedHotel),
+      }),
+    [conference, registrationFees]
+  )
 
   if (loading) {
     return (
@@ -240,6 +259,9 @@ export default function ConferenceRegisterPage() {
           </div>
         </div>
       </div>
+      {feesReady && guideSteps.length > 0 && (
+        <RegistrationGuide storageKey={conference.slug} steps={guideSteps} />
+      )}
     </main>
   )
 }

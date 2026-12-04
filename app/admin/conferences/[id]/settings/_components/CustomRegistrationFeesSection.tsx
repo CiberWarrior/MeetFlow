@@ -55,7 +55,7 @@ function getStatusBadge(
   if (fee.is_sold_out) return { label: 'sold_out', className: 'bg-red-100 text-red-800' }
   if (today > fee.valid_to) return { label: 'expired', className: 'bg-amber-100 text-amber-800' }
   if (today < fee.valid_from) return { label: 'not_yet', className: 'bg-indigo-100 text-indigo-800' }
-  return { label: 'active', className: 'bg-green-100 text-green-800' }
+  return { label: 'active', className: 'bg-emerald-50 text-emerald-800' }
 }
 
 export default function CustomRegistrationFeesSection({
@@ -340,7 +340,7 @@ export default function CustomRegistrationFeesSection({
         <button
           type="button"
           onClick={openCreate}
-          className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-medium"
+          className="flex items-center gap-2 px-4 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors font-medium"
         >
           <Plus className="w-4 h-4" />
           {t('addRegistrationFee') || '+ Add registration fee'}
@@ -365,7 +365,7 @@ export default function CustomRegistrationFeesSection({
       ) : (
         <div className="space-y-3">
           {expandedId === 'new' && (
-            <div className="bg-indigo-50 rounded-lg border-2 border-indigo-200 p-4">
+            <div className="bg-indigo-50 rounded-lg border border-indigo-200 p-4">
               <FeeForm
                 formData={formData}
                 setFormData={setFormData}
@@ -718,7 +718,7 @@ function FeeForm({
           type="button"
           onClick={onSubmit}
           disabled={saving}
-          className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 text-sm font-medium"
+          className="px-4 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 disabled:opacity-50 text-sm font-medium"
         >
           {saving ? `${tCommon('loading') || 'Loading'}…` : tCommon('save') || 'Save'}
         </button>

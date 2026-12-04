@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import { useConference } from '@/contexts/ConferenceContext'
 import { useAuth } from '@/contexts/AuthContext'
 import { supabase } from '@/lib/supabase'
-import { ArrowLeft, Save, Plus, X, GripVertical, Ticket, ChevronDown, ChevronRight, Trash2, Eye, EyeOff, Globe, Upload } from 'lucide-react'
+import { ArrowLeft, Save, Plus, X, GripVertical, Ticket, ChevronDown, ChevronRight, Trash2, Eye, Globe, Upload } from 'lucide-react'
 import type {
   HotelOption,
   PaymentSettings,
@@ -33,6 +33,7 @@ import type { ParticipantSettings } from '@/types/conference'
 import { DEFAULT_PARTICIPANT_SETTINGS } from '@/types/participant'
 import { DEFAULT_PAYMENT_SETTINGS } from '@/constants/defaultPaymentSettings'
 import { formatPriceWithoutZeros } from '@/utils/pricing'
+import { isPublishedHotel } from '@/lib/hotel-options'
 import {
   BasicInfoSection,
   BrandingSection,
@@ -64,6 +65,8 @@ export default function ConferenceSettingsPage() {
   const [uploadingLogo, setUploadingLogo] = useState(false)
   const [participantSettings, setParticipantSettings] = useState<ParticipantSettings>(DEFAULT_PARTICIPANT_SETTINGS)
   const [registrationInfoText, setRegistrationInfoText] = useState<string>('')
+  const [registrationGuideEnabled, setRegistrationGuideEnabled] = useState(false)
+  const [activeSettingsSection, setActiveSettingsSection] = useState('settings-basics')
   const [abstractInfoText, setAbstractInfoText] = useState<string>('')
   const [abstractTemplate, setAbstractTemplate] = useState<AbstractTemplate | null>(null)
   const [templateBusy, setTemplateBusy] = useState(false)
@@ -299,6 +302,7 @@ export default function ConferenceSettingsPage() {
           default_preference: 'pay_now_bank',
         })
         setRegistrationInfoText(conf.settings?.registration_info_text || '')
+        setRegistrationGuideEnabled(conf.settings?.registration_guide?.enabled === true)
         setAbstractTemplate(conf.settings?.abstract_template ?? null)
         setAbstractInfoText(conf.settings?.abstract_info_text || `Guidelines:
 
@@ -351,6 +355,12 @@ Important: Authors who submit abstracts for presentation are not automatically r
     suite: t('roomTypeSuite'),
     other: t('roomTypeOther'),
   }
+  const OCCUPANCY_OPTIONS = [
+    { value: '1 person', label: t('occupancy1') },
+    { value: '2 people', label: t('occupancy2') },
+    { value: '3 people', label: t('occupancy3') },
+    { value: '4 people', label: t('occupancy4') },
+  ]
 
   // Hotel Options Management
   const addHotelOption = () => {
@@ -718,6 +728,7 @@ Important: Authors who submit abstracts for presentation are not automatically r
             default_preference: 'pay_now_bank',
           },
           registration_info_text: registrationInfoText || undefined,
+          registration_guide: { enabled: registrationGuideEnabled },
           hotel_options: hotelOptions.length > 0 ? hotelOptions : undefined,
           registration_addons:
             registrationAddons.length > 0 ? registrationAddons : undefined,
@@ -796,6 +807,36 @@ Important: Authors who submit abstracts for presentation are not automatically r
     }
   }
 
+  useEffect(() => {
+    const root = document.querySelector('main')
+    if (!(root instanceof HTMLElement)) return
+
+    let frame = 0
+    const update = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const nodes = Array.from(root.querySelectorAll<HTMLElement>('[data-settings-section]'))
+        if (nodes.length === 0) return
+        const marker = root.getBoundingClientRect().top + 120
+        let current = nodes[0]
+        for (const node of nodes) {
+          if (node.getBoundingClientRect().top <= marker) current = node
+        }
+        const canScroll = root.scrollHeight > root.clientHeight + 4
+        const atBottom = canScroll && root.scrollTop + root.clientHeight >= root.scrollHeight - 4
+        if (atBottom) current = nodes[nodes.length - 1]
+        setActiveSettingsSection((previous) => (previous === current.id ? previous : current.id))
+      })
+    }
+
+    update()
+    root.addEventListener('scroll', update, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      root.removeEventListener('scroll', update)
+    }
+  }, [loading, conference, canEditConference, canManageAbstracts])
+
   if (loading || !adminScope) {
     return (
       <div className="flex items-center justify-center min-h-screen">
@@ -823,6 +864,20 @@ Important: Authors who submit abstracts for presentation are not automatically r
     )
   }
 
+  const settingsNav = [
+    canEditConference ? { id: 'settings-basics', label: t('settingsNavBasics') } : null,
+    canEditConference ? { id: 'settings-registration', label: t('settingsNavRegistration') } : null,
+    canEditConference ? { id: 'settings-fees', label: t('settingsNavFees') } : null,
+    canEditConference ? { id: 'settings-stay', label: t('settingsNavStay') } : null,
+    canManageAbstracts ? { id: 'settings-abstracts', label: t('settingsNavAbstracts') } : null,
+    canEditConference ? { id: 'settings-mail', label: t('settingsNavMail') } : null,
+  ].filter((item): item is { id: string; label: string } => item !== null)
+
+  function showSettingsSection(id: string) {
+    setActiveSettingsSection(id)
+    document.getElementById(id)?.scrollIntoView({ block: 'start' })
+  }
+
   return (
     <div className="max-w-5xl mx-auto">
       {/* Header */}
@@ -834,7 +889,7 @@ Important: Authors who submit abstracts for presentation are not automatically r
           <ArrowLeft className="w-4 h-4" />
           {t('backToConferences')}
         </Link>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h1 className="text-3xl font-bold text-slate-900">{t('settingsPageTitle')}</h1>
             <p className="text-slate-600 mt-2">{conference.name}</p>
@@ -849,57 +904,76 @@ Important: Authors who submit abstracts for presentation are not automatically r
               </Link>
             )}
           </div>
-          <div className="flex items-center gap-3">
-            {/* Custom Pages (Phase 1) */}
+          <div className="flex flex-wrap items-center gap-2">
             {canEditConference && (
             <Link
               href={`/admin/conferences/${conferenceId}/pages`}
-              className="flex items-center gap-2 px-4 py-2 bg-white border-2 border-slate-300 text-slate-700 rounded-lg font-semibold hover:bg-slate-50 transition-all"
+              className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
             >
               {t('pages')}
             </Link>
             )}
-            {/* Preview Button */}
             {conference.slug && (
               <Link
                 href={`/conferences/${conference.slug}`}
                 target="_blank"
-                className="flex items-center gap-2 px-4 py-2 bg-white border-2 border-slate-300 text-slate-700 rounded-lg font-semibold hover:bg-slate-50 transition-all"
+                className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
                 <Eye className="w-4 h-4" />
                 {t('preview')}
               </Link>
             )}
-            {/* Publish Toggle */}
             {canEditConference && (
             <button
+              type="button"
               onClick={() => setFormData(prev => ({ ...prev, published: !prev.published }))}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${
+              className={`inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm font-medium ${
                 formData.published
-                  ? 'bg-green-600 text-white hover:bg-green-700'
-                  : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
               }`}
             >
-              {formData.published ? (
-                <>
-                  <Eye className="w-4 h-4" />
-                  {t('published')}
-                </>
-              ) : (
-                <>
-                  <EyeOff className="w-4 h-4" />
-                  {t('draft')}
-                </>
-              )}
+              <span className={`h-2 w-2 rounded-full ${formData.published ? 'bg-emerald-500' : 'bg-slate-400'}`} />
+              {formData.published ? t('published') : t('draft')}
             </button>
             )}
           </div>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      {settingsNav.length > 1 && (
+        <nav
+          data-settings-nav
+          aria-label={t('settingsNavLabel')}
+          className="sticky top-0 z-20 -mx-1 mb-6 border-b border-slate-200 bg-slate-50"
+        >
+          <div className="flex flex-wrap">
+            {settingsNav.map((item) => {
+              const active = activeSettingsSection === item.id
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => showSettingsSection(item.id)}
+                  aria-current={active ? 'location' : undefined}
+                  className={`border-b-2 px-3 py-2.5 text-sm font-semibold ${
+                    active
+                      ? 'border-indigo-700 text-indigo-800'
+                      : 'border-transparent text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              )
+            })}
+          </div>
+        </nav>
+      )}
+
+      <form onSubmit={handleSubmit} className="space-y-10">
         {canEditConference && (
         <>
+        <div id="settings-basics" data-settings-section className="scroll-mt-24 space-y-4">
         {/* Basic Information - Refactored component */}
         <BasicInfoSection formData={formData} onChange={handleFormDataChange} />
 
@@ -910,7 +984,9 @@ Important: Authors who submit abstracts for presentation are not automatically r
           currentLogoUrl={conference.logo_url}
           onChange={handleFormDataChange}
         />
+        </div>
 
+        <div id="settings-registration" data-settings-section className="scroll-mt-24 space-y-4">
         {/* Registration Information Text - Refactored component */}
         <InfoTextSection
           title={t('registrationInformation')}
@@ -921,6 +997,23 @@ Important: Authors who submit abstracts for presentation are not automatically r
           hint={t('informationTextHint')}
           rows={6}
         />
+
+        <div className="bg-white rounded-lg border border-slate-200 p-6">
+          <label className="flex items-start gap-3">
+            <input
+              type="checkbox"
+              checked={registrationGuideEnabled}
+              onChange={(event) => setRegistrationGuideEnabled(event.target.checked)}
+              className="mt-1 h-4 w-4 rounded border-slate-300 text-indigo-700 focus:ring-indigo-500"
+            />
+            <span>
+              <span className="block font-semibold text-slate-900">{t('registrationGuideTitle')}</span>
+              <span className="mt-1 block text-sm leading-relaxed text-slate-600">
+                {t('registrationGuideDesc')}
+              </span>
+            </span>
+          </label>
+        </div>
 
         {/* Conference Settings - Refactored component */}
         <GeneralSettingsSection section="registration" formData={formData} onChange={handleFormDataChange} />
@@ -972,7 +1065,7 @@ Important: Authors who submit abstracts for presentation are not automatically r
                   <div className="p-3 bg-white rounded-lg border border-slate-200">
                     <div className="flex items-center gap-2 mb-1">
                       <p className="font-semibold text-slate-900">🏦 {t('bankTransfer')}</p>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-800">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700">
                         {t('oneTwoDays')}
                       </span>
                     </div>
@@ -1215,7 +1308,7 @@ Important: Authors who submit abstracts for presentation are not automatically r
                 type="button"
                 onClick={saveConference}
                 disabled={saving}
-                className="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors font-medium disabled:opacity-50"
+                className="flex items-center gap-2 px-4 py-2 border border-slate-200 bg-white text-slate-700 rounded-lg hover:bg-slate-50 transition-colors font-medium disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 {saving ? `${tCommon('loading') || 'Loading'}…` : tCommon('save')}
@@ -1263,21 +1356,16 @@ Important: Authors who submit abstracts for presentation are not automatically r
             </div>
           )}
         </div>
+        </div>
 
+        <div id="settings-fees" data-settings-section className="scroll-mt-24 space-y-4">
         {/* Registration Fee */}
-        <div className="bg-white rounded-lg shadow-none border-2 border-indigo-100 p-6">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-700 to-indigo-800 flex items-center justify-center shadow-none">
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.121 15.536c-1.171 1.952-3.07 1.952-4.242 0-1.172-1.953-1.172-5.119 0-7.072 1.171-1.952 3.07-1.952 4.242 0M8 10.5h4m-4 3h4m9-1.5a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <div>
-              <h2 className="text-xl font-bold text-slate-900 mb-1">{t('registrationFee')}</h2>
-              <p className="text-sm text-slate-600">
-                {t('registrationFeeDesc')}
-              </p>
-            </div>
+        <div className="bg-white rounded-lg border border-slate-200 p-6">
+          <div className="mb-4">
+            <h2 className="text-xl font-bold text-slate-900 mb-1">{t('registrationFee')}</h2>
+            <p className="text-sm text-slate-600">
+              {t('registrationFeeDesc')}
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1347,26 +1435,30 @@ Important: Authors who submit abstracts for presentation are not automatically r
           onChange={setRegistrationAddons}
           currency={formData.currency || 'EUR'}
         />
+        </div>
 
         {/* Hotel Options for Accommodation */}
-        <div className="bg-white rounded-lg shadow-none border border-slate-200 p-6">
-          <div className="mb-4">
-            <h2 className="text-xl font-bold text-slate-900 mb-2">{t('hotelOptions')}</h2>
-            <p className="text-sm text-slate-600 mb-4">
-              {t('hotelOptionsDesc')}
-            </p>
-          </div>
-
-          <div className="flex items-center justify-between mb-4">
-            <div className="text-sm text-slate-600">
-              {t('fieldsConfigured', { count: hotelOptions.length })}
+        <div id="settings-stay" data-settings-section className="scroll-mt-24 bg-white rounded-lg shadow-none border border-slate-200 p-6">
+          <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <h2 className="text-xl font-bold text-slate-900 mb-2">{t('hotelOptions')}</h2>
+              <p className="max-w-2xl text-sm leading-relaxed text-slate-600">
+                {t('hotelOptionsDesc')}
+              </p>
+              {hotelOptions.length > 0 && (
+                <p className="mt-2 text-sm text-slate-500">
+                  {t('hotelShownCount', { count: hotelOptions.filter(isPublishedHotel).length })}
+                  {' · '}
+                  {t('hotelDraftCount', { count: hotelOptions.filter((hotel) => !isPublishedHotel(hotel)).length })}
+                </p>
+              )}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 onClick={saveConference}
                 disabled={saving}
-                className="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors font-medium disabled:opacity-50"
+                className="flex items-center gap-2 px-4 py-2 border border-slate-200 bg-white text-slate-700 rounded-lg hover:bg-slate-50 transition-colors font-medium disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 {saving ? `${tCommon('loading') || 'Loading'}…` : tCommon('save')}
@@ -1374,10 +1466,10 @@ Important: Authors who submit abstracts for presentation are not automatically r
               <button
                 type="button"
                 onClick={addHotelOption}
-                className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium"
+                className="flex items-center gap-2 px-4 py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-800 transition-colors font-medium"
               >
                 <Plus className="w-4 h-4" />
-                {t('addField')} Hotel
+                {t('addHotelRoom')}
               </button>
             </div>
           </div>
@@ -1391,19 +1483,18 @@ Important: Authors who submit abstracts for presentation are not automatically r
             <div className="space-y-4">
               {hotelOptions.map((hotel, index) => {
                 const isExpanded = expandedHotelId === hotel.id
+                const published = isPublishedHotel(hotel)
                 return (
                   <div
                     key={hotel.id}
-                    draggable
-                    onDragStart={() => handleHotelDragStart(index)}
                     onDragOver={(e) => e.preventDefault()}
                     onDrop={() => handleHotelDrop(index)}
-                    className={`bg-white rounded-lg border-2 transition-all cursor-grab active:cursor-grabbing ${
-                      draggedHotelIndex === index 
-                        ? 'opacity-50 border-green-300 shadow-none scale-105' 
+                    className={`bg-white rounded-lg border transition-all ${
+                      draggedHotelIndex === index
+                        ? 'opacity-50 border-indigo-300 shadow-none scale-105'
                         : isExpanded
-                          ? 'border-green-500 shadow-none'
-                          : 'border-slate-200 hover:border-green-300 hover:shadow-none'
+                          ? 'border-indigo-300 shadow-none'
+                          : 'border-slate-200 hover:border-slate-300 hover:shadow-none'
                     }`}
                   >
                     {/* Header - Always Visible */}
@@ -1412,7 +1503,9 @@ Important: Authors who submit abstracts for presentation are not automatically r
                       className="p-4 cursor-pointer flex items-center justify-between"
                     >
                       <div className="flex items-center gap-3 flex-1">
-                        <div 
+                        <div
+                          draggable
+                          onDragStart={() => handleHotelDragStart(index)}
                           className="cursor-grab active:cursor-grabbing text-slate-400 hover:text-slate-600 transition-colors"
                           title={t('dragToReorder')}
                           onMouseDown={(e) => e.stopPropagation()}
@@ -1420,9 +1513,16 @@ Important: Authors who submit abstracts for presentation are not automatically r
                           <GripVertical className="w-5 h-5" />
                         </div>
                         <div className="flex-1">
-                          <h4 className="text-sm font-semibold text-slate-900">
-                            {hotel.name || `Hotel #${index + 1}`}
-                          </h4>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h4 className="text-sm font-semibold text-slate-900">
+                              {hotel.name || t('addHotelRoom')}
+                            </h4>
+                            <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                              published ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'
+                            }`}>
+                              {published ? t('hotelShownBadge') : t('hotelDraftBadge')}
+                            </span>
+                          </div>
                           {hotel.name && (
                             <div className="flex items-center gap-3 mt-1 text-xs text-slate-500 flex-wrap">
                               {hotel.room_type && (
@@ -1481,6 +1581,12 @@ Important: Authors who submit abstracts for presentation are not automatically r
                     {/* Expanded Content */}
                     {isExpanded && (
                       <div className="px-4 pb-4 space-y-4 border-t border-slate-200 pt-4">
+                        {!published && (
+                          <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                            {t('hotelDraftHint')}
+                          </p>
+                        )}
+                        <h3 className="text-sm font-semibold text-slate-900">{t('hotelSeenByParticipant')}</h3>
                         <div>
                           <label className="block text-sm font-semibold text-slate-700 mb-2">
                             {t('hotelRoomNameStar')}
@@ -1518,14 +1624,14 @@ Important: Authors who submit abstracts for presentation are not automatically r
                             ))}
                           </select>
                           <p className="text-xs text-slate-500 mt-1">
-                            Single, double, twin, suite – for overview and reports
+                            {t('roomTypeHint')}
                           </p>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div>
                             <label className="block text-sm font-semibold text-slate-700 mb-2">
-                              Occupancy *
+                              {t('occupancyStar')}
                             </label>
                             <select
                               value={hotel.occupancy}
@@ -1535,10 +1641,11 @@ Important: Authors who submit abstracts for presentation are not automatically r
                               className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                               required
                             >
-                              <option value="1 person">1 person</option>
-                              <option value="2 people">2 people</option>
-                              <option value="3 people">3 people</option>
-                              <option value="4 people">4 people</option>
+                              {OCCUPANCY_OPTIONS.map((option) => (
+                                <option key={option.value} value={option.value}>
+                                  {option.label}
+                                </option>
+                              ))}
                             </select>
                           </div>
 
@@ -1574,7 +1681,7 @@ Important: Authors who submit abstracts for presentation are not automatically r
 
                         <div>
                           <label className="block text-sm font-semibold text-slate-700 mb-2">
-                            Description (Optional)
+                            {t('descriptionOptionalLabel')}
                           </label>
                           <textarea
                             value={hotel.description || ''}
@@ -1587,8 +1694,8 @@ Important: Authors who submit abstracts for presentation are not automatically r
                           />
                         </div>
 
-                        {/* Availability Dates */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+                        <h3 className="text-sm font-semibold text-slate-900 pt-2 border-t border-slate-200">{t('hotelBookingWindow')}</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div>
                             <label className="block text-sm font-semibold text-slate-700 mb-2">
                               {t('availableFromOptional')}
@@ -1622,12 +1729,12 @@ Important: Authors who submit abstracts for presentation are not automatically r
                               placeholder={t('endDatePlaceholder')}
                             />
                             <p className="text-xs text-slate-500 mt-1">
-                              {t('availableFromHint')}
+                              {t('availableUntilHint')}
                             </p>
                           </div>
                         </div>
 
-                        {/* Max Rooms (Optional) – manual room capacity */}
+                        <h3 className="text-sm font-semibold text-slate-900 pt-2 border-t border-slate-200">{t('hotelRoomCount')}</h3>
                         <div>
                           <label className="block text-sm font-semibold text-slate-700 mb-2">
                             {t('maxRoomsOptional')}
@@ -1655,19 +1762,20 @@ Important: Authors who submit abstracts for presentation are not automatically r
                             ) : (
                               <>
                                 <p className="text-sm font-medium text-slate-700 mb-2">
-                                  Reserved:{' '}
-                                  <span className="font-semibold text-slate-900">
-                                    {hotelUsage[hotel.id] ?? 0} / {hotel.max_rooms} rooms
-                                  </span>
+                                  {t('reservedCount', {
+                                    used: hotelUsage[hotel.id] ?? 0,
+                                    max: hotel.max_rooms,
+                                  })}{' '}
+                                  {t('rooms')}
                                 </p>
                                 {(hotelUsage[hotel.id] ?? 0) >= hotel.max_rooms && (
                                   <div className="flex flex-wrap items-center gap-2">
                                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
-                                      Full
+                                      {t('full')}
                                     </span>
                                     {hasTicketForHotel(hotel.id) ? (
-                                      <span className="text-sm text-green-600 font-medium">
-                                        Ticket created
+                                      <span className="text-sm text-emerald-700 font-medium">
+                                        {t('ticketCreatedLabel')}
                                       </span>
                                     ) : (
                                       <button
@@ -1691,7 +1799,7 @@ Important: Authors who submit abstracts for presentation are not automatically r
 
                         {/* Preview */}
                         {hotel.name && hotel.pricePerNight > 0 && (
-                          <div className="mt-3 p-3 bg-green-50 rounded border border-green-200">
+                          <div className="mt-3 p-3 bg-emerald-50 rounded border border-emerald-200">
                             <p className="text-xs text-slate-500 mb-1">{t('previewLabel')}</p>
                             <p className="text-sm font-semibold text-slate-900">🏨 {hotel.name}</p>
                             <div className="flex items-center gap-4 mt-1 text-xs text-slate-600 flex-wrap">
@@ -1718,7 +1826,7 @@ Important: Authors who submit abstracts for presentation are not automatically r
         )}
 
         {canManageAbstracts && (
-        <>
+        <div id="settings-abstracts" data-settings-section className="scroll-mt-24 space-y-4">
         <GeneralSettingsSection section="abstracts" formData={formData} onChange={handleFormDataChange} />
 
         {/* Abstract Information Text - Refactored component */}
@@ -1826,19 +1934,14 @@ Important: Authors who submit abstracts for presentation are not automatically r
         )}
 
         {/* Custom Abstract Submission Fields */}
-        <div className="bg-white rounded-lg shadow-none border-2 border-purple-100 p-6">
+        <div className="bg-white rounded-lg border border-slate-200 p-6">
           <div className="mb-6">
-            <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-sky-400 to-indigo-400 text-[#080d1c] rounded-lg flex items-center justify-center shadow-none">
-                <Upload className="w-5 h-5 text-white" />
-              </div>
-              <h2 className="text-xl font-bold text-slate-900">{t('customAbstractFields')}</h2>
-            </div>
-            <p className="text-sm text-slate-600 ml-13">
+            <h2 className="text-xl font-bold text-slate-900 mb-2">{t('customAbstractFields')}</h2>
+            <p className="text-sm text-slate-600">
               {t('customAbstractFieldsDesc')}
             </p>
             {getCoveredAbstractCustomFields(formData.custom_abstract_fields).length > 0 && (
-              <div className="mt-3 ml-13 p-3 rounded-lg border border-amber-200 bg-amber-50 text-sm text-amber-900">
+              <div className="mt-3 p-3 rounded-lg border border-amber-200 bg-amber-50 text-sm text-amber-900">
                 {t('legacyAbstractFieldsWarning', {
                   count: getCoveredAbstractCustomFields(formData.custom_abstract_fields).length,
                 })}
@@ -1883,7 +1986,7 @@ Important: Authors who submit abstracts for presentation are not automatically r
                 type="button"
                 onClick={saveConference}
                 disabled={saving}
-                className="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors font-medium disabled:opacity-50 shadow-none"
+                className="flex items-center gap-2 px-4 py-2 border border-slate-200 bg-white text-slate-700 rounded-lg hover:bg-slate-50 transition-colors font-medium disabled:opacity-50 shadow-none"
               >
                 <Save className="w-4 h-4" />
                 {saving ? `${tCommon('loading') || 'Loading'}…` : tCommon('save')}
@@ -1911,12 +2014,9 @@ Important: Authors who submit abstracts for presentation are not automatically r
           </div>
 
           {formData.custom_abstract_fields.length === 0 ? (
-            <div className="text-center py-12 bg-indigo-50 rounded-xl border-2 border-dashed border-indigo-200">
-              <div className="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Upload className="w-8 h-8 text-indigo-700" />
-              </div>
-              <p className="text-slate-700 font-semibold text-sm mb-1">{t('noCustomAbstractFieldsYet')}</p>
-              <p className="text-slate-500 text-xs">{t('addAbstractFieldClickHint')}</p>
+            <div className="text-center py-8 bg-slate-50 rounded-lg border-2 border-dashed border-slate-300">
+              <p className="text-slate-500 text-sm">{t('noCustomAbstractFieldsYet')}</p>
+              <p className="text-slate-400 text-xs mt-1">{t('addAbstractFieldClickHint')}</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -1945,7 +2045,7 @@ Important: Authors who submit abstracts for presentation are not automatically r
             </div>
           )}
         </div>
-        </>
+        </div>
         )}
 
         {canEditConference && (
@@ -2004,11 +2104,13 @@ Important: Authors who submit abstracts for presentation are not automatically r
           )}
         </div>
 
+        <div id="settings-mail" data-settings-section className="scroll-mt-24">
         {/* Email Settings - Refactored component */}
         <EmailSettingsSection
           formData={formData}
           onChange={handleFormDataChange}
         />
+        </div>
         </>
         )}
 
@@ -2053,6 +2155,7 @@ Important: Authors who submit abstracts for presentation are not automatically r
           </div>
         </div>
       </form>
+      <div aria-hidden="true" className="h-80" />
     </div>
   )
 }

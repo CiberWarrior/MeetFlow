@@ -246,6 +246,7 @@ export interface ConferenceSettings {
   custom_abstract_fields?: CustomRegistrationField[] // Custom polja za abstract submission obrazac
   participant_settings?: ParticipantSettings // Settings for multiple participants
   hotel_options?: HotelOption[] // Dostupni hoteli za accommodation
+  registration_guide?: { enabled: boolean }
   payment_settings?: PaymentSettings // Payment options and preferences
   registration_addons?: RegistrationAddon[] // Optional paid extras at registration
 }

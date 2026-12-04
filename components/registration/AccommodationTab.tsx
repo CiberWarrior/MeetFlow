@@ -5,6 +5,7 @@ import { AlertCircle, Bed } from 'lucide-react'
 import LoadingSpinner from '@/components/LoadingSpinner'
 import { formatPriceWithoutZeros } from '@/utils/pricing'
 import type { HotelOption } from '@/types/conference'
+import { isPublishedHotel } from '@/lib/hotel-options'
 
 interface AccommodationTabProps {
   arrivalDate: string
@@ -35,9 +36,24 @@ export default function AccommodationTab({
 }: AccommodationTabProps) {
   const t = useTranslations('registrationForm')
   const locale = useLocale()
+  const publishedHotels = hotelOptions.filter(isPublishedHotel)
+
+  if (publishedHotels.length === 0) {
+    return (
+      <div data-registration-guide="stay" className="rounded-xl border border-slate-200 bg-slate-50 px-6 py-12 text-center">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-200 text-slate-600">
+          <Bed className="h-6 w-6" />
+        </div>
+        <h2 className="text-lg font-semibold text-slate-900">{t('accommodationUnpublishedTitle')}</h2>
+        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
+          {t('accommodationUnpublishedBody')}
+        </p>
+      </div>
+    )
+  }
 
   return (
-    <div className="space-y-10">
+    <div data-registration-guide="stay" className="space-y-10">
       {/* Date Selection Card */}
       <div>
         <div className="flex items-center gap-4 mb-6">

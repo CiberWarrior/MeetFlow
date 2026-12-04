@@ -9,6 +9,7 @@ import type { CustomRegistrationField, ParticipantSettings, HotelOption, Payment
 import type { RegistrationFeeOption } from '@/types/custom-registration-fee'
 import type { Participant } from '@/types/participant'
 import { validateParticipantsInput } from '@/lib/registration-participant-validation'
+import { isPublishedHotel } from '@/lib/hotel-options'
 import ParticipantManager from '@/components/admin/ParticipantManager'
 import { AlertCircle, Euro, UserPlus, Bed, Upload } from 'lucide-react'
 import Link from 'next/link'
@@ -191,7 +192,7 @@ export default function RegistrationForm({
     const conferenceStart = conferenceStartDate ? new Date(conferenceStartDate) : null
     const conferenceEnd = conferenceEndDate ? new Date(conferenceEndDate) : null
 
-    return hotelOptions.filter((hotel) => {
+    return hotelOptions.filter(isPublishedHotel).filter((hotel) => {
       // Check if hotel has availability dates set
       const hotelAvailableFrom = hotel.available_from ? new Date(hotel.available_from) : conferenceStart
       const hotelAvailableUntil = hotel.available_until ? new Date(hotel.available_until) : conferenceEnd
@@ -396,7 +397,7 @@ export default function RegistrationForm({
 
         {/* Fee Type Selection – only custom_registration_fees (GET /registration-fees) */}
         {hasFees && activeTab === 'registration' && !feeConfirmed && (
-          <div className="space-y-6">
+          <div data-registration-guide="fees" className="space-y-6">
             <FeeTypeSelector
               registrationFees={registrationFees!}
               currency={currency}
@@ -449,6 +450,7 @@ export default function RegistrationForm({
             <button
               type="button"
               onClick={() => setActiveTab('accommodation')}
+              data-registration-guide="stay"
               className={`flex items-center gap-3 px-6 py-3.5 text-base font-semibold rounded-xl transition-all duration-200 ${
                 activeTab === 'accommodation'
                   ? 'bg-green-600 text-white shadow-md shadow-green-500/20'
@@ -476,7 +478,7 @@ export default function RegistrationForm({
         <div className="space-y-8">
           {/* Show selected fee with option to change */}
           {hasFees && selectedFee && registrationFees && (
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border-2 border-blue-200">
+            <div data-registration-guide="fees" className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border-2 border-blue-200">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-gray-600 mb-1">{t('selectedFeeType')}</p>
@@ -501,7 +503,7 @@ export default function RegistrationForm({
 
           {/* Kartica: Podaci o sudionicima (polja obrasca) */}
           {customFields.length > 0 && (
-            <div className="rounded-xl border-2 border-blue-100 bg-white p-6 shadow-sm">
+            <div data-registration-guide="participants" className="rounded-xl border-2 border-blue-100 bg-white p-6 shadow-sm">
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg">
                   <UserPlus className="w-6 h-6 text-white" />

@@ -45,6 +45,42 @@ export async function GET(request: NextRequest) {
       query = query.eq('loyalty_tier', loyaltyTier)
     }
 
+    const countProfiles = async (
+      account: 'true' | 'false' | null,
+      tier: string | null
+    ) => {
+      let countQuery = supabase
+        .from('participant_profiles')
+        .select('id', { count: 'exact', head: true })
+
+      if (search) {
+        countQuery = countQuery.or(
+          `email.ilike.%${search}%,first_name.ilike.%${search}%,last_name.ilike.%${search}%`
+        )
+      }
+      if (account === 'true') countQuery = countQuery.eq('has_account', true)
+      else if (account === 'false') countQuery = countQuery.eq('has_account', false)
+      if (tier) countQuery = countQuery.eq('loyalty_tier', tier)
+
+      const { count: profileCount, error: countError } = await countQuery
+      if (countError) throw countError
+      return profileCount || 0
+    }
+
+    const accountFilter =
+      hasAccount === 'true' || hasAccount === 'false' ? hasAccount : null
+    const [withAccounts, guests, platinum] = await Promise.all([
+      accountFilter === 'false'
+        ? Promise.resolve(0)
+        : countProfiles('true', loyaltyTier),
+      accountFilter === 'true'
+        ? Promise.resolve(0)
+        : countProfiles('false', loyaltyTier),
+      loyaltyTier && loyaltyTier !== 'platinum'
+        ? Promise.resolve(0)
+        : countProfiles(accountFilter, 'platinum'),
+    ])
+
     // Execute query with pagination
     const { data: participants, error, count } = await query
       .order('created_at', { ascending: false })
@@ -90,6 +126,11 @@ export async function GET(request: NextRequest) {
         limit,
         total: count || 0,
         pages: Math.ceil((count || 0) / limit),
+      },
+      summary: {
+        withAccounts,
+        guests,
+        platinum,
       },
     })
   } catch (error) {

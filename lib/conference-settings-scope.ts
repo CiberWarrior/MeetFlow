@@ -16,6 +16,7 @@ const REGISTRATION_SETTING_KEYS = [
   'custom_registration_fields',
   'participant_settings',
   'hotel_options',
+  'registration_guide',
   'payment_settings',
   'registration_addons',
 ] as const

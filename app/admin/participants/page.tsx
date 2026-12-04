@@ -24,6 +24,11 @@ export default function AdminParticipantsPage() {
     hasAccount: 'all',
     loyaltyTier: 'all',
   })
+  const [summary, setSummary] = useState({
+    withAccounts: 0,
+    guests: 0,
+    platinum: 0,
+  })
 
   const fetchParticipants = useCallback(async () => {
     try {
@@ -43,6 +48,9 @@ export default function AdminParticipantsPage() {
         const data = await response.json()
         setParticipants(data.participants)
         setPagination(data.pagination)
+        setSummary(
+          data.summary ?? { withAccounts: 0, guests: 0, platinum: 0 }
+        )
       }
     } catch (error) {
       console.error('Failed to fetch participants:', error)
@@ -110,8 +118,8 @@ export default function AdminParticipantsPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-600">{t('withAccounts')}</p>
-              <p className="text-2xl font-bold text-indigo-700">
-                {participants.filter((p) => p.has_account).length}
+              <p className="text-2xl font-bold text-slate-900">
+                {summary.withAccounts}
               </p>
             </div>
             <div className="text-4xl">🔐</div>
@@ -123,7 +131,7 @@ export default function AdminParticipantsPage() {
             <div>
               <p className="text-sm text-slate-600">{t('guestParticipants')}</p>
               <p className="text-2xl font-bold text-slate-600">
-                {participants.filter((p) => !p.has_account).length}
+                {summary.guests}
               </p>
             </div>
             <div className="text-4xl">👤</div>
@@ -134,8 +142,8 @@ export default function AdminParticipantsPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-600">{t('platinumMembers')}</p>
-              <p className="text-2xl font-bold text-indigo-700">
-                {participants.filter((p) => p.loyalty_tier === 'platinum').length}
+              <p className="text-2xl font-bold text-slate-900">
+                {summary.platinum}
               </p>
             </div>
             <div className="text-4xl">⭐</div>
