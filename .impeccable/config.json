@@ -54,6 +54,15 @@
         ],
         "createdAt": "2026-12-03T10:15:18.983Z",
         "reason": "User confirmed Space Grotesk Bold for MeetFlow public pages and asked to unify the admin dashboard visually with the same look."
+      },
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "app/admin/conferences/[id]/settings/_components/BrandingSection.tsx"
+        ],
+        "createdAt": "2026-12-04T23:39:30.380Z",
+        "reason": "Agent: text-slate-500 is the chosen filename on the white input; indigo applies only to the file button through the file: variant."
       }
     ]
   }
