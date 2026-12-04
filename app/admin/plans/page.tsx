@@ -16,6 +16,7 @@ export const dynamic = 'force-dynamic'
 
 interface EditablePlan {
   id: string
+  slug?: string | null
   name: string
   description: string
   price_monthly: number
@@ -31,6 +32,7 @@ interface EditablePlan {
 
 const toEditable = (p: SubscriptionPlan, locale: string): EditablePlan => ({
   id: p.id,
+  slug: p.slug,
   name: getPlanDisplayName(locale, { slug: p.slug, name: p.name }),
   description: getPlanDisplayDescription(locale, {
     slug: p.slug,

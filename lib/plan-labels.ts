@@ -116,12 +116,12 @@ export function getPlanDisplayDescription(
 export function getPlanDisplayFeatures(
   locale: string,
   options: { slug?: string | null; name?: string | null; features?: string[] | null }
-) {
+): string[] {
   const localeKey: SupportedLocale = locale === 'hr' ? 'hr' : 'en'
   const key =
     normalizePlanKey(options.slug) ?? normalizePlanKey(options.name) ?? null
 
-  if (!key) return options.features || []
+  if (!key) return options.features ? [...options.features] : []
 
-  return PLAN_FEATURES_BY_KEY[localeKey][key]
+  return [...PLAN_FEATURES_BY_KEY[localeKey][key]]
 }

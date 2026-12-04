@@ -94,7 +94,7 @@ export default function RegistrationGuide({
       observer.disconnect()
       if (active) active.removeAttribute('data-registration-guide-active')
     }
-  }, [open, step])
+  }, [open, step, stepId])
 
   function reopen() {
     setStep(0)
