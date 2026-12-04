@@ -8,6 +8,7 @@ import { Palette } from 'lucide-react'
 import Image from 'next/image'
 import type { OnFormDataChange, ConferenceFormData } from './types'
 import { showSuccess, showError } from '@/utils/toast'
+import { PUBLIC_IMAGE_ACCEPT, PUBLIC_IMAGE_TYPES } from '@/lib/public-image'
 
 interface BrandingSectionProps {
   conferenceId: string
@@ -30,7 +31,7 @@ export default function BrandingSection({
     if (!file) return
 
     // Validate file type
-    if (!file.type.startsWith('image/')) {
+    if (!PUBLIC_IMAGE_TYPES.has(file.type)) {
       showError(t('invalidFileType'))
       return
     }
@@ -45,7 +46,7 @@ export default function BrandingSection({
       setUploadingLogo(true)
 
       const formData = new FormData()
-      formData.append('logo', file)
+      formData.append('file', file)
       formData.append('conferenceId', conferenceId)
 
       const response = await fetch('/api/admin/conferences/upload-logo', {
@@ -55,8 +56,8 @@ export default function BrandingSection({
 
       const data = await response.json()
 
-      if (response.ok && data.logoUrl) {
-        onChange({ logo_url: data.logoUrl })
+      if (response.ok && data.url) {
+        onChange({ logo_url: data.url })
         showSuccess(t('logoUploaded'))
       } else {
         showError(data.error || t('uploadFailed'))
@@ -99,7 +100,7 @@ export default function BrandingSection({
                 <input
                   type="file"
                   id="logo_upload"
-                  accept="image/*"
+                  accept={PUBLIC_IMAGE_ACCEPT}
                   onChange={handleLogoUpload}
                   disabled={uploadingLogo}
                   className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"

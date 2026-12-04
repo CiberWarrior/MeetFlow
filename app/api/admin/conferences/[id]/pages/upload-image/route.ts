@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabase'
 import { createAdminClient } from '@/lib/supabase-admin'
 import { log } from '@/lib/logger'
+import { detectPublicImage, publicImageStorageName } from '@/lib/public-image'
 
 export const dynamic = 'force-dynamic'
 
@@ -70,11 +71,6 @@ export async function POST(
       return NextResponse.json({ error: 'No file provided' }, { status: 400 })
     }
 
-    // Validate file type (images only)
-    if (!file.type.startsWith('image/')) {
-      return NextResponse.json({ error: 'File must be an image' }, { status: 400 })
-    }
-
     // Validate file size (5MB max)
     const maxSize = 5 * 1024 * 1024 // 5MB
     if (file.size > maxSize) {
@@ -87,23 +83,28 @@ export async function POST(
       )
     }
 
+    const arrayBuffer = await file.arrayBuffer()
+    const buffer = Buffer.from(arrayBuffer)
+    const image = detectPublicImage(new Uint8Array(buffer))
+    if (!image) {
+      return NextResponse.json(
+        { error: 'File must be a PNG, JPEG, GIF, or WebP image' },
+        { status: 400 }
+      )
+    }
+
     const supabase = createAdminClient()
 
     // Generate file path: page-images/{conferenceId}/{timestamp}_{filename}
     const timestamp = Date.now()
-    const sanitizedFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_')
-    const filePath = `${params.id}/${timestamp}_${sanitizedFileName}`
-
-    // Convert File to ArrayBuffer
-    const arrayBuffer = await file.arrayBuffer()
-    const buffer = Buffer.from(arrayBuffer)
+    const filePath = `${params.id}/${timestamp}_${publicImageStorageName(file.name, image.extension)}`
 
     // Upload to 'page-images' bucket
     const bucketName = 'page-images'
     let uploadResult = await supabase.storage
       .from(bucketName)
       .upload(filePath, buffer, {
-        contentType: file.type,
+        contentType: image.contentType,
         upsert: false,
       })
 

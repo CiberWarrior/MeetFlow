@@ -1558,7 +1558,7 @@
       "conferenceLogo": "Conference Logo",
       "currentLogo": "Current logo",
       "uploading": "Uploading...",
-      "uploadLogoHint": "Upload a logo image (PNG, JPG, SVG). Max size: 2MB. Or enter a URL below.",
+      "uploadLogoHint": "Upload a logo image (PNG, JPG, GIF, or WebP). Max size: 2MB. Or enter a URL below.",
       "orEnterLogoUrl": "Or enter logo URL",
       "conferenceNameLabel": "Conference Name *",
       "descriptionLabelShort": "Description",

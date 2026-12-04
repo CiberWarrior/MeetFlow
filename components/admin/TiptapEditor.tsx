@@ -6,6 +6,7 @@ import Link from '@tiptap/extension-link'
 import Underline from '@tiptap/extension-underline'
 import TextAlign from '@tiptap/extension-text-align'
 import Image from '@tiptap/extension-image'
+import { PUBLIC_IMAGE_ACCEPT, PUBLIC_IMAGE_TYPES } from '@/lib/public-image'
 // Table extensions - use dynamic imports to handle both default and named exports
 let Table: any = null
 let TableRow: any = null
@@ -73,8 +74,8 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
       return
     }
 
-    if (!file.type.startsWith('image/')) {
-      alert('Please select an image file')
+    if (!PUBLIC_IMAGE_TYPES.has(file.type)) {
+      alert('Please select a PNG, JPEG, GIF, or WebP image')
       return
     }
 
@@ -640,7 +641,7 @@ export default function TiptapEditor({ content, onChange, placeholder, conferenc
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/*"
+                accept={PUBLIC_IMAGE_ACCEPT}
                 onChange={handleFileSelect}
                 className="hidden"
                 disabled={uploading}

@@ -3,6 +3,7 @@ import { createAdminClient } from '@/lib/supabase-admin'
 import { requireCanEditConference } from '@/lib/api-auth'
 import { handleApiError } from '@/lib/api-error'
 import { log } from '@/lib/logger'
+import { detectPublicImage, publicImageStorageName } from '@/lib/public-image'
 
 export const dynamic = 'force-dynamic'
 
@@ -38,18 +39,21 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Validate file type
-    if (!file.type.startsWith('image/')) {
-      return NextResponse.json(
-        { error: 'File must be an image' },
-        { status: 400 }
-      )
-    }
-
     // Validate file size (2MB max)
     if (file.size > 2 * 1024 * 1024) {
       return NextResponse.json(
         { error: 'File size must be less than 2MB' },
+        { status: 400 }
+      )
+    }
+
+    // Convert File to ArrayBuffer and trust the bytes, not the browser type.
+    const arrayBuffer = await file.arrayBuffer()
+    const buffer = Buffer.from(arrayBuffer)
+    const image = detectPublicImage(new Uint8Array(buffer))
+    if (!image) {
+      return NextResponse.json(
+        { error: 'File must be a PNG, JPEG, GIF, or WebP image' },
         { status: 400 }
       )
     }
@@ -59,19 +63,14 @@ export async function POST(request: NextRequest) {
 
     // Generate file path: conference-logos/{conferenceId}/{timestamp}_{filename}
     const timestamp = Date.now()
-    const sanitizedFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_')
-    let filePath = `${conferenceId}/${timestamp}_${sanitizedFileName}`
-
-    // Convert File to ArrayBuffer
-    const arrayBuffer = await file.arrayBuffer()
-    const buffer = Buffer.from(arrayBuffer)
+    const filePath = `${conferenceId}/${timestamp}_${publicImageStorageName(file.name, image.extension)}`
 
     // Try to upload to 'conference-logos' bucket first
     let bucketName = 'conference-logos'
     let uploadResult = await supabase.storage
       .from(bucketName)
       .upload(filePath, buffer, {
-        contentType: file.type,
+        contentType: image.contentType,
         upsert: true, // Allow overwriting existing files
       })
 
@@ -93,7 +92,7 @@ export async function POST(request: NextRequest) {
         const { data: bucket, error: createError } = await supabase.storage.createBucket('conference-logos', {
           public: true,
           fileSizeLimit: 2097152, // 2MB
-          allowedMimeTypes: ['image/png', 'image/jpeg', 'image/jpg', 'image/gif', 'image/svg+xml', 'image/webp'],
+          allowedMimeTypes: ['image/png', 'image/jpeg', 'image/gif', 'image/webp'],
         })
         
         if (createError) {
@@ -106,7 +105,7 @@ export async function POST(request: NextRequest) {
             { 
               error: 'Storage bucket not configured',
               details: 'The "conference-logos" bucket does not exist and could not be created automatically',
-              hint: `Please go to Supabase Dashboard → SQL Editor and run:\n\nINSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)\nVALUES ('conference-logos', 'conference-logos', true, 2097152, ARRAY['image/png', 'image/jpeg', 'image/jpg', 'image/gif', 'image/svg+xml', 'image/webp'])\nON CONFLICT (id) DO NOTHING;`
+              hint: `Please go to Supabase Dashboard → SQL Editor and run:\n\nINSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)\nVALUES ('conference-logos', 'conference-logos', true, 2097152, ARRAY['image/png', 'image/jpeg', 'image/gif', 'image/webp'])\nON CONFLICT (id) DO NOTHING;`
             },
             { status: 500 }
           )
@@ -122,7 +121,7 @@ export async function POST(request: NextRequest) {
         uploadResult = await supabase.storage
           .from(bucketName)
           .upload(filePath, buffer, {
-            contentType: file.type,
+            contentType: image.contentType,
             upsert: true,
           })
         

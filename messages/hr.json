@@ -1558,7 +1558,7 @@
       "conferenceLogo": "Logotip konferencije",
       "currentLogo": "Trenutni logotip",
       "uploading": "Učitavanje...",
-      "uploadLogoHint": "Učitajte sliku logotipa (PNG, JPG, SVG). Maks. veličina: 2 MB. Ili unesite URL u nastavku.",
+      "uploadLogoHint": "Učitajte sliku logotipa (PNG, JPG, GIF ili WebP). Maks. veličina: 2 MB. Ili unesite URL u nastavku.",
       "orEnterLogoUrl": "Ili unesite URL logotipa",
       "conferenceNameLabel": "Naziv konferencije *",
       "descriptionLabelShort": "Opis",
